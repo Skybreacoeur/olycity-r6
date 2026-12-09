@@ -1,14 +1,18 @@
 /* Jetons visuels OLYCITY R6 : propriétés personnalisées uniquement. */
 :root {
+  color-scheme: dark;
   --bg: #0c0d11;
   --surface: #14161c;
   --surface-2: #1c1f27;
+  --surface-3: #252934;
   --line: #2a2e38;
   --ink: #f2f0ea;
   --ink-dim: #a4a8b3;
-  --red: #ff4656;        /* actions et conseils OLYCITY */
+  --ink-faint: #7d828e;
+  --red: #ff4656;        /* actions, conseils OLYCITY, onglet actif */
   --atk: #f08a24;        /* camp attaque, jamais décoratif */
   --def: #3d8bff;        /* camp défense, jamais décoratif */
+  --on-color: #0c0d11;   /* texte posé sur rouge / orange / bleu */
 
   --space-1: 4px;
   --space-2: 8px;
@@ -18,11 +22,20 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 72px;
+  --space-9: 112px;
 
   --radius-1: 2px;
   --radius-2: 3px;
   --radius-3: 4px;
 
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 76rem;
+  --cadre: min(var(--maxw), 100% - 2 * var(--gutter));
+
+  --voile: rgb(12 13 17 / 0.86);   /* fond derrière un texte posé sur une image */
+
   --font-title: 'Tomorrow', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }

@@ -4,538 +4,538 @@
     "nom": "Sledge",
     "camp": "atk",
     "role": "Brèche au marteau",
-    "icone": ""
+    "icone": "assets/agents/sledge.webp"
   },
   {
     "id": "thatcher",
     "nom": "Thatcher",
     "camp": "atk",
     "role": "Désactive les gadgets (EMP)",
-    "icone": ""
+    "icone": "assets/agents/thatcher.webp"
   },
   {
     "id": "ash",
     "nom": "Ash",
     "camp": "atk",
     "role": "Brèche à distance",
-    "icone": ""
+    "icone": "assets/agents/ash.webp"
   },
   {
     "id": "thermite",
     "nom": "Thermite",
     "camp": "atk",
     "role": "Brèche des murs renforcés",
-    "icone": ""
+    "icone": "assets/agents/thermite.webp"
   },
   {
     "id": "twitch",
     "nom": "Twitch",
     "camp": "atk",
     "role": "Drones d’assaut, détruit les gadgets",
-    "icone": ""
+    "icone": "assets/agents/twitch.webp"
   },
   {
     "id": "montagne",
     "nom": "Montagne",
     "camp": "atk",
     "role": "Bouclier extensible",
-    "icone": ""
+    "icone": "assets/agents/montagne.webp"
   },
   {
     "id": "glaz",
     "nom": "Glaz",
     "camp": "atk",
     "role": "Tireur d’élite, fumigène",
-    "icone": ""
+    "icone": "assets/agents/glaz.webp"
   },
   {
     "id": "fuze",
     "nom": "Fuze",
     "camp": "atk",
     "role": "Charges à fragmentation",
-    "icone": ""
+    "icone": "assets/agents/fuze.webp"
   },
   {
     "id": "blitz",
     "nom": "Blitz",
     "camp": "atk",
     "role": "Bouclier flash",
-    "icone": ""
+    "icone": "assets/agents/blitz.webp"
   },
   {
     "id": "iq",
     "nom": "IQ",
     "camp": "atk",
     "role": "Détecte l’électronique",
-    "icone": ""
+    "icone": "assets/agents/iq.webp"
   },
   {
     "id": "buck",
     "nom": "Buck",
     "camp": "atk",
     "role": "Brèche verticale",
-    "icone": ""
+    "icone": "assets/agents/buck.webp"
   },
   {
     "id": "blackbeard",
     "nom": "Blackbeard",
     "camp": "atk",
     "role": "Bouclier de fusil",
-    "icone": ""
+    "icone": "assets/agents/blackbeard.webp"
   },
   {
     "id": "capitao",
     "nom": "Capitão",
     "camp": "atk",
     "role": "Arbalète fumigène/asphyxiante",
-    "icone": ""
+    "icone": "assets/agents/capitao.webp"
   },
   {
     "id": "hibana",
     "nom": "Hibana",
     "camp": "atk",
     "role": "Brèche à charges X-KAIROS",
-    "icone": ""
+    "icone": "assets/agents/hibana.webp"
   },
   {
     "id": "jackal",
     "nom": "Jackal",
     "camp": "atk",
     "role": "Traque les pas",
-    "icone": ""
+    "icone": "assets/agents/jackal.webp"
   },
   {
     "id": "ying",
     "nom": "Ying",
     "camp": "atk",
     "role": "Flashs Candela",
-    "icone": ""
+    "icone": "assets/agents/ying.webp"
   },
   {
     "id": "zofia",
     "nom": "Zofia",
     "camp": "atk",
     "role": "Commotion et soin de soi",
-    "icone": ""
+    "icone": "assets/agents/zofia.webp"
   },
   {
     "id": "dokkaebi",
     "nom": "Dokkaebi",
     "camp": "atk",
     "role": "Piratage des téléphones",
-    "icone": ""
+    "icone": "assets/agents/dokkaebi.webp"
   },
   {
     "id": "lion",
     "nom": "Lion",
     "camp": "atk",
     "role": "Détection des mouvements",
-    "icone": ""
+    "icone": "assets/agents/lion.webp"
   },
   {
     "id": "finka",
     "nom": "Finka",
     "camp": "atk",
     "role": "Soin et boost de l’équipe",
-    "icone": ""
+    "icone": "assets/agents/finka.webp"
   },
   {
     "id": "maverick",
     "nom": "Maverick",
     "camp": "atk",
     "role": "Brèche au chalumeau",
-    "icone": ""
+    "icone": "assets/agents/maverick.webp"
   },
   {
     "id": "nomad",
     "nom": "Nomad",
     "camp": "atk",
     "role": "Piège de flanc (AirJab)",
-    "icone": ""
+    "icone": "assets/agents/nomad.webp"
   },
   {
     "id": "gridlock",
     "nom": "Gridlock",
     "camp": "atk",
     "role": "Herses Trax",
-    "icone": ""
+    "icone": "assets/agents/gridlock.webp"
   },
   {
     "id": "nokk",
     "nom": "Nøkk",
     "camp": "atk",
     "role": "Furtivité face aux caméras",
-    "icone": ""
+    "icone": "assets/agents/nokk.webp"
   },
   {
     "id": "amaru",
     "nom": "Amaru",
     "camp": "atk",
     "role": "Entrée verticale au grappin",
-    "icone": ""
+    "icone": "assets/agents/amaru.webp"
   },
   {
     "id": "kali",
     "nom": "Kali",
     "camp": "atk",
     "role": "Lance explosive à longue portée",
-    "icone": ""
+    "icone": "assets/agents/kali.webp"
   },
   {
     "id": "iana",
     "nom": "Iana",
     "camp": "atk",
     "role": "Réplicateur hologramme",
-    "icone": ""
+    "icone": "assets/agents/iana.webp"
   },
   {
     "id": "ace",
     "nom": "Ace",
     "camp": "atk",
     "role": "Brèche Selma",
-    "icone": ""
+    "icone": "assets/agents/ace.webp"
   },
   {
     "id": "zero",
     "nom": "Zero",
     "camp": "atk",
     "role": "Caméras Argus",
-    "icone": ""
+    "icone": "assets/agents/zero.webp"
   },
   {
     "id": "flores",
     "nom": "Flores",
     "camp": "atk",
     "role": "Drones explosifs Ratero",
-    "icone": ""
+    "icone": "assets/agents/flores.webp"
   },
   {
     "id": "osa",
     "nom": "Osa",
     "camp": "atk",
     "role": "Bouclier transparent",
-    "icone": ""
+    "icone": "assets/agents/osa.webp"
   },
   {
     "id": "sens",
     "nom": "Sens",
     "camp": "atk",
     "role": "Écrans de fumée ROU",
-    "icone": ""
+    "icone": "assets/agents/sens.webp"
   },
   {
     "id": "grim",
     "nom": "Grim",
     "camp": "atk",
     "role": "Détection par essaim Kawan",
-    "icone": ""
+    "icone": "assets/agents/grim.webp"
   },
   {
     "id": "brava",
     "nom": "Brava",
     "camp": "atk",
     "role": "Pirate les gadgets ennemis",
-    "icone": ""
+    "icone": "assets/agents/brava.webp"
   },
   {
     "id": "ram",
     "nom": "Ram",
     "camp": "atk",
     "role": "Robot de déblaiement",
-    "icone": ""
+    "icone": "assets/agents/ram.webp"
   },
   {
     "id": "deimos",
     "nom": "Deimos",
     "camp": "atk",
     "role": "Traque des cibles marquées",
-    "icone": ""
+    "icone": "assets/agents/deimos.webp"
   },
   {
     "id": "striker",
     "nom": "Striker",
     "camp": "atk",
     "role": "Soutien de l’équipe (gadget)",
-    "icone": ""
+    "icone": "assets/agents/striker.webp"
   },
   {
     "id": "rauora",
     "nom": "Rauora",
     "camp": "atk",
     "role": "Panneaux D.O.M.",
-    "icone": ""
+    "icone": "assets/agents/rauora.webp"
   },
   {
     "id": "solidsnake",
     "nom": "Solid Snake",
     "camp": "atk",
     "role": "Renseignement et flanc",
-    "icone": ""
+    "icone": "assets/agents/solidsnake.webp"
   },
   {
     "id": "smoke",
     "nom": "Smoke",
     "camp": "def",
     "role": "Gaz toxique",
-    "icone": ""
+    "icone": "assets/agents/smoke.webp"
   },
   {
     "id": "mute",
     "nom": "Mute",
     "camp": "def",
     "role": "Brouille les drones et gadgets",
-    "icone": ""
+    "icone": "assets/agents/mute.webp"
   },
   {
     "id": "castle",
     "nom": "Castle",
     "camp": "def",
     "role": "Barricades blindées",
-    "icone": ""
+    "icone": "assets/agents/castle.webp"
   },
   {
     "id": "pulse",
     "nom": "Pulse",
     "camp": "def",
     "role": "Détecteur cardiaque",
-    "icone": ""
+    "icone": "assets/agents/pulse.webp"
   },
   {
     "id": "doc",
     "nom": "Doc",
     "camp": "def",
     "role": "Soin et relève (E-Heal Monitor)",
-    "icone": ""
+    "icone": "assets/agents/doc.webp"
   },
   {
     "id": "rook",
     "nom": "Rook",
     "camp": "def",
     "role": "Plaques de blindage",
-    "icone": ""
+    "icone": "assets/agents/rook.webp"
   },
   {
     "id": "kapkan",
     "nom": "Kapkan",
     "camp": "def",
     "role": "Pièges explosifs EDD",
-    "icone": ""
+    "icone": "assets/agents/kapkan.webp"
   },
   {
     "id": "tachanka",
     "nom": "Tachanka",
     "camp": "def",
     "role": "Mitrailleuse fixe",
-    "icone": ""
+    "icone": "assets/agents/tachanka.webp"
   },
   {
     "id": "jager",
     "nom": "Jäger",
     "camp": "def",
     "role": "Système ADS anti-grenades",
-    "icone": ""
+    "icone": "assets/agents/jager.webp"
   },
   {
     "id": "bandit",
     "nom": "Bandit",
     "camp": "def",
     "role": "Fils électriques",
-    "icone": ""
+    "icone": "assets/agents/bandit.webp"
   },
   {
     "id": "frost",
     "nom": "Frost",
     "camp": "def",
     "role": "Pièges Welcome Mat",
-    "icone": ""
+    "icone": "assets/agents/frost.webp"
   },
   {
     "id": "valkyrie",
     "nom": "Valkyrie",
     "camp": "def",
     "role": "Caméras Black Eye",
-    "icone": ""
+    "icone": "assets/agents/valkyrie.webp"
   },
   {
     "id": "caveira",
     "nom": "Caveira",
     "camp": "def",
     "role": "Interrogatoire, pas silencieux",
-    "icone": ""
+    "icone": "assets/agents/caveira.webp"
   },
   {
     "id": "echo",
     "nom": "Echo",
     "camp": "def",
     "role": "Drones Yokai",
-    "icone": ""
+    "icone": "assets/agents/echo.webp"
   },
   {
     "id": "mira",
     "nom": "Mira",
     "camp": "def",
     "role": "Fenêtres sans tain",
-    "icone": ""
+    "icone": "assets/agents/mira.webp"
   },
   {
     "id": "lesion",
     "nom": "Lesion",
     "camp": "def",
     "role": "Mines Gu",
-    "icone": ""
+    "icone": "assets/agents/lesion.webp"
   },
   {
     "id": "ela",
     "nom": "Ela",
     "camp": "def",
     "role": "Mines Grzmot",
-    "icone": ""
+    "icone": "assets/agents/ela.webp"
   },
   {
     "id": "vigil",
     "nom": "Vigil",
     "camp": "def",
     "role": "Invisible aux caméras",
-    "icone": ""
+    "icone": "assets/agents/vigil.webp"
   },
   {
     "id": "maestro",
     "nom": "Maestro",
     "camp": "def",
     "role": "Caméras blindées Evil Eye",
-    "icone": ""
+    "icone": "assets/agents/maestro.webp"
   },
   {
     "id": "alibi",
     "nom": "Alibi",
     "camp": "def",
     "role": "Leurres Prisma",
-    "icone": ""
+    "icone": "assets/agents/alibi.webp"
   },
   {
     "id": "clash",
     "nom": "Clash",
     "camp": "def",
     "role": "Bouclier électrique",
-    "icone": ""
+    "icone": "assets/agents/clash.webp"
   },
   {
     "id": "kaid",
     "nom": "Kaid",
     "camp": "def",
     "role": "Électrogriffes",
-    "icone": ""
+    "icone": "assets/agents/kaid.webp"
   },
   {
     "id": "mozzie",
     "nom": "Mozzie",
     "camp": "def",
     "role": "Pirate les drones",
-    "icone": ""
+    "icone": "assets/agents/mozzie.webp"
   },
   {
     "id": "warden",
     "nom": "Warden",
     "camp": "def",
     "role": "Lunettes anti-fumée",
-    "icone": ""
+    "icone": "assets/agents/warden.webp"
   },
   {
     "id": "goyo",
     "nom": "Goyo",
     "camp": "def",
     "role": "Boucliers Volcán",
-    "icone": ""
+    "icone": "assets/agents/goyo.webp"
   },
   {
     "id": "wamai",
     "nom": "Wamai",
     "camp": "def",
     "role": "Aimants anti-grenades",
-    "icone": ""
+    "icone": "assets/agents/wamai.webp"
   },
   {
     "id": "oryx",
     "nom": "Oryx",
     "camp": "def",
     "role": "Course et passage de murs",
-    "icone": ""
+    "icone": "assets/agents/oryx.webp"
   },
   {
     "id": "melusi",
     "nom": "Melusi",
     "camp": "def",
     "role": "Banshees ralentissantes",
-    "icone": ""
+    "icone": "assets/agents/melusi.webp"
   },
   {
     "id": "aruni",
     "nom": "Aruni",
     "camp": "def",
     "role": "Portes laser Surya",
-    "icone": ""
+    "icone": "assets/agents/aruni.webp"
   },
   {
     "id": "thunderbird",
     "nom": "Thunderbird",
     "camp": "def",
     "role": "Stations de soin Kóna",
-    "icone": ""
+    "icone": "assets/agents/thunderbird.webp"
   },
   {
     "id": "thorn",
     "nom": "Thorn",
     "camp": "def",
     "role": "Pièges Razorbloom",
-    "icone": ""
+    "icone": "assets/agents/thorn.webp"
   },
   {
     "id": "azami",
     "nom": "Azami",
     "camp": "def",
     "role": "Barrières Kiba",
-    "icone": ""
+    "icone": "assets/agents/azami.webp"
   },
   {
     "id": "solis",
     "nom": "Solis",
     "camp": "def",
     "role": "Détecte l’électronique",
-    "icone": ""
+    "icone": "assets/agents/solis.webp"
   },
   {
     "id": "fenrir",
     "nom": "Fenrir",
     "camp": "def",
     "role": "Mines de peur",
-    "icone": ""
+    "icone": "assets/agents/fenrir.webp"
   },
   {
     "id": "tubarao",
     "nom": "Tubarão",
     "camp": "def",
     "role": "Gel des gadgets (Zoto)",
-    "icone": ""
+    "icone": "assets/agents/tubarao.webp"
   },
   {
     "id": "sentry",
     "nom": "Sentry",
     "camp": "def",
     "role": "Défense automatisée",
-    "icone": ""
+    "icone": "assets/agents/sentry.webp"
   },
   {
     "id": "skopos",
     "nom": "Skopós",
     "camp": "def",
     "role": "Drone Talos de défense",
-    "icone": ""
+    "icone": "assets/agents/skopos.webp"
   },
   {
     "id": "denari",
     "nom": "Denari",
     "camp": "def",
     "role": "Connecteurs piège",
-    "icone": ""
+    "icone": "assets/agents/denari.webp"
   }
 ]

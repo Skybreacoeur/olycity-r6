@@ -1,39 +1,53 @@
 /* Page agents. Jetons uniquement (css/tokens.css) ; camps = sens, jamais décor. */
-.agents-page { max-width: 72rem; margin: 0 auto; padding: var(--space-4); }
-#agents-root { display: grid; gap: var(--space-6); }
-.agents-tete h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.75rem); }
-.map-en { margin: 0; color: var(--ink-dim); font: 500 0.75rem var(--font-title); letter-spacing: 0.08em; text-transform: uppercase; }
-.bloc { border-top: 1px solid var(--line); padding-top: var(--space-4); }
-.bloc h2 { margin: 0 0 var(--space-3); font-size: 1.25rem; }
-.bloc h3 { margin: 0 0 var(--space-2); font-size: 1rem; }
-.intro { margin: 0 0 var(--space-4); color: var(--ink-dim); }
-.prov { margin: var(--space-2) 0 0; font-size: 0.8125rem; color: var(--ink-dim); }
-.tag-olycity {
-  display: inline-block; padding: 0 var(--space-2); margin-right: var(--space-2);
-  font: 600 0.6875rem var(--font-title); letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--red); border: 1px solid var(--red); border-radius: var(--radius-1);
-}
+.agents-page { width: var(--cadre); margin: 0 auto; padding-top: var(--space-6); }
+#agents-root { display: grid; gap: var(--space-9); }
+[data-camp="atk"] { --camp: var(--atk); }
+[data-camp="def"] { --camp: var(--def); }
+.agents-tete h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 0.95; text-transform: uppercase; }
+.map-en { margin: 0 0 var(--space-2); color: var(--ink-dim); font: 600 0.875rem var(--font-title); letter-spacing: 0.12em; text-transform: uppercase; }
+.bloc h2 { margin: 0 0 var(--space-4); font-size: clamp(1.5rem, 3vw, 2rem); text-transform: uppercase; }
+.bloc h3 { margin: 0 0 var(--space-2); font-size: 1.125rem; }
+.intro { margin: 0 0 var(--space-5); color: var(--ink-dim); max-width: 44rem; }
+.prov { margin: var(--space-3) 0 0; }
+.intro .tag-olycity { margin-right: var(--space-2); }
 
-.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-3); padding: var(--space-4); }
-.card p { margin: 0; }
+/* Changements : badge de l'agent concerné, texte sans cadre. */
+.changes-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
+.change { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-4); align-items: start; }
+.change:not(:has(.badge)) { grid-template-columns: 1fr; }
+.badge-change { width: 56px; height: 56px; }
+.change p { margin: 0; color: var(--ink-dim); font-size: 0.9375rem; }
 
-.bans-grille, .conseil-grille { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+/* Taux de ban : badge, nom, barre du camp, pourcentage. */
+.bans-grille, .conseil-grille { display: grid; gap: var(--space-6) var(--space-7); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .bans-bloc, .conseil-bloc { min-width: 0; }
-.bans-bloc[data-camp="atk"] h3, .conseil-bloc[data-camp="atk"] h3 { color: var(--atk); }
-.bans-bloc[data-camp="def"] h3, .conseil-bloc[data-camp="def"] h3 { color: var(--def); }
-.bans-bloc h3, .conseil-bloc h3 { font: 600 0.75rem var(--font-title); text-transform: uppercase; letter-spacing: 0.06em; }
-.ban-liste, .conseil-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-.ban-ligne { display: grid; grid-template-columns: minmax(5.5rem, 7rem) 1fr 3rem; align-items: center; gap: var(--space-3); }
-.ban-piste { height: 10px; background: var(--surface-2); border-radius: var(--radius-1); overflow: hidden; }
-.ban-barre { display: block; height: 100%; border-radius: var(--radius-1); }
+.bans-bloc h3, .conseil-bloc h3 { padding-bottom: var(--space-2); font: 700 0.875rem var(--font-title); text-transform: uppercase; letter-spacing: 0.08em; color: var(--camp); box-shadow: inset 0 -2px var(--camp); }
+.ban-liste, .conseil-liste { list-style: none; margin: 0; padding: 0; display: grid; }
+.ban-ligne { display: grid; grid-template-columns: 32px minmax(5.5rem, 7.5rem) 1fr 3.25rem; align-items: center; gap: var(--space-3); padding: 6px 0; }
+.ban-ligne .badge { width: 32px; height: 32px; }
+.ban-nom { font: 600 0.9375rem var(--font-title); }
+.ban-piste { height: 8px; background: var(--surface-2); }
+.ban-barre { display: block; height: 100%; background: var(--camp); }
 .bans-bloc[data-camp="atk"] .ban-barre { background: var(--atk); }
 .bans-bloc[data-camp="def"] .ban-barre { background: var(--def); }
-.ban-pct { text-align: right; font: 600 0.875rem var(--font-title); }
+.ban-pct { text-align: right; font: 700 1rem var(--font-title); }
 
-.conseil { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); padding: var(--space-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-2); }
-.conseil-n { color: var(--ink-dim); font-size: 0.8125rem; }
-.conseil-maps { flex-basis: 100%; font-size: 0.8125rem; color: var(--ink-dim); }
-.conseil-maps a { display: inline-block; padding: var(--space-1) 0; color: var(--ink); text-decoration-color: var(--line); }
-.conseil-maps a:hover { color: var(--red); text-decoration-color: currentColor; }
+/* Agents conseillés : badge, nom, nombre de compos, maps. */
+.conseil { display: grid; grid-template-columns: 48px 1fr auto; grid-template-rows: auto auto; column-gap: var(--space-3); align-items: center; padding: var(--space-3) 0; }
+.conseil + .conseil { border-top: 1px solid var(--line); }
+.conseil .badge { grid-row: 1 / span 2; width: 48px; height: 48px; }
+.conseil-nom { font: 700 1.125rem var(--font-title); text-transform: uppercase; }
+.conseil-n { grid-column: 3; grid-row: 1; color: var(--ink-dim); font-size: 0.875rem; }
+.conseil-maps { grid-column: 2 / -1; font-size: 0.875rem; color: var(--ink-faint); }
+.conseil-maps a { color: var(--ink-dim); display: inline-block; padding: 2px 0; text-decoration: none; }
+.conseil-maps a:hover { text-decoration: underline; }
+.conseil-maps a:hover { color: var(--ink); }
 .a-venir { color: var(--ink-dim); }
+
+@media (max-width: 48rem) {
+  .changes-liste, .bans-grille, .conseil-grille { grid-template-columns: 1fr; }
+}
+@media (max-width: 24rem) {
+  .ban-ligne { grid-template-columns: 28px minmax(4.5rem, 1fr) 4rem 2.75rem; gap: var(--space-2); }
+  .ban-ligne .badge { width: 28px; height: 28px; }
+}

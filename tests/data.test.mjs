@@ -186,3 +186,18 @@ test('étages des bombsites conformes à R6S Gemi Tactics (1F = rdc, 2F = 1, 3F 
     assert.deepEqual(Object.fromEntries(m.sites.map(s => [s.nom, s.etage])), sites, slug);
   }
 });
+
+test('visuels Ubisoft : badge WebP pour chaque agent, visuel ≤ 300 Ko et vignette pour chaque map', async () => {
+  const { statSync } = await import('node:fs');
+  const root = new URL('../', import.meta.url);
+  for (const o of operators) {
+    assert.equal(o.icone, `assets/agents/${o.id}.webp`, o.id);
+    assert.ok(statSync(new URL(o.icone, root)).size > 0, o.icone);
+  }
+  for (const m of maps) {
+    assert.equal(m.visuel, `assets/maps/${m.slug}.webp`, m.slug);
+    assert.equal(m.vignette, `assets/maps/vignettes/${m.slug}.webp`, m.slug);
+    assert.ok(statSync(new URL(m.visuel, root)).size <= 300 * 1024, m.visuel);
+    assert.ok(statSync(new URL(m.vignette, root)).size > 0, m.vignette);
+  }
+});

@@ -59,3 +59,14 @@ test('échappement des données', () => {
   assert.doesNotMatch(html, /<script>|<img src=x|<b>X|<i>M/);
   assert.doesNotMatch(html, /href="map\.html\?m=m"1/);
 });
+
+test('badges partout où un agent est cité : changements, bans, conseillés', () => {
+  const html = renderAgents(operators, season, maps);
+  const changes = html.match(/<section class="bloc changes"[\s\S]*?<\/section>/)[0];
+  assert.match(changes, /<img class="badge badge-change" src="assets\/agents\/doc\.webp" alt="Doc"/);
+  assert.match(changes, /alt="Thunderbird"/);
+  const bans = html.match(/<section class="bloc bans-top"[\s\S]*?<\/section>/)[0];
+  for (const camp of ['atk', 'def']) for (const t of season.bans[camp].taux) assert.ok(bans.includes(`src="assets/agents/${t.id}.webp" alt="${t.nom}"`), t.id);
+  const conseil = html.match(/<section class="bloc conseilles"[\s\S]*?<\/section>/)[0];
+  assert.equal((conseil.match(/<li class="conseil">\s*<img class="badge"/g) ?? []).length, (conseil.match(/<li class="conseil">/g) ?? []).length);
+});

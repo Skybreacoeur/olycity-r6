@@ -1,4 +1,4 @@
-/* Base minimale. Les jetons viennent de tokens.css. */
+/* Base partagée. Les jetons viennent de tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
@@ -7,24 +7,48 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
-h1, h2, h3 { font-family: var(--font-title); line-height: 1.2; }
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.1; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { max-width: 100%; }
 
-a { color: var(--red); text-underline-offset: 2px; }
+/* Liens secondaires : encre, soulignement discret. Le rouge est réservé à l'essentiel (.action). */
+a { color: inherit; text-decoration-color: var(--ink-faint); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
 
-:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 2px;
-  border-radius: var(--radius-1);
-}
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: var(--radius-1); }
 
 .num { font-variant-numeric: tabular-nums; }
+
+/* Action principale : aplat rouge OLYCITY. */
+.action {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5);
+  background: var(--red); color: var(--on-color); border-radius: var(--radius-2);
+  font: 700 0.9375rem var(--font-title); letter-spacing: 0.02em; text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.action:hover { background: #ff6170; }
+.action:active { transform: scale(0.97); }
+
+/* Provenance : petit, gris, liens gris. */
+.prov, .bloc-prov { font-size: 0.8125rem; color: var(--ink-faint); }
+.prov a, .bloc-prov a { color: var(--ink-dim); }
+.bloc-prov strong { color: var(--ink-dim); font-weight: 500; }
+.tag-olycity { font: 600 0.75rem var(--font-title); letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+
+/* Badges d'agents (visuels officiels Ubisoft, fond transparent). */
+.badge { display: block; flex: none; width: 40px; height: 40px; object-fit: contain; }
+.badge-vide {
+  display: grid; place-items: center; background: var(--surface-2); border-radius: var(--radius-2);
+  font: 700 1rem var(--font-title); color: var(--ink-dim);
+}
 
 /* En-tête et pied de page partagés. */
 .site-header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5);
-  padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line);
+  padding: var(--space-2) var(--gutter); background: var(--bg);
 }
 .wordmark { white-space: nowrap; font: 700 1.125rem var(--font-title); letter-spacing: 0.06em; color: var(--ink); text-decoration: none; }
 .wordmark span { color: var(--red); }
@@ -34,14 +58,20 @@ a { color: var(--red); text-underline-offset: 2px; }
   color: var(--ink-dim); font: 600 0.875rem var(--font-title); text-decoration: none;
 }
 .site-header nav a:hover { color: var(--ink); }
-.site-footer { padding: var(--space-5) var(--space-4); border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 0.8125rem; text-align: center; }
-.site-footer p { margin: 0; }
+.site-header nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px var(--red); }
+
+.site-footer { margin-top: var(--space-8); padding: var(--space-6) var(--gutter); background: var(--surface); color: var(--ink-faint); font-size: 0.8125rem; }
+.site-footer p { margin: 0 auto; width: var(--cadre); }
 
 /* Lien d'évitement : visible seulement au clavier. */
-.evitement { position: absolute; left: var(--space-3); top: -100px; z-index: 10; padding: var(--space-2) var(--space-3); background: var(--red); color: var(--bg); font-weight: 700; text-decoration: none; border-radius: var(--radius-2); }
+.evitement { position: absolute; left: var(--space-3); top: -100px; z-index: 10; padding: var(--space-2) var(--space-3); background: var(--red); color: var(--on-color); font-weight: 700; text-decoration: none; border-radius: var(--radius-2); }
 .evitement:focus { top: var(--space-3); }
-.site-header nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px var(--red); }
+
+.a-venir { padding: var(--space-5); background: var(--surface); border-radius: var(--radius-3); color: var(--ink-dim); }
+
 @media (max-width: 30rem) {
-  .site-header { padding: var(--space-1) var(--space-3); }
   .site-header nav a { padding: 0 var(--space-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

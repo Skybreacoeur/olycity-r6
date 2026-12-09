@@ -1,46 +1,81 @@
-/* Accueil : saison et grille des maps. Jetons uniquement. */
-.home { max-width: 72rem; margin: 0 auto; padding: var(--space-5) var(--space-4); display: grid; gap: var(--space-6); }
-.home h1 { margin: 0 0 var(--space-2); font-size: clamp(1.75rem, 6vw, 3rem); }
-.home h2 { margin: 0 0 var(--space-3); font-size: 1.25rem; }
-.eyebrow { margin: 0 0 var(--space-2); color: var(--red); font: 600 0.75rem var(--font-title); letter-spacing: 0.1em; text-transform: uppercase; }
-#season-root { display: grid; gap: var(--space-6); }
-.saison.bloc { border-top: 0; padding-top: 0; }
-.saison-date { margin: 0 0 var(--space-4); color: var(--ink-dim); }
-.bloc { border-top: 1px solid var(--line); padding-top: var(--space-4); }
-.bloc-prov { margin: 0 0 var(--space-3); font-size: 0.8125rem; color: var(--ink-dim); }
-.bloc-prov strong { color: var(--ink); }
+/* Accueil : grille des maps en images, puis saison et bans officiels. Jetons uniquement. */
+.home { display: grid; gap: var(--space-9); padding-top: var(--space-6); }
+.home > * { width: var(--cadre); margin-inline: auto; }
+#season-root { display: grid; gap: var(--space-9); }
+#season-root:empty { display: none; }
 
-.changements { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
-.changement { padding: var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-3); }
-.changement h3 { margin: 0 0 var(--space-2); font-size: 1rem; }
-.changement p { margin: 0; color: var(--ink-dim); font-size: 0.9375rem; }
+.home-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-5); }
+.home-tete h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; }
+.home-intro { margin: 0; max-width: 26rem; color: var(--ink-dim); font-size: 1.0625rem; }
 
-.bans-camp { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
-.bans-camp .camp-label { margin: 0; font: 600 0.75rem var(--font-title); text-transform: uppercase; letter-spacing: 0.06em; }
-.bans-camp[data-camp="atk"] .camp-label { color: var(--atk); }
-.bans-camp[data-camp="def"] .camp-label { color: var(--def); }
-.bans-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.ban { padding: var(--space-1) var(--space-3); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-2); }
-.bans-camp[data-camp="atk"] .ban { border-left: 3px solid var(--atk); }
-.bans-camp[data-camp="def"] .ban { border-left: 3px solid var(--def); }
-.ban-pct { font: 700 0.9375rem var(--font-title); margin-left: var(--space-1); }
-
-.map-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
-@media (min-width: 64rem) { .map-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* Grille : 3 colonnes, Banque (changée cette saison) en 2 × 2. */
+.map-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; }
+.map-card-une { grid-column: span 2; grid-row: span 2; }
 .map-card a {
-  display: grid; align-content: start; height: 100%; color: var(--ink); text-decoration: none;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden;
+  position: relative; isolation: isolate; display: grid; align-content: end; height: 100%; min-height: 100%;
+  aspect-ratio: 16 / 9; overflow: hidden; color: var(--ink); text-decoration: none; background: var(--surface);
+  border-radius: var(--radius-2);
 }
-.map-card a:hover { border-color: var(--red); }
-.map-thumb-wrap { display: block; aspect-ratio: 16 / 9; background: var(--surface-2); }
-.map-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
-.map-card-body { flex-wrap: wrap; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-2); }
-.map-nom { font: 600 1rem var(--font-title); }
-.badge-pro { padding: 0 var(--space-2); font: 600 0.6875rem var(--font-title); letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); border-radius: var(--radius-1); }
-.map-note { padding: 0 var(--space-3) var(--space-3); font-size: 0.8125rem; color: var(--ink-dim); }
-.a-venir { padding: var(--space-5); border: 1px dashed var(--line); border-radius: var(--radius-3); color: var(--ink-dim); }
+.map-card-une a { aspect-ratio: auto; }
+.map-visuel { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.map-visuel-plan { object-fit: contain; }
+.map-card a::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgb(12 13 17 / 0.92) 0%, rgb(12 13 17 / 0.4) 38%, rgb(12 13 17 / 0) 65%);
+}
+.map-card-texte { display: grid; gap: 2px; padding: var(--space-3) var(--space-4); }
+.map-nom { font: 700 1.25rem var(--font-title); text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.1; overflow-wrap: anywhere; }
+.map-card-une .map-nom { font-size: clamp(1.75rem, 4vw, 3rem); }
+.map-card-une .map-card-texte { padding: var(--space-5); }
+.map-note { font-size: 0.9375rem; color: var(--ink); }
+.badge-pro {
+  position: absolute; top: var(--space-2); right: var(--space-2); padding: 2px var(--space-2);
+  background: var(--voile); border-radius: var(--radius-1);
+  font: 700 0.6875rem var(--font-title); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+}
+.map-card a:focus-visible { outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .map-card a:hover .map-visuel { transform: scale(1.04); }
+  .map-card a:hover .map-nom { color: var(--red); }
+}
 
-@media (min-width: 48rem) {
-  .home { padding: var(--space-7) var(--space-5); }
-  .site-header { padding: var(--space-3) var(--space-5); }
+/* Saison : titre à gauche, changements en deux colonnes de texte. */
+.saison { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-4) var(--space-8); }
+.saison h2, .bans h2 { margin: 0 0 var(--space-2); font-size: clamp(1.5rem, 3vw, 2rem); text-transform: uppercase; }
+.saison-date { margin: 0; color: var(--ink-dim); }
+.changements { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
+.changement h3 { margin: 0 0 var(--space-2); font-size: 1.125rem; }
+.changement p { margin: 0; color: var(--ink-dim); font-size: 0.9375rem; }
+.saison-prov { grid-column: 2; margin: 0; }
+
+/* Bans officiels : deux colonnes de badges, taux en gros chiffres. */
+.bans { display: grid; grid-template-columns: minmax(0, 20rem) repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-7); align-items: start; }
+.bans-tete .bloc-prov { margin: 0 0 var(--space-3); }
+.bans-plus { margin: 0; font-size: 0.9375rem; }
+[data-camp="atk"] { --camp: var(--atk); }
+[data-camp="def"] { --camp: var(--def); }
+.bans-camp .camp-label { margin: 0 0 var(--space-2); padding-bottom: var(--space-2); font: 700 0.875rem var(--font-title); text-transform: uppercase; letter-spacing: 0.08em; color: var(--camp); box-shadow: inset 0 -2px var(--camp); }
+.bans-liste { list-style: none; margin: 0; padding: 0; display: grid; }
+.ban { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.ban + .ban { border-top: 1px solid var(--line); }
+.ban-nom { font: 600 1rem var(--font-title); }
+.ban-pct { font: 700 1.375rem var(--font-title); text-align: right; }
+
+@media (max-width: 64rem) {
+  .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-card-une { grid-row: span 1; }
+  .map-card-une a { aspect-ratio: 16 / 9; }
+  .saison, .bans { grid-template-columns: 1fr; }
+  .saison-prov { grid-column: auto; }
+  .bans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bans-tete { grid-column: 1 / -1; }
 }
+@media (max-width: 40rem) {
+  .home { gap: var(--space-8); padding-top: var(--space-4); }
+  .home-tete { margin-bottom: var(--space-4); }
+  .map-nom { font-size: 1rem; }
+  .map-card-texte { padding: var(--space-2) var(--space-3); }
+  .changements { grid-template-columns: 1fr; gap: var(--space-4); }
+  .bans { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .map-visuel { transition: none; } }

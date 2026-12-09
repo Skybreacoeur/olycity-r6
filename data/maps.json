@@ -361,7 +361,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#bank"
+    "strats": "https://strats.olycity.fr/#bank",
+    "visuel": "assets/maps/bank.webp",
+    "vignette": "assets/maps/vignettes/bank.webp"
   },
   {
     "slug": "border",
@@ -713,7 +715,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#border"
+    "strats": "https://strats.olycity.fr/#border",
+    "visuel": "assets/maps/border.webp",
+    "vignette": "assets/maps/vignettes/border.webp"
   },
   {
     "slug": "calypso-casino",
@@ -764,7 +768,9 @@
         "periode": "publié le 2026-05-17"
       }
     ],
-    "strats": null
+    "strats": null,
+    "visuel": "assets/maps/calypso-casino.webp",
+    "vignette": "assets/maps/vignettes/calypso-casino.webp"
   },
   {
     "slug": "chalet",
@@ -1120,7 +1126,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#chalet"
+    "strats": "https://strats.olycity.fr/#chalet",
+    "visuel": "assets/maps/chalet.webp",
+    "vignette": "assets/maps/vignettes/chalet.webp"
   },
   {
     "slug": "clubhouse",
@@ -1479,7 +1487,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#clubhouse"
+    "strats": "https://strats.olycity.fr/#clubhouse",
+    "visuel": "assets/maps/clubhouse.webp",
+    "vignette": "assets/maps/vignettes/clubhouse.webp"
   },
   {
     "slug": "coastline",
@@ -1832,7 +1842,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#coastline"
+    "strats": "https://strats.olycity.fr/#coastline",
+    "visuel": "assets/maps/coastline.webp",
+    "vignette": "assets/maps/vignettes/coastline.webp"
   },
   {
     "slug": "consulate",
@@ -2187,7 +2199,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#consulate"
+    "strats": "https://strats.olycity.fr/#consulate",
+    "visuel": "assets/maps/consulate.webp",
+    "vignette": "assets/maps/vignettes/consulate.webp"
   },
   {
     "slug": "fortress",
@@ -2543,7 +2557,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#fortress"
+    "strats": "https://strats.olycity.fr/#fortress",
+    "visuel": "assets/maps/fortress.webp",
+    "vignette": "assets/maps/vignettes/fortress.webp"
   },
   {
     "slug": "kafe",
@@ -2901,7 +2917,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#kafe"
+    "strats": "https://strats.olycity.fr/#kafe",
+    "visuel": "assets/maps/kafe.webp",
+    "vignette": "assets/maps/vignettes/kafe.webp"
   },
   {
     "slug": "kanal",
@@ -2957,7 +2975,9 @@
         "periode": "lu le 2026-12-09"
       }
     ],
-    "strats": "https://strats.olycity.fr/#kanal"
+    "strats": "https://strats.olycity.fr/#kanal",
+    "visuel": "assets/maps/kanal.webp",
+    "vignette": "assets/maps/vignettes/kanal.webp"
   },
   {
     "slug": "lair",
@@ -3308,7 +3328,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#lair"
+    "strats": "https://strats.olycity.fr/#lair",
+    "visuel": "assets/maps/lair.webp",
+    "vignette": "assets/maps/vignettes/lair.webp"
   },
   {
     "slug": "nighthavenlabs",
@@ -3655,7 +3677,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#nighthaven"
+    "strats": "https://strats.olycity.fr/#nighthaven",
+    "visuel": "assets/maps/nighthavenlabs.webp",
+    "vignette": "assets/maps/vignettes/nighthavenlabs.webp"
   },
   {
     "slug": "oregon",
@@ -4020,7 +4044,9 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#oregon"
+    "strats": "https://strats.olycity.fr/#oregon",
+    "visuel": "assets/maps/oregon.webp",
+    "vignette": "assets/maps/vignettes/oregon.webp"
   },
   {
     "slug": "outback",
@@ -4066,7 +4092,9 @@
         "periode": "publié le 2026-02-22 (Y11S1)"
       }
     ],
-    "strats": "https://strats.olycity.fr/#outback"
+    "strats": "https://strats.olycity.fr/#outback",
+    "visuel": "assets/maps/outback.webp",
+    "vignette": "assets/maps/vignettes/outback.webp"
   },
   {
     "slug": "villa",
@@ -4420,6 +4448,8 @@
         "origine": "OLYCITY"
       }
     ],
-    "strats": "https://strats.olycity.fr/#villa"
+    "strats": "https://strats.olycity.fr/#villa",
+    "visuel": "assets/maps/villa.webp",
+    "vignette": "assets/maps/vignettes/villa.webp"
   }
 ]

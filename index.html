@@ -20,13 +20,16 @@
     <nav aria-label="Principal"><a href="index.html" aria-current="page">Accueil</a><a href="index.html#maps">Maps</a><a href="agents.html">Agents</a></nav>
   </header>
   <main class="home" id="main">
-    <div id="season-root" aria-live="polite"><p class="a-venir">Chargement…</p></div>
-    <section class="bloc" id="maps" aria-labelledby="maps-titre">
-      <h2 id="maps-titre">Pool classé · 15 maps</h2>
-      <div id="maps-root"></div>
+    <section class="maps" id="maps" aria-labelledby="maps-titre">
+      <div class="home-tete">
+        <h1 id="maps-titre">Choisis la map</h1>
+        <p class="home-intro">Les 15 maps du classé Y11S4. Pour chacune : le plan, nos bans et une compo par bombsite.</p>
+      </div>
+      <div id="maps-root"><p class="a-venir">Chargement…</p></div>
     </section>
+    <div id="season-root"></div>
   </main>
-  <footer class="site-footer"><p>Plans et visuels : Ubisoft. Site de fans non officiel.</p></footer>
+  <footer class="site-footer"><p>Visuels, badges et plans : Ubisoft. Site de fans non officiel.</p></footer>
   <script type="module" src="js/home-page.mjs"></script>
 </body>
 </html>

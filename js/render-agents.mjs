@@ -1,5 +1,6 @@
 // Rendu de la page agents. Fonctions pures : données en entrée, chaîne en sortie.
 import { escapeHtml as esc, safeUrl } from './html.mjs';
+import { badge, findOp } from './badge.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
 const CHANGES = ['doc', 'thunderbird', 'mbz-19', 'shotguns'];
@@ -31,23 +32,24 @@ function link(url, label) {
   return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : esc(label);
 }
 
-function renderChanges(season) {
+function renderChanges(season, operators) {
   const items = (season?.changements ?? []).filter(c => CHANGES.includes(c.id));
   if (!items.length) return '';
   const src = link(season.url, season.source ?? 'Source officielle');
   return `<section class="bloc changes" aria-labelledby="h-changes"><h2 id="h-changes">Ce qui change cette saison</h2>
-    <ul class="cards">${items.map(c => `<li class="card" data-change="${esc(c.id)}">
-      <h3>${esc(c.titre)}</h3><p>${esc(c.texte)}</p>
-      <p class="prov"><span class="src">${src}</span> <span class="periode">· ${esc(PERIODE_CHANGES)}</span></p></li>`).join('')}</ul></section>`;
+    <ul class="changes-liste">${items.map(c => `<li class="change" data-change="${esc(c.id)}">
+      ${findOp(operators, c.id) ? badge(operators, c.id, { size: 56, cls: 'badge-change' }) : ''}
+      <div class="change-texte"><h3>${esc(c.titre)}</h3><p>${esc(c.texte)}</p></div></li>`).join('')}</ul>
+    <p class="prov"><span class="src">${src}</span> <span class="periode">· ${esc(PERIODE_CHANGES)}</span></p></section>`;
 }
 
-function renderBanBars(season) {
+function renderBanBars(season, operators) {
   const bans = season?.bans ?? {};
   const camps = ['atk', 'def'].filter(c => (bans[c]?.taux ?? []).length);
   if (!camps.length) return '';
   const blocs = camps.map(c => {
     const b = bans[c];
-    const rows = b.taux.map(t => `<li class="ban-ligne"><span class="ban-nom">${esc(t.nom)}</span>
+    const rows = b.taux.map(t => `<li class="ban-ligne">${badge(operators, t.id, { size: 32 })}<span class="ban-nom" aria-hidden="true">${esc(t.nom)}</span>
       <span class="ban-piste"><span class="ban-barre" role="meter" aria-label="${esc(t.nom)} : ${esc(t.pct)} % de bans" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${esc(t.pct)}" style="width:${Math.max(0, Math.min(100, Number(t.pct) || 0))}%"></span></span>
       <span class="ban-pct num">${esc(t.pct)} %</span></li>`).join('');
     return `<div class="bans-bloc" data-camp="${c}"><h3>${CAMP_LABEL[c]}</h3><ul class="ban-liste">${rows}</ul>
@@ -63,7 +65,7 @@ function renderConseilles(operators, maps) {
     const top = topOperators(operators, maps, c);
     if (!top.length) return '';
     return `<div class="conseil-bloc" data-camp="${c}"><h3>${CAMP_LABEL[c]}</h3><ol class="conseil-liste">${top.map(t => `<li class="conseil">
-      <strong class="conseil-nom">${esc(t.nom)}</strong> <span class="conseil-n num">${esc(t.count)} ${t.count > 1 ? 'compos' : 'compo'}</span>
+      ${badge(operators, t.id, { size: 48 })}<strong class="conseil-nom" aria-hidden="true">${esc(t.nom)}</strong> <span class="conseil-n num">${esc(t.count)} ${t.count > 1 ? 'compos' : 'compo'}</span>
       <span class="conseil-maps">${t.maps.map(m => /^[\w-]+$/.test(m.slug) ? `<a href="map.html?m=${esc(m.slug)}">${esc(m.nom)}</a>` : esc(m.nom)).join(', ')}</span></li>`).join('')}</ol></div>`;
   }).join('');
   if (!blocs) return '';
@@ -75,5 +77,5 @@ function renderConseilles(operators, maps) {
 /** Page agents : changements de saison, taux de ban officiels, agents conseillés. */
 export function renderAgents(operators, season, maps) {
   return `<header class="agents-tete"><p class="map-en">${esc(season?.saison ?? '')}${season?.nom ? ' · ' + esc(season.nom) : ''}</p><h1>Agents</h1></header>
-    ${renderChanges(season)}${renderBanBars(season)}${renderConseilles(operators, maps)}`;
+    ${renderChanges(season, operators)}${renderBanBars(season, operators)}${renderConseilles(operators, maps)}`;
 }
