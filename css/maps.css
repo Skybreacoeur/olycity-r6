@@ -103,7 +103,7 @@
 .comp-label small { display: block; margin-top: 4px; font: 500 0.6875rem var(--font-body); letter-spacing: 0.02em; text-transform: none; color: var(--ink-faint); }
 .ban-rang { align-self: center; font: 700 0.75rem var(--font-title); color: var(--ink-faint); min-width: 1ch; }
 .ban-info { font-size: 0.75rem; color: var(--ink-faint); }
-.ban:first-child .ban-info { color: var(--red); font: 700 0.625rem var(--font-title); letter-spacing: 0.12em; text-transform: uppercase; }
+.ban-info .tag-olycity { font-size: 0.625rem; }
 .comp-bans .comp-label { margin: 0; }
 .bans-liste { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .ban { display: flex; align-items: center; gap: var(--space-3); padding: 6px var(--space-4) 6px 6px; background: var(--surface-2); border: 1px solid var(--line); }

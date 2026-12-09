@@ -163,18 +163,24 @@ test('carte de compo : « Choix OLYCITY » + BANS du camp joué (on bannit le ca
   const [def, atk] = blocs;
   assert.doesNotMatch(def.split('>')[0], / hidden/, 'défense visible par défaut');
   assert.match(atk.split('>')[0], / hidden/, 'attaque masquée');
-  // En défense, on bannit des attaquants : notre choix d'abord, puis les plus bannis (sans doublon).
+  // En défense, on bannit des attaquants : les 3 choix OLYCITY de la map, dans l'ordre, tels quels.
   assert.equal((def.match(/<li class="ban" data-camp="atk">/g) ?? []).length, 3);
   assert.doesNotMatch(def, /<li class="ban" data-camp="def">/);
-  assert.match(def, /<span class="ban-rang num" aria-hidden="true">1<\/span>[\s\S]*?alt="Dokkaebi"[\s\S]*?Choix OLYCITY/);
-  assert.match(def, /alt="Solid Snake"[\s\S]*?58 %/);
+  const ordre = bloc => [...bloc.matchAll(/class="badge badge-ban" src="assets\/agents\/(\w+)\.webp"/g)].map(m => m[1]);
+  assert.deepEqual(ordre(def), bank.bans.atk);
+  assert.deepEqual(bank.bans.atk, ['solidsnake', 'ace', 'thermite']);
+  assert.equal((def.match(/<span class="ban-info"><span class="tag-olycity">Choix OLYCITY<\/span><\/span>/g) ?? []).length, 3);
+  assert.doesNotMatch(def, /des parties/, 'pas de complément par les taux : la liste OLYCITY est complète');
   assert.match(def, /En défense, on bannit un attaquant à chaque round/);
+  assert.match(def, /Un ban ne vise que l'équipe adverse/);
   assert.match(def, /tout repart à zéro/);
   assert.match(def, /les plus visés sont Mira/);
   // En attaque, on bannit des défenseurs.
   assert.equal((atk.match(/<li class="ban" data-camp="def">/g) ?? []).length, 3);
-  assert.match(atk, /<span class="ban-rang num" aria-hidden="true">1<\/span>[\s\S]*?alt="Azami"/);
-  assert.match(atk, /alt="Mira"[\s\S]*?89 %/);
+  assert.deepEqual(ordre(atk), ['mira', 'kaid', 'bandit'], 'Banque en attaque : Mira avant tout');
+  assert.match(atk, /les plus visés sont Solid Snake \(<span class="num">58 %<\/span>\) et Ace/);
+  // Source des taux affichés une seule fois (même page Ubisoft pour les deux camps).
+  assert.equal((atk.match(/designers-notes-y11s3-midseason-update/g) ?? []).length, 1);
   assert.doesNotMatch(card, /aux deux équipes/);
   assert.ok(card.indexOf('comp-bans') < card.indexOf('<h3 class="comp-label">Picks</h3>'), 'BANS avant PICKS');
   assert.match(html, /<details class="notes"><summary>/);
@@ -216,15 +222,34 @@ test('compos : bombsite sans compo pour un camp → message ; un seul camp → p
   assert.match(deux, /Pas de compo défense pour ce bombsite/);
 });
 
-test('aucun banni dans les compos de la même map (titulaires et remplaçants), sur les 15 maps', () => {
+test('bans des 12 maps : 3 choix OLYCITY par camp rendus tels quels ; un ban peut aussi être dans nos picks', () => {
+  let banEtPick = 0;
   for (const m of real) {
-    const html = renderCompos(m, operators);
-    const picks = section(html, /<div class="comp-picks">[\s\S]*<\/section>/);
-    for (const camp of ['atk', 'def']) for (const id of m.bans?.[camp] ?? []) {
-      assert.match(html, new RegExp(`<img class="badge badge-ban" src="assets/agents/${id}\\.webp" alt="${re(nom(id))}"`), `${m.slug} ${id}`);
-      assert.ok(!picks.includes(`assets/agents/${id}.webp`), `${m.slug} : banni ${id} présent dans une compo`);
+    for (const camp of ['def', 'atk']) {
+      const cible = camp === 'def' ? 'atk' : 'def';
+      if (!(m.bans?.[cible] ?? []).length) continue;
+      const html = renderCompos(m, operators, { season, camp });
+      const bloc = section(html, new RegExp(`<div class="ban-bloc" data-camp="${camp}">[\\s\\S]*?<\\/p><\\/div>`));
+      const ordre = [...bloc.matchAll(/class="badge badge-ban" src="assets\/agents\/(\w+)\.webp" alt="([^"]+)"/g)];
+      assert.deepEqual(ordre.map(x => x[1]), m.bans[cible], `${m.slug} ${camp}`);
+      ordre.forEach(x => assert.equal(x[2], nom(x[1]), `${m.slug} ${x[1]}`));
+      const picks = section(html, /<div class="comp-picks">[\s\S]*<\/section>/);
+      for (const id of m.bans[camp] ?? []) if (picks.includes(`assets/agents/${id}.webp`)) banEtPick += 1;
     }
   }
+  assert.ok(banEtPick > 0, 'nos bans peuvent viser des agents de nos propres compos');
+});
+
+test('bans : liste de la map incomplète → complément par les taux Ubisoft (avec %), sans doublon', () => {
+  const un = { ...full, bans: { atk: ['thermite'], def: ['mira'], origine: 'OLYCITY' } };
+  const def = section(renderCompos(un, operators, { season }), /<div class="ban-bloc" data-camp="def"[\s\S]*?<\/p><\/div>/);
+  const ordre = [...def.matchAll(/assets\/agents\/(\w+)\.webp/g)].map(x => x[1]);
+  assert.deepEqual(ordre, ['thermite', 'solidsnake', 'ace']);
+  assert.equal((def.match(/Choix OLYCITY/g) ?? []).length, 1);
+  assert.match(def, /alt="Solid Snake"[\s\S]*?58 %<\/span> des parties/);
+  const trop = { ...full, bans: { atk: ['ace', 'ace', 'ram', 'thermite', 'fuze'], def: ['mira'], origine: 'OLYCITY' } };
+  const t = section(renderCompos(trop, operators, { season }), /<div class="ban-bloc" data-camp="def"[\s\S]*?<\/p><\/div>/);
+  assert.deepEqual([...t.matchAll(/assets\/agents\/(\w+)\.webp/g)].map(x => x[1]), ['ace', 'ram', 'thermite']);
 });
 
 test('map sans compo ni ban (Kanal, Outback, Casino) : message, notes dépliées, pas de carte vide', () => {

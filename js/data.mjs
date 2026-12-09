@@ -25,6 +25,12 @@ function checkSourced(obj, where, errors, { needUrl }) {
   }
 }
 
+/** Agents les plus bannis en classé (Ubisoft, Y11S3.1 · classé PC Platine+ : Mira 89 %, Solid Snake 58 %,
+ *  Kaid 50 %, Ace 44 %) : titulaires, ils doivent avoir au moins 2 remplaçants. */
+export const TRES_BANNIS = ['mira', 'solidsnake', 'kaid', 'ace'];
+/** Nombre maximal de bans conseillés par camp et par map (ordre de priorité). */
+export const MAX_BANS = 3;
+
 function checkCompo(compo, camp, where, byId, errors) {
   if (!filled(compo.site)) errors.push(`${where} : site manquant`);
   if (!filled(compo.origine) && !filled(compo.source)) errors.push(`${where} : ni « origine » ni « source »`);
@@ -42,8 +48,11 @@ function checkCompo(compo, camp, where, byId, errors) {
     seen.add(a.id);
     if (!filled(a.poste)) errors.push(`${where} : poste manquant pour « ${a.id} »`);
     if (!Array.isArray(a.alt) || a.alt.length < 1) errors.push(`${where} : « ${a.id} » sans alternative`);
-    else for (const alt of a.alt) {
-      checkId(alt, `alternative de ${a.id}`);
+    else {
+      for (const alt of a.alt) checkId(alt, `alternative de ${a.id}`);
+      if (new Set(a.alt).size !== a.alt.length) errors.push(`${where} : alternative en double pour « ${a.id} »`);
+      if (a.alt.includes(a.id)) errors.push(`${where} : « ${a.id} » en alternative de lui-même`);
+      if (TRES_BANNIS.includes(a.id) && a.alt.length < 2) errors.push(`${where} : « ${a.id} » très banni, 2 remplaçants attendus`);
     }
   }
 }
@@ -69,13 +78,19 @@ export function validateMaps(maps, operators) {
       }
     }
     for (const camp of ['atk', 'def']) {
-      const bans = m.bans?.[camp] ?? [];
+      // Siege X : bans.atk = les attaquants qu'on bannit quand on défend, bans.def = les défenseurs
+      // qu'on bannit quand on attaque (1 par round, cumulés jusqu'au changement de côté).
+      // Un ban ne vise que l'équipe adverse : il peut viser un agent de nos propres compos.
+      const brut = m.bans?.[camp] ?? [];
+      if (!Array.isArray(brut)) errors.push(`${where} : bans ${camp} doit être une liste`);
+      const bans = Array.isArray(brut) ? brut : [];
+      if (bans.length > MAX_BANS) errors.push(`${where} : ${bans.length} bans ${camp}, ${MAX_BANS} au plus`);
+      if (new Set(bans).size !== bans.length) errors.push(`${where} : ban ${camp} en double`);
       for (const id of bans) {
         const op = byId.get(id);
         if (!op) errors.push(`${where} : ban inconnu « ${id} »`);
         else if (op.camp !== camp) errors.push(`${where} : ban « ${id} » du mauvais camp`);
       }
-      // Siege X : on bannit des agents du camp adverse, round par round ; aucun conflit avec nos compos.
       if (bans.length && !filled(m.bans.origine) && !filled(m.bans.source)) {
         errors.push(`${where} : bans sans « origine » ni « source »`);
       }

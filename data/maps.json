@@ -49,10 +49,14 @@
     ],
     "bans": {
       "atk": [
-        "dokkaebi"
+        "solidsnake",
+        "ace",
+        "thermite"
       ],
       "def": [
-        "azami"
+        "mira",
+        "kaid",
+        "bandit"
       ],
       "origine": "OLYCITY"
     },
@@ -81,7 +85,8 @@
               "id": "castle",
               "poste": "Soutien / gadgets",
               "alt": [
-                "goyo"
+                "goyo",
+                "azami"
               ]
             },
             {
@@ -134,7 +139,8 @@
               "id": "goyo",
               "poste": "Soutien / gadgets",
               "alt": [
-                "castle"
+                "castle",
+                "azami"
               ]
             },
             {
@@ -281,7 +287,8 @@
               "id": "solidsnake",
               "poste": "Info / drone",
               "alt": [
-                "iana"
+                "iana",
+                "dokkaebi"
               ]
             }
           ],
@@ -326,7 +333,8 @@
               "id": "solidsnake",
               "poste": "Info / drone",
               "alt": [
-                "iana"
+                "iana",
+                "dokkaebi"
               ]
             }
           ],
@@ -410,10 +418,14 @@
     ],
     "bans": {
       "atk": [
-        "thermite"
+        "solidsnake",
+        "ace",
+        "ram"
       ],
       "def": [
-        "mira"
+        "mira",
+        "mute",
+        "azami"
       ],
       "origine": "OLYCITY"
     },
@@ -565,7 +577,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -610,7 +623,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace"
+                "ace",
+                "thermite"
               ]
             },
             {
@@ -655,7 +669,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace"
+                "ace",
+                "thermite"
               ]
             },
             {
@@ -701,7 +716,7 @@
         "origine": "OLYCITY"
       },
       {
-        "texte": "Ban défense : Mira, la défenseuse la plus bannie en classé, n'est dans aucune de nos compos ici. Mute reste titulaire sur les trois bombsites, on ne le bannit donc pas.",
+        "texte": "Bans en attaque : Mira d'abord, puis Mute, conseillé sur les trois bombsites, et Azami. En Siege X un ban ne vise que l'équipe adverse : on peut bannir Mute même si on le joue nous-mêmes en défense.",
         "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
         "periode": "Y11S3.1 · classé PC Platine+",
@@ -822,9 +837,13 @@
     ],
     "bans": {
       "atk": [
-        "thermite"
+        "solidsnake",
+        "ace",
+        "thatcher"
       ],
       "def": [
+        "mira",
+        "azami",
         "kaid"
       ],
       "origine": "OLYCITY"
@@ -908,7 +927,8 @@
               "id": "mute",
               "poste": "Anti-ouverture",
               "alt": [
-                "bandit"
+                "bandit",
+                "kaid"
               ]
             },
             {
@@ -937,7 +957,8 @@
               "id": "bandit",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -976,7 +997,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -1021,7 +1043,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace"
+                "ace",
+                "thermite"
               ]
             },
             {
@@ -1066,7 +1089,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -1180,9 +1204,13 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake"
+        "ace",
+        "solidsnake",
+        "thermite"
       ],
       "def": [
+        "mira",
+        "azami",
         "kaid"
       ],
       "origine": "OLYCITY"
@@ -1242,7 +1270,8 @@
               "id": "mute",
               "poste": "Anti-ouverture",
               "alt": [
-                "tubarao"
+                "tubarao",
+                "kaid"
               ]
             },
             {
@@ -1265,7 +1294,8 @@
               "id": "bandit",
               "poste": "Anti-ouverture",
               "alt": [
-                "tubarao"
+                "tubarao",
+                "kaid"
               ]
             },
             {
@@ -1480,7 +1510,7 @@
         "origine": "OLYCITY"
       },
       {
-        "texte": "Ban défense : Kaid, deuxième défenseur le plus banni en classé, n'est pas dans nos compos ici. Azami est titulaire sur les trois bombsites : on ne la bannit pas.",
+        "texte": "Bans en attaque : Mira, puis Azami, conseillée sur les trois bombsites, puis Kaid. Si l'adversaire bannit notre Mira, Maestro ou Doc la remplacent.",
         "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
         "periode": "Y11S3.1 · classé PC Platine+",
@@ -1536,10 +1566,14 @@
     ],
     "bans": {
       "atk": [
-        "thatcher"
+        "ace",
+        "solidsnake",
+        "dokkaebi"
       ],
       "def": [
-        "mira"
+        "mira",
+        "mozzie",
+        "mute"
       ],
       "origine": "OLYCITY"
     },
@@ -1835,7 +1869,7 @@
         "periode": "non précisée par la source, relevé le 2026-12-09"
       },
       {
-        "texte": "Mozzie est conseillé sur les trois bombsites : on le garde. Ban défense : Mira, absente de nos compos ici et la plus bannie en classé.",
+        "texte": "Mozzie est conseillé sur les trois bombsites : c'est notre deuxième ban en attaque, après Mira, la défenseuse la plus bannie en classé. En défense, on le garde dans nos compos : un ban ne vise que l'équipe adverse.",
         "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
         "periode": "Y11S3.1 · classé PC Platine+",
@@ -1896,10 +1930,14 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake"
+        "ace",
+        "solidsnake",
+        "blackbeard"
       ],
       "def": [
-        "kaid"
+        "mira",
+        "kaid",
+        "smoke"
       ],
       "origine": "OLYCITY"
     },
@@ -1928,7 +1966,8 @@
               "id": "bandit",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -2192,7 +2231,7 @@
         "periode": "non précisée par la source, relevé le 2026-12-09"
       },
       {
-        "texte": "Blackbeard est conseillé sur les trois bombsites en attaque : on le garde. Ban attaque : Solid Snake, l'attaquant le plus banni en classé, absent de nos compos ici.",
+        "texte": "Blackbeard est conseillé sur les trois bombsites en attaque : on le garde dans nos compos et il est notre troisième ban en défense, après Ace et Solid Snake, l'attaquant le plus banni en classé.",
         "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
         "periode": "Y11S3.1 · classé PC Platine+",
@@ -2248,10 +2287,14 @@
     ],
     "bans": {
       "atk": [
-        "ram"
+        "solidsnake",
+        "ace",
+        "thatcher"
       ],
       "def": [
-        "mira"
+        "mira",
+        "goyo",
+        "smoke"
       ],
       "origine": "OLYCITY"
     },
@@ -2611,10 +2654,14 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake"
+        "ace",
+        "solidsnake",
+        "ram"
       ],
       "def": [
-        "mira"
+        "mira",
+        "mute",
+        "kaid"
       ],
       "origine": "OLYCITY"
     },
@@ -2910,7 +2957,7 @@
         "origine": "OLYCITY"
       },
       {
-        "texte": "Mute (anti-ouverture) est conseillé sur le Bar et la Cuisine : on le garde. Ban défense : Mira, absente de nos compos ici et la plus bannie en classé.",
+        "texte": "Mute (anti-ouverture) est conseillé sur le Bar et la Cuisine : on le garde en défense, et il est notre deuxième ban en attaque, après Mira, la défenseuse la plus bannie en classé.",
         "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
         "periode": "Y11S3.1 · classé PC Platine+",
@@ -3029,9 +3076,13 @@
     ],
     "bans": {
       "atk": [
-        "thermite"
+        "solidsnake",
+        "ace",
+        "blackbeard"
       ],
       "def": [
+        "mira",
+        "bandit",
         "kaid"
       ],
       "origine": "OLYCITY"
@@ -3061,7 +3112,8 @@
               "id": "bandit",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -3106,7 +3158,8 @@
               "id": "bandit",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -3135,7 +3188,8 @@
               "id": "mute",
               "poste": "Anti-ouverture",
               "alt": [
-                "bandit"
+                "bandit",
+                "kaid"
               ]
             },
             {
@@ -3182,7 +3236,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -3197,7 +3252,8 @@
               "id": "maverick",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -3226,7 +3282,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -3271,7 +3328,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -3317,11 +3375,11 @@
         "origine": "OLYCITY"
       },
       {
-        "texte": "Ace, Blackbeard et Solid Snake sont conseillés sur les trois bombsites : on ne les bannit pas ; si l'adversaire bannit Solid Snake, prévoir Iana ou Dokkaebi.",
+        "texte": "Ace, Blackbeard et Solid Snake sont conseillés sur les trois bombsites : ce sont nos trois bans en défense. En attaque, si l'adversaire bannit notre Solid Snake, prévoir Iana ou Dokkaebi ; s'il bannit Ace, Hibana ou Thermite.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Wamai est conseillé sur les trois bombsites : on le garde. Ban défense : Kaid, deuxième défenseur le plus banni en classé, que nos compos n'utilisent pas ici.",
+        "texte": "Wamai est conseillé sur les trois bombsites : on le garde. Bans en attaque : Mira, puis Bandit (deux bombsites) et Kaid, le deuxième défenseur le plus banni en classé.",
         "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
         "periode": "Y11S3.1 · classé PC Platine+",
@@ -3382,10 +3440,14 @@
     ],
     "bans": {
       "atk": [
-        "thermite"
+        "solidsnake",
+        "ace",
+        "maverick"
       ],
       "def": [
-        "kaid"
+        "mira",
+        "tubarao",
+        "bandit"
       ],
       "origine": "OLYCITY"
     },
@@ -3414,14 +3476,16 @@
               "id": "bandit",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
               "id": "tubarao",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -3466,7 +3530,8 @@
               "id": "mute",
               "poste": "Anti-ouverture",
               "alt": [
-                "bandit"
+                "bandit",
+                "kaid"
               ]
             },
             {
@@ -3503,14 +3568,16 @@
               "id": "bandit",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
               "id": "tubarao",
               "poste": "Anti-ouverture",
               "alt": [
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -3533,7 +3600,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -3547,7 +3615,8 @@
               "id": "maverick",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -3576,7 +3645,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace"
+                "ace",
+                "thermite"
               ]
             },
             {
@@ -3621,7 +3691,8 @@
               "id": "ace",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             },
             {
@@ -3652,7 +3723,8 @@
               "id": "maverick",
               "poste": "Ouverture",
               "alt": [
-                "hibana"
+                "hibana",
+                "thermite"
               ]
             }
           ],
@@ -3736,10 +3808,14 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake"
+        "ace",
+        "solidsnake",
+        "thermite"
       ],
       "def": [
-        "mira"
+        "mira",
+        "smoke",
+        "azami"
       ],
       "origine": "OLYCITY"
     },
@@ -4030,7 +4106,7 @@
         "origine": "OLYCITY"
       },
       {
-        "texte": "Smoke est conseillé sur les trois bombsites : on le garde. Ban défense : Mira, absente de nos compos ici et la plus bannie en classé.",
+        "texte": "Smoke est conseillé sur les trois bombsites : on le garde en défense, et il est notre deuxième ban en attaque, après Mira, la défenseuse la plus bannie en classé.",
         "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
         "periode": "Y11S3.1 · classé PC Platine+",
@@ -4146,10 +4222,14 @@
     ],
     "bans": {
       "atk": [
-        "ram"
+        "solidsnake",
+        "ace",
+        "blackbeard"
       ],
       "def": [
-        "kaid"
+        "mira",
+        "mozzie",
+        "wamai"
       ],
       "origine": "OLYCITY"
     },

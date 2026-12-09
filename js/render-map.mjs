@@ -110,30 +110,38 @@ const NB_BANS = 3;
  * Bloc BANS pour le camp qu'on joue (Siege X, classé) : chaque équipe bannit un agent
  * du camp adverse à chaque round, simultanément ; les bans s'additionnent jusqu'au
  * changement de côté puis repartent de zéro. Donc en défense on bannit des attaquants,
- * en attaque des défenseurs. Ordre : notre choix pour la map, puis les plus bannis
- * (taux Ubisoft). En face, ils bannissent nos agents : on rappelle les plus visés.
+ * en attaque des défenseurs. Un ban ne vise que l'équipe adverse : il peut viser un agent
+ * de nos propres compos. Ordre : la liste de la map (jusqu'à 3, affichée telle quelle,
+ * étiquetée « Choix OLYCITY ») ; s'il en manque, complément par les plus bannis (taux
+ * Ubisoft). En face, ils bannissent nos agents : on rappelle les plus visés.
  */
 function renderBanBloc(map, operators, season, camp, { hidden = false } = {}) {
   const cible = ADVERSE[camp];
-  const choix = (map.bans?.[cible] ?? []).filter(Boolean);
+  const choix = [...new Set((map.bans?.[cible] ?? []).filter(Boolean))].slice(0, NB_BANS);
   if (!choix.length) return '';
+  const olycity = map.bans?.origine === 'OLYCITY';
   const taux = season?.bans?.[cible]?.taux ?? [];
-  const liste = [...choix.map(id => ({ id, olycity: map.bans?.origine === 'OLYCITY' })),
-    ...taux.filter(t => !choix.includes(t.id)).map(t => ({ id: t.id, pct: t.pct }))].slice(0, NB_BANS);
+  const complement = taux.filter(t => !choix.includes(t.id)).slice(0, NB_BANS - choix.length);
+  const liste = [...choix.map(id => ({ id, olycity })), ...complement.map(t => ({ id: t.id, pct: t.pct }))];
   const items = liste.map((b, i) => `<li class="ban" data-camp="${cible}">
       <span class="ban-rang num" aria-hidden="true">${i + 1}</span>
       <span class="ban-badge">${badge(operators, b.id, { size: 56, cls: 'badge-ban' })}</span>
-      <span class="ban-texte"><strong class="ban-nom" aria-hidden="true">${esc(opName(operators, b.id))}</strong><span class="ban-info">${b.olycity ? 'Choix OLYCITY' : typeof b.pct === 'number' ? `<span class="num">${esc(b.pct)} %</span> des parties` : ''}</span></span></li>`);
+      <span class="ban-texte"><strong class="ban-nom" aria-hidden="true">${esc(opName(operators, b.id))}</strong><span class="ban-info">${b.olycity ? '<span class="tag-olycity">Choix OLYCITY</span>' : typeof b.pct === 'number' ? `<span class="num">${esc(b.pct)} %</span> des parties` : ''}</span></span></li>`);
   const visesChez = (season?.bans?.[camp]?.taux ?? []).slice(0, 2);
   const vises = visesChez.map(t => `${esc(opName(operators, t.id))} (<span class="num">${esc(t.pct)} %</span>)`).join(' et ');
-  const srcMap = map.bans?.source ? provenance(map.bans, { olycity: false }) : '';
-  const srcCible = taux.length ? provenance(season.bans[cible], { olycity: false }) : '';
-  const srcCamp = visesChez.length && season.bans[camp].url !== season.bans[cible]?.url ? provenance(season.bans[camp], { olycity: false }) : '';
+  // Sources des chiffres affichés (une seule fois par url) : bans de la map s'ils sont sourcés,
+  // taux du camp adverse si le complément en affiche, taux de notre camp pour « les plus visés ».
+  const sources = [];
+  const vus = new Set();
+  const ajoute = obj => { if (obj?.source && !vus.has(obj.url ?? obj.source)) { vus.add(obj.url ?? obj.source); sources.push(provenance(obj, { olycity: false })); } };
+  ajoute(map.bans);
+  if (complement.length) ajoute(season.bans[cible]);
+  if (visesChez.length) ajoute(season.bans[camp]);
   const nous = camp === 'def' ? 'En défense, on bannit un attaquant' : 'En attaque, on bannit un défenseur';
   return `<div class="ban-bloc" data-camp="${camp}"${hidden ? ' hidden' : ''}>
     <h3 class="comp-label">Nos bans <small>1 par round</small></h3>
     <ol class="bans-liste" aria-label="Ordre de ban conseillé en ${CAMP_LABEL[camp].toLowerCase()}">${items.join('')}</ol>
-    <p class="bans-regle">${nous} à chaque round ; les bans s'ajoutent jusqu'au changement de côté, puis tout repart à zéro.${vises ? ` En face, ils bannissent nos ${camp === 'def' ? 'défenseurs' : 'attaquants'} : les plus visés sont ${vises}, garde leurs remplaçants en tête.` : ''}${srcMap ? ` ${srcMap}` : ''}${srcCible ? ` ${srcCible}` : ''}${srcCamp ? ` ${srcCamp}` : ''}</p></div>`;
+    <p class="bans-regle">${nous} à chaque round, dans cet ordre ; les bans s'ajoutent jusqu'au changement de côté, puis tout repart à zéro. Un ban ne vise que l'équipe adverse.${vises ? ` En face, ils bannissent nos ${camp === 'def' ? 'défenseurs' : 'attaquants'} : les plus visés sont ${vises}, garde leurs remplaçants en tête.` : ''}${sources.length ? ` ${sources.join(' ')}` : ''}</p></div>`;
 }
 
 /** Bloc BANS de la carte : un bloc par camp joué (seul celui du camp actif est visible). */
