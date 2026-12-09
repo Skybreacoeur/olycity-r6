@@ -56,6 +56,7 @@ function bindTool() {
     if (card) card.dataset.camp = etat.camp;
     toolRoot.querySelectorAll('.variante').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.camp === etat.camp)));
     panels.forEach(p => p.querySelectorAll('.compo, .compo-absente').forEach(c => { c.hidden = c.dataset.camp !== etat.camp; }));
+    toolRoot.querySelectorAll('.ban-bloc').forEach(b => { b.hidden = b.dataset.camp !== etat.camp; });
   };
   toolRoot.querySelectorAll('.variante').forEach(b => b.addEventListener('click', () => { etat.camp = b.dataset.camp; montrerCamp(); }));
   tabGroup([...toolRoot.querySelectorAll('.site-tab')], i => { etat.site = i; });

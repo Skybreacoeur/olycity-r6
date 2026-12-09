@@ -89,6 +89,12 @@ test('heroTags : hors pool pro, pas de nouveauté, compos à venir', () => {
   assert.doesNotMatch(sans, /javascript|hero-stats/);
 });
 
+
+/** Compos réellement visibles : non masquées ET dans le panneau de bombsite affiché. */
+const compoVisibles = html => html.split('<div class="site-panel"').slice(1)
+  .filter(p => !/^[^>]* hidden/.test(p))
+  .flatMap(p => (p.match(/<article class="compo"[^>]*>/g) ?? []).filter(a => !/ hidden/.test(a)));
+
 /* ── Onglets Compos | Plan | Strats ── */
 
 test('onglets sous le hero : Compos | Plan (role=tab) + Strats ↗ vers map.strats, nouvel onglet, « Discord OLYCITY »', () => {
@@ -132,7 +138,7 @@ test('variantes Défense / Attaque (aria-pressed), onglets de bombsite (aria), u
   assert.equal((html.match(/role="tabpanel"/g) ?? []).length, 3);
   const articles = html.match(/<article class="compo"[^>]*>/g);
   assert.equal(articles.length, 6);
-  assert.deepEqual(articles.filter(a => !/ hidden/.test(a)), ['<article class="compo" data-camp="def" data-site="0">']);
+  assert.deepEqual(compoVisibles(html), ['<article class="compo" data-camp="def" data-site="0">']);
   const panels = html.match(/<div class="site-panel"[^>]*>/g);
   assert.equal(panels.filter(p => !/ hidden/.test(p)).length, 1);
 });
@@ -140,7 +146,7 @@ test('variantes Défense / Attaque (aria-pressed), onglets de bombsite (aria), u
 test('variante Attaque et bombsite choisis par l’état ; état invalide → valeurs par défaut', () => {
   const html = renderCompos(bank, operators, { camp: 'atk', site: 2 });
   assert.match(html, /data-camp="atk" aria-pressed="true"/);
-  assert.deepEqual(html.match(/<article class="compo"[^>]*>/g).filter(a => !/ hidden/.test(a)), ['<article class="compo" data-camp="atk" data-site="2">']);
+  assert.deepEqual(compoVisibles(html), ['<article class="compo" data-camp="atk" data-site="2">']);
   assert.match(html, /id="site-tab-2" aria-controls="site-panel-2" aria-selected="true"/);
   assert.match(html, /<section class="comp-card" aria-labelledby="h-compo" data-camp="atk">/);
   const bad = renderCompos(bank, operators, { camp: 'x', site: 9 });
@@ -148,19 +154,33 @@ test('variante Attaque et bombsite choisis par l’état ; état invalide → va
   assert.match(bad, /id="site-tab-0" aria-controls="site-panel-0" aria-selected="true"/);
 });
 
-test('carte de compo : « Choix OLYCITY » + BANS (2 bans, badge barré, nom, camp, règle) puis PICKS', () => {
-  const html = renderCompos(bank, operators);
+test('carte de compo : « Choix OLYCITY » + BANS du camp joué (on bannit le camp adverse, 1 par round) puis PICKS', () => {
+  const html = renderCompos(bank, operators, { season });
   const card = section(html, /<section class="comp-card"[\s\S]*?<\/section>/);
   assert.match(card, /<span class="comp-tier tag-olycity">Choix OLYCITY<\/span><h2 class="comp-name" id="h-compo">Ranked · recommandée<\/h2>/);
-  const bans = section(card, /<div class="comp-bans">[\s\S]*?<\/p><\/div>/);
-  assert.match(bans, /<h3 class="comp-label" id="h-bans">Bans<\/h3>/);
-  assert.equal((bans.match(/<li class="ban"/g) ?? []).length, 2);
-  assert.match(bans, /<li class="ban" data-camp="def">[\s\S]*<img class="badge badge-ban" src="assets\/agents\/azami\.webp" alt="Azami"[\s\S]*<span class="camp-label">Défense<\/span>/);
-  assert.match(bans, /<li class="ban" data-camp="atk">[\s\S]*alt="Dokkaebi"[\s\S]*<span class="camp-label">Attaque<\/span>/);
-  assert.match(bans, /retire l'agent aux deux équipes/);
+  const blocs = card.match(/<div class="ban-bloc" data-camp="(?:def|atk)"[^>]*>[\s\S]*?<\/p><\/div>/g);
+  assert.equal(blocs.length, 2, 'un bloc par camp joué');
+  const [def, atk] = blocs;
+  assert.doesNotMatch(def.split('>')[0], / hidden/, 'défense visible par défaut');
+  assert.match(atk.split('>')[0], / hidden/, 'attaque masquée');
+  // En défense, on bannit des attaquants : notre choix d'abord, puis les plus bannis (sans doublon).
+  assert.equal((def.match(/<li class="ban" data-camp="atk">/g) ?? []).length, 3);
+  assert.doesNotMatch(def, /<li class="ban" data-camp="def">/);
+  assert.match(def, /<span class="ban-rang num" aria-hidden="true">1<\/span>[\s\S]*?alt="Dokkaebi"[\s\S]*?Choix OLYCITY/);
+  assert.match(def, /alt="Solid Snake"[\s\S]*?58 %/);
+  assert.match(def, /En défense, on bannit un attaquant à chaque round/);
+  assert.match(def, /tout repart à zéro/);
+  assert.match(def, /les plus visés sont Mira/);
+  // En attaque, on bannit des défenseurs.
+  assert.equal((atk.match(/<li class="ban" data-camp="def">/g) ?? []).length, 3);
+  assert.match(atk, /<span class="ban-rang num" aria-hidden="true">1<\/span>[\s\S]*?alt="Azami"/);
+  assert.match(atk, /alt="Mira"[\s\S]*?89 %/);
+  assert.doesNotMatch(card, /aux deux équipes/);
   assert.ok(card.indexOf('comp-bans') < card.indexOf('<h3 class="comp-label">Picks</h3>'), 'BANS avant PICKS');
   assert.match(html, /<details class="notes"><summary>/);
   assert.ok(html.indexOf('</section>') < html.indexOf('<details class="notes"'), 'notes sous la carte');
+  const enAtk = renderCompos(bank, operators, { season, camp: 'atk' });
+  assert.match(enAtk, /<div class="ban-bloc" data-camp="atk">/);
 });
 
 test('renderCompo : 5 grandes cartes d’agent (poste en pastille, badge alt = nom, nom, rôle) avec « Si banni » visible', () => {
@@ -275,5 +295,18 @@ test('outil : rendu des 15 maps sans erreur, un seul h1, ids uniques', () => {
     assert.equal(new Set(ids_).size, ids_.length, `${m.slug} : id en double`);
     // Toute référence aria pointe vers un id présent.
     for (const [, ref] of html.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) assert.ok(ids_.includes(ref), `${m.slug} : ${ref}`);
+  }
+});
+
+test('changer de bombsite montre la compo du camp choisi (pas seulement celle du 1er site)', () => {
+  for (const camp of ['def', 'atk']) {
+    const html = renderCompos(bank, operators, { camp, site: 0 });
+    const panels = html.split('class="site-panel"').slice(1);
+    assert.ok(panels.length >= 2, 'plusieurs bombsites');
+    panels.forEach((p, i) => {
+      const visibles = [...p.matchAll(/<(?:article class="compo"|p class="compo-absente") data-camp="(atk|def)"[^>]*?(hidden)?>/g)]
+        .filter(m => !m[0].includes(' hidden')).map(m => m[1]);
+      assert.deepEqual(visibles, [camp], `bombsite ${i} en ${camp}`);
+    });
   }
 });

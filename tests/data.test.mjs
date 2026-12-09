@@ -151,18 +151,10 @@ test('les remplaçants de Mira sont des ancres (Maestro, Doc, Warden)', () => {
   }
 });
 
-test("un ban conseillé n'apparaît dans aucune compo ni alternative de la même map", () => {
+test('bans Siege X : on bannit le camp adverse, donc un ban peut viser un agent de nos propres compos', () => {
   const avec = bans => { const m = mini(goodDef()); m[0].bans = { ...bans, origine: 'OLYCITY' }; return m; };
-  assert.ok(validateMaps(avec({ atk: [], def: ['d5'] }), ops).some(e => e.includes('titulaire')), 'ban titulaire');
-  assert.ok(validateMaps(avec({ atk: [], def: ['d6'] }), ops).some(e => e.includes('alternative')), 'ban en alternative');
-  assert.deepEqual(validateMaps(avec({ atk: ['a1'], def: [] }), ops), [], 'ban attaque hors compo défense : accepté');
-  // Données réelles : aucun ban conseillé dans les compos (titulaires et alternatives) du même camp.
-  for (const m of maps) for (const camp of ['atk', 'def']) for (const id of m.bans[camp] ?? []) {
-    for (const c of m.compos[camp]) for (const a of c.agents) {
-      assert.notEqual(a.id, id, `${m.slug} : ${id} banni mais titulaire (${c.site})`);
-      assert.ok(!a.alt.includes(id), `${m.slug} : ${id} banni mais alternative de ${a.id} (${c.site})`);
-    }
-  }
+  assert.deepEqual(validateMaps(avec({ atk: [], def: ['d5'] }), ops), [], 'ban défense (quand on attaque) même si titulaire de notre compo défense');
+  assert.ok(validateMaps(avec({ atk: ['d5'], def: [] }), ops).some(e => e.includes('mauvais camp')), 'un défenseur ne se bannit pas côté attaquants');
 });
 
 test('étages des bombsites conformes à R6S Gemi Tactics (1F = rdc, 2F = 1, 3F = 2, Basement = ss)', () => {

@@ -103,29 +103,55 @@ export function renderCompo(compo, camp, operators, etage, { hidden = false, sit
     <ol class="picks">${picks}</ol></article>`;
 }
 
-/** Bloc BANS de la carte : 2 bans conseillés (badge barré + nom + camp) et la règle des bans. */
-function renderBans(map, operators) {
-  const bans = map.bans ?? {};
-  const items = CAMP_ORDER.flatMap(c => (bans[c] ?? []).map(id => `<li class="ban" data-camp="${c}">
-      <span class="ban-badge">${badge(operators, id, { size: 56, cls: 'badge-ban' })}</span>
-      <span class="ban-texte"><strong class="ban-nom" aria-hidden="true">${esc(opName(operators, id))}</strong><span class="camp-label">${CAMP_LABEL[c]}</span></span></li>`));
-  if (!items.length) return '';
-  const prov = provenance(bans, { olycity: false });
-  return `<div class="comp-bans"><h3 class="comp-label" id="h-bans">Bans</h3>
-    <ul class="bans-liste" aria-labelledby="h-bans">${items.join('')}</ul>
-    <p class="bans-regle">Un ban retire l'agent aux deux équipes : nos bans visent des agents absents de nos compos sur cette map.${prov ? ` ${prov}` : ''}</p></div>`;
+const ADVERSE = { def: 'atk', atk: 'def' };
+const NB_BANS = 3;
+
+/**
+ * Bloc BANS pour le camp qu'on joue (Siege X, classé) : chaque équipe bannit un agent
+ * du camp adverse à chaque round, simultanément ; les bans s'additionnent jusqu'au
+ * changement de côté puis repartent de zéro. Donc en défense on bannit des attaquants,
+ * en attaque des défenseurs. Ordre : notre choix pour la map, puis les plus bannis
+ * (taux Ubisoft). En face, ils bannissent nos agents : on rappelle les plus visés.
+ */
+function renderBanBloc(map, operators, season, camp, { hidden = false } = {}) {
+  const cible = ADVERSE[camp];
+  const choix = (map.bans?.[cible] ?? []).filter(Boolean);
+  if (!choix.length) return '';
+  const taux = season?.bans?.[cible]?.taux ?? [];
+  const liste = [...choix.map(id => ({ id, olycity: map.bans?.origine === 'OLYCITY' })),
+    ...taux.filter(t => !choix.includes(t.id)).map(t => ({ id: t.id, pct: t.pct }))].slice(0, NB_BANS);
+  const items = liste.map((b, i) => `<li class="ban" data-camp="${cible}">
+      <span class="ban-rang num" aria-hidden="true">${i + 1}</span>
+      <span class="ban-badge">${badge(operators, b.id, { size: 56, cls: 'badge-ban' })}</span>
+      <span class="ban-texte"><strong class="ban-nom" aria-hidden="true">${esc(opName(operators, b.id))}</strong><span class="ban-info">${b.olycity ? 'Choix OLYCITY' : typeof b.pct === 'number' ? `<span class="num">${esc(b.pct)} %</span> des parties` : ''}</span></span></li>`);
+  const visesChez = (season?.bans?.[camp]?.taux ?? []).slice(0, 2);
+  const vises = visesChez.map(t => `${esc(opName(operators, t.id))} (<span class="num">${esc(t.pct)} %</span>)`).join(' et ');
+  const srcMap = map.bans?.source ? provenance(map.bans, { olycity: false }) : '';
+  const srcCible = taux.length ? provenance(season.bans[cible], { olycity: false }) : '';
+  const srcCamp = visesChez.length && season.bans[camp].url !== season.bans[cible]?.url ? provenance(season.bans[camp], { olycity: false }) : '';
+  const nous = camp === 'def' ? 'En défense, on bannit un attaquant' : 'En attaque, on bannit un défenseur';
+  return `<div class="ban-bloc" data-camp="${camp}"${hidden ? ' hidden' : ''}>
+    <h3 class="comp-label">Nos bans <small>1 par round</small></h3>
+    <ol class="bans-liste" aria-label="Ordre de ban conseillé en ${CAMP_LABEL[camp].toLowerCase()}">${items.join('')}</ol>
+    <p class="bans-regle">${nous} à chaque round ; les bans s'ajoutent jusqu'au changement de côté, puis tout repart à zéro.${vises ? ` En face, ils bannissent nos ${camp === 'def' ? 'défenseurs' : 'attaquants'} : les plus visés sont ${vises}, garde leurs remplaçants en tête.` : ''}${srcMap ? ` ${srcMap}` : ''}${srcCible ? ` ${srcCible}` : ''}${srcCamp ? ` ${srcCamp}` : ''}</p></div>`;
+}
+
+/** Bloc BANS de la carte : un bloc par camp joué (seul celui du camp actif est visible). */
+function renderBans(map, operators, season, actif) {
+  const blocs = CAMP_ORDER.map(c => renderBanBloc(map, operators, season, c, { hidden: c !== actif })).filter(Boolean);
+  return blocs.length ? `<div class="comp-bans">${blocs.join('')}</div>` : '';
 }
 
 /** Onglet Compos : variantes Défense / Attaque, bombsites, carte BANS + PICKS (une compo visible), notes. */
-export function renderCompos(map, operators, { camp, site = 0 } = {}) {
+export function renderCompos(map, operators, { camp, site = 0, season } = {}) {
   const lienStrats = `<a class="action-lien" href="${esc(stratsUrl(map))}" target="_blank" rel="noopener noreferrer">Ouvrir les strats ↗</a>`;
   const camps = CAMP_ORDER.filter(c => (map.compos?.[c] ?? []).length);
-  const bans = renderBans(map, operators);
   const notesOuvertes = !camps.length;
-  if (!camps.length && !bans) {
+  if (!camps.length && !CAMP_ORDER.some(c => (map.bans?.[c] ?? []).length)) {
     return `<p class="a-venir">Pas encore de compo OLYCITY pour cette map. Les notes et les strats du groupe restent disponibles.${lienStrats}</p>${renderNotes(map, notesOuvertes)}`;
   }
   const actif = camps.includes(camp) ? camp : camps[0];
+  const bans = renderBans(map, operators, season, actif ?? (CAMP_ORDER.includes(camp) ? camp : 'def'));
   const sites = [];
   for (const c of camps) for (const co of map.compos[c]) if (!sites.includes(co.site)) sites.push(co.site);
   const siteActif = Number.isInteger(site) && site >= 0 && site < sites.length ? site : 0;
@@ -139,7 +165,8 @@ export function renderCompos(map, operators, { camp, site = 0 } = {}) {
   const panels = sites.map((s, i) => {
     const inner = CAMP_ORDER.filter(c => camps.includes(c)).map(c => {
       const co = (map.compos?.[c] ?? []).find(x => x.site === s);
-      const visible = i === siteActif && c === actif;
+      // Le panneau du bombsite gère la visibilité par site ; ici, seul le camp compte.
+      const visible = c === actif;
       return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i })
         : `<p class="compo-absente" data-camp="${c}"${visible ? '' : ' hidden'}>Pas de compo ${c === 'def' ? 'défense' : 'attaque'} pour ce bombsite.</p>`;
     }).join('');
@@ -220,7 +247,7 @@ export function renderMapTool(map, operators, { season, vue = 'compos', camp = '
       <div class="vue-tabs" role="tablist" aria-label="Vue">${vues}</div>
       <a class="vue-tab vue-strats" href="${esc(strats)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(titreStrats)} sur strats.olycity.fr (nouvel onglet, Discord OLYCITY)">Strats <span aria-hidden="true">↗</span><small>Discord OLYCITY</small></a>
     </div>
-    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site })}</div>
+    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season })}</div>
     <div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan"${v === 'plan' ? '' : ' hidden'}>${renderPlan(map, { etage })}</div>`;
 }
 

@@ -75,13 +75,7 @@ export function validateMaps(maps, operators) {
         if (!op) errors.push(`${where} : ban inconnu « ${id} »`);
         else if (op.camp !== camp) errors.push(`${where} : ban « ${id} » du mauvais camp`);
       }
-      // Un ban retire l'agent aux deux équipes : il ne peut figurer dans aucune de nos compos de la map.
-      for (const id of bans) {
-        for (const c of m.compos?.[camp] ?? []) for (const a of c.agents ?? []) {
-          if (a.id === id) errors.push(`${where} : ban « ${id} » titulaire de la compo ${c.site}`);
-          else if ((a.alt ?? []).includes(id)) errors.push(`${where} : ban « ${id} » proposé en alternative de ${a.id} (${c.site})`);
-        }
-      }
+      // Siege X : on bannit des agents du camp adverse, round par round ; aucun conflit avec nos compos.
       if (bans.length && !filled(m.bans.origine) && !filled(m.bans.source)) {
         errors.push(`${where} : bans sans « origine » ni « source »`);
       }
