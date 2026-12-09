@@ -1,0 +1,46 @@
+/* Accueil : saison et grille des maps. Jetons uniquement. */
+.home { max-width: 72rem; margin: 0 auto; padding: var(--space-5) var(--space-4); display: grid; gap: var(--space-6); }
+.home h1 { margin: 0 0 var(--space-2); font-size: clamp(1.75rem, 6vw, 3rem); }
+.home h2 { margin: 0 0 var(--space-3); font-size: 1.25rem; }
+.eyebrow { margin: 0 0 var(--space-2); color: var(--red); font: 600 0.75rem var(--font-title); letter-spacing: 0.1em; text-transform: uppercase; }
+#season-root { display: grid; gap: var(--space-6); }
+.saison.bloc { border-top: 0; padding-top: 0; }
+.saison-date { margin: 0 0 var(--space-4); color: var(--ink-dim); }
+.bloc { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.bloc-prov { margin: 0 0 var(--space-3); font-size: 0.8125rem; color: var(--ink-dim); }
+.bloc-prov strong { color: var(--ink); }
+
+.changements { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.changement { padding: var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-3); }
+.changement h3 { margin: 0 0 var(--space-2); font-size: 1rem; }
+.changement p { margin: 0; color: var(--ink-dim); font-size: 0.9375rem; }
+
+.bans-camp { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.bans-camp .camp-label { margin: 0; font: 600 0.75rem var(--font-title); text-transform: uppercase; letter-spacing: 0.06em; }
+.bans-camp[data-camp="atk"] .camp-label { color: var(--atk); }
+.bans-camp[data-camp="def"] .camp-label { color: var(--def); }
+.bans-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ban { padding: var(--space-1) var(--space-3); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-2); }
+.bans-camp[data-camp="atk"] .ban { border-left: 3px solid var(--atk); }
+.bans-camp[data-camp="def"] .ban { border-left: 3px solid var(--def); }
+.ban-pct { font: 700 0.9375rem var(--font-title); margin-left: var(--space-1); }
+
+.map-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+@media (min-width: 64rem) { .map-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.map-card a {
+  display: grid; align-content: start; height: 100%; color: var(--ink); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-3); overflow: hidden;
+}
+.map-card a:hover { border-color: var(--red); }
+.map-thumb-wrap { display: block; aspect-ratio: 16 / 9; background: var(--surface-2); }
+.map-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-card-body { flex-wrap: wrap; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-2); }
+.map-nom { font: 600 1rem var(--font-title); }
+.badge-pro { padding: 0 var(--space-2); font: 600 0.6875rem var(--font-title); letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); border-radius: var(--radius-1); }
+.map-note { padding: 0 var(--space-3) var(--space-3); font-size: 0.8125rem; color: var(--ink-dim); }
+.a-venir { padding: var(--space-5); border: 1px dashed var(--line); border-radius: var(--radius-3); color: var(--ink-dim); }
+
+@media (min-width: 48rem) {
+  .home { padding: var(--space-7) var(--space-5); }
+  .site-header { padding: var(--space-3) var(--space-5); }
+}

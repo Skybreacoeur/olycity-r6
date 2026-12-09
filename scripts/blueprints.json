@@ -1,0 +1,90 @@
+{
+  "bank": [
+    { "file": "r6-maps-bank-blueprint-3.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-bank-blueprint-1.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-bank-blueprint-2.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-bank-blueprint-4.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "border": [
+    { "file": "r6-maps-border-blueprint-1.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-border-blueprint-2.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-border-blueprint-3.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "calypso-casino": [
+    { "file": "R6S_Maps_CalypsoCasino_Basement.png", "id": "ss", "label": "Sous-sol" },
+    { "file": "R6S_Maps_CalypsoCasino_1F.png", "id": "rdc", "label": "RDC" },
+    { "file": "R6S_Maps_CalypsoCasino_2F.png", "id": "1", "label": "1er" },
+    { "file": "R6S_Maps_CalypsoCasino_Roof.png", "id": "toit", "label": "Toit" }
+  ],
+  "chalet": [
+    { "file": "r6-maps-chalet-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-chalet-blueprint-2.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-chalet-blueprint-3.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-chalet-blueprint-4.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "clubhouse": [
+    { "file": "r6-maps-clubhouse-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-clubhouse-blueprint-2.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-clubhouse-blueprint-3.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-clubhouse-blueprint-4.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "coastline": [
+    { "file": "r6-maps-coastline-blueprint-1.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-coastline-blueprint-2.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-coastline-blueprint-3.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "consulate": [
+    { "file": "r6-maps-consulate-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-consulate-blueprint-2.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-consulate-blueprint-3.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-consulate-blueprint-4.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "fortress": [
+    { "file": "r6-maps-fortress-blueprint-1.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-fortress-blueprint-2.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-fortress-blueprint-3.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "kafe": [
+    { "file": "r6-maps-kafe-blueprint-1.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-kafe-blueprint-2.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-kafe-blueprint-3.jpg", "id": "2", "label": "2e" },
+    { "file": "r6-maps-kafe-blueprint-4.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "kanal": [
+    { "file": "r6-maps-kanal-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-kanal-blueprint-2.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-kanal-blueprint-3.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-kanal-blueprint-4.jpg", "id": "2", "label": "2e" },
+    { "file": "r6-maps-kanal-blueprint-5.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "lair": [
+    { "file": "r6-maps-lair-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-lair-blueprint-2.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-lair-blueprint-3.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-lair-blueprint-4.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "nighthavenlabs": [
+    { "file": "r6-maps-nighthavenlabs-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-nighthavenlabs-blueprint-2.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-nighthavenlabs-blueprint-3.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-nighthavenlabs-blueprint-4.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "oregon": [
+    { "file": "r6-maps-oregon-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-oregon-blueprint-2.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-oregon-blueprint-3.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-oregon-blueprint-4.jpg", "id": "2", "label": "2e" },
+    { "file": "r6-maps-oregon-blueprint-5.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "outback": [
+    { "file": "r6-maps-outback-blueprint-1.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-outback-blueprint-2.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-outback-blueprint-3.jpg", "id": "toit", "label": "Toit" }
+  ],
+  "villa": [
+    { "file": "r6-maps-villa-blueprint-1.jpg", "id": "ss", "label": "Sous-sol" },
+    { "file": "r6-maps-villa-blueprint-3.jpg", "id": "rdc", "label": "RDC" },
+    { "file": "r6-maps-villa-blueprint-4.jpg", "id": "1", "label": "1er" },
+    { "file": "r6-maps-villa-blueprint-5.jpg", "id": "toit", "label": "Toit" }
+  ]
+}

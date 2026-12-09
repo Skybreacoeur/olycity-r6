@@ -1,0 +1,47 @@
+/* Base minimale. Les jetons viennent de tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.2; }
+
+a { color: var(--red); text-underline-offset: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: var(--radius-1);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* En-tête et pied de page partagés. */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5);
+  padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line);
+}
+.wordmark { white-space: nowrap; font: 700 1.125rem var(--font-title); letter-spacing: 0.06em; color: var(--ink); text-decoration: none; }
+.wordmark span { color: var(--red); }
+.site-header nav { display: flex; gap: var(--space-1); }
+.site-header nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3);
+  color: var(--ink-dim); font: 600 0.875rem var(--font-title); text-decoration: none;
+}
+.site-header nav a:hover { color: var(--ink); }
+.site-footer { padding: var(--space-5) var(--space-4); border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 0.8125rem; text-align: center; }
+.site-footer p { margin: 0; }
+
+/* Lien d'évitement : visible seulement au clavier. */
+.evitement { position: absolute; left: var(--space-3); top: -100px; z-index: 10; padding: var(--space-2) var(--space-3); background: var(--red); color: var(--bg); font-weight: 700; text-decoration: none; border-radius: var(--radius-2); }
+.evitement:focus { top: var(--space-3); }
+.site-header nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px var(--red); }
+@media (max-width: 30rem) {
+  .site-header { padding: var(--space-1) var(--space-3); }
+  .site-header nav a { padding: 0 var(--space-2); }
+}

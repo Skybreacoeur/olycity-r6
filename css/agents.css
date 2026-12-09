@@ -1,0 +1,39 @@
+/* Page agents. Jetons uniquement (css/tokens.css) ; camps = sens, jamais décor. */
+.agents-page { max-width: 72rem; margin: 0 auto; padding: var(--space-4); }
+#agents-root { display: grid; gap: var(--space-6); }
+.agents-tete h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.75rem); }
+.map-en { margin: 0; color: var(--ink-dim); font: 500 0.75rem var(--font-title); letter-spacing: 0.08em; text-transform: uppercase; }
+.bloc { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.bloc h2 { margin: 0 0 var(--space-3); font-size: 1.25rem; }
+.bloc h3 { margin: 0 0 var(--space-2); font-size: 1rem; }
+.intro { margin: 0 0 var(--space-4); color: var(--ink-dim); }
+.prov { margin: var(--space-2) 0 0; font-size: 0.8125rem; color: var(--ink-dim); }
+.tag-olycity {
+  display: inline-block; padding: 0 var(--space-2); margin-right: var(--space-2);
+  font: 600 0.6875rem var(--font-title); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--red); border: 1px solid var(--red); border-radius: var(--radius-1);
+}
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-3); padding: var(--space-4); }
+.card p { margin: 0; }
+
+.bans-grille, .conseil-grille { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.bans-bloc, .conseil-bloc { min-width: 0; }
+.bans-bloc[data-camp="atk"] h3, .conseil-bloc[data-camp="atk"] h3 { color: var(--atk); }
+.bans-bloc[data-camp="def"] h3, .conseil-bloc[data-camp="def"] h3 { color: var(--def); }
+.bans-bloc h3, .conseil-bloc h3 { font: 600 0.75rem var(--font-title); text-transform: uppercase; letter-spacing: 0.06em; }
+.ban-liste, .conseil-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.ban-ligne { display: grid; grid-template-columns: minmax(5.5rem, 7rem) 1fr 3rem; align-items: center; gap: var(--space-3); }
+.ban-piste { height: 10px; background: var(--surface-2); border-radius: var(--radius-1); overflow: hidden; }
+.ban-barre { display: block; height: 100%; border-radius: var(--radius-1); }
+.bans-bloc[data-camp="atk"] .ban-barre { background: var(--atk); }
+.bans-bloc[data-camp="def"] .ban-barre { background: var(--def); }
+.ban-pct { text-align: right; font: 600 0.875rem var(--font-title); }
+
+.conseil { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); padding: var(--space-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-2); }
+.conseil-n { color: var(--ink-dim); font-size: 0.8125rem; }
+.conseil-maps { flex-basis: 100%; font-size: 0.8125rem; color: var(--ink-dim); }
+.conseil-maps a { display: inline-block; padding: var(--space-1) 0; color: var(--ink); text-decoration-color: var(--line); }
+.conseil-maps a:hover { color: var(--red); text-decoration-color: currentColor; }
+.a-venir { color: var(--ink-dim); }

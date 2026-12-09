@@ -1,0 +1,541 @@
+[
+  {
+    "id": "sledge",
+    "nom": "Sledge",
+    "camp": "atk",
+    "role": "Brèche au marteau",
+    "icone": ""
+  },
+  {
+    "id": "thatcher",
+    "nom": "Thatcher",
+    "camp": "atk",
+    "role": "Désactive les gadgets (EMP)",
+    "icone": ""
+  },
+  {
+    "id": "ash",
+    "nom": "Ash",
+    "camp": "atk",
+    "role": "Brèche à distance",
+    "icone": ""
+  },
+  {
+    "id": "thermite",
+    "nom": "Thermite",
+    "camp": "atk",
+    "role": "Brèche des murs renforcés",
+    "icone": ""
+  },
+  {
+    "id": "twitch",
+    "nom": "Twitch",
+    "camp": "atk",
+    "role": "Drones d’assaut, détruit les gadgets",
+    "icone": ""
+  },
+  {
+    "id": "montagne",
+    "nom": "Montagne",
+    "camp": "atk",
+    "role": "Bouclier extensible",
+    "icone": ""
+  },
+  {
+    "id": "glaz",
+    "nom": "Glaz",
+    "camp": "atk",
+    "role": "Tireur d’élite, fumigène",
+    "icone": ""
+  },
+  {
+    "id": "fuze",
+    "nom": "Fuze",
+    "camp": "atk",
+    "role": "Charges à fragmentation",
+    "icone": ""
+  },
+  {
+    "id": "blitz",
+    "nom": "Blitz",
+    "camp": "atk",
+    "role": "Bouclier flash",
+    "icone": ""
+  },
+  {
+    "id": "iq",
+    "nom": "IQ",
+    "camp": "atk",
+    "role": "Détecte l’électronique",
+    "icone": ""
+  },
+  {
+    "id": "buck",
+    "nom": "Buck",
+    "camp": "atk",
+    "role": "Brèche verticale",
+    "icone": ""
+  },
+  {
+    "id": "blackbeard",
+    "nom": "Blackbeard",
+    "camp": "atk",
+    "role": "Bouclier de fusil",
+    "icone": ""
+  },
+  {
+    "id": "capitao",
+    "nom": "Capitão",
+    "camp": "atk",
+    "role": "Arbalète fumigène/asphyxiante",
+    "icone": ""
+  },
+  {
+    "id": "hibana",
+    "nom": "Hibana",
+    "camp": "atk",
+    "role": "Brèche à charges X-KAIROS",
+    "icone": ""
+  },
+  {
+    "id": "jackal",
+    "nom": "Jackal",
+    "camp": "atk",
+    "role": "Traque les pas",
+    "icone": ""
+  },
+  {
+    "id": "ying",
+    "nom": "Ying",
+    "camp": "atk",
+    "role": "Flashs Candela",
+    "icone": ""
+  },
+  {
+    "id": "zofia",
+    "nom": "Zofia",
+    "camp": "atk",
+    "role": "Commotion et soin de soi",
+    "icone": ""
+  },
+  {
+    "id": "dokkaebi",
+    "nom": "Dokkaebi",
+    "camp": "atk",
+    "role": "Piratage des téléphones",
+    "icone": ""
+  },
+  {
+    "id": "lion",
+    "nom": "Lion",
+    "camp": "atk",
+    "role": "Détection des mouvements",
+    "icone": ""
+  },
+  {
+    "id": "finka",
+    "nom": "Finka",
+    "camp": "atk",
+    "role": "Soin et boost de l’équipe",
+    "icone": ""
+  },
+  {
+    "id": "maverick",
+    "nom": "Maverick",
+    "camp": "atk",
+    "role": "Brèche au chalumeau",
+    "icone": ""
+  },
+  {
+    "id": "nomad",
+    "nom": "Nomad",
+    "camp": "atk",
+    "role": "Piège de flanc (AirJab)",
+    "icone": ""
+  },
+  {
+    "id": "gridlock",
+    "nom": "Gridlock",
+    "camp": "atk",
+    "role": "Herses Trax",
+    "icone": ""
+  },
+  {
+    "id": "nokk",
+    "nom": "Nøkk",
+    "camp": "atk",
+    "role": "Furtivité face aux caméras",
+    "icone": ""
+  },
+  {
+    "id": "amaru",
+    "nom": "Amaru",
+    "camp": "atk",
+    "role": "Entrée verticale au grappin",
+    "icone": ""
+  },
+  {
+    "id": "kali",
+    "nom": "Kali",
+    "camp": "atk",
+    "role": "Lance explosive à longue portée",
+    "icone": ""
+  },
+  {
+    "id": "iana",
+    "nom": "Iana",
+    "camp": "atk",
+    "role": "Réplicateur hologramme",
+    "icone": ""
+  },
+  {
+    "id": "ace",
+    "nom": "Ace",
+    "camp": "atk",
+    "role": "Brèche Selma",
+    "icone": ""
+  },
+  {
+    "id": "zero",
+    "nom": "Zero",
+    "camp": "atk",
+    "role": "Caméras Argus",
+    "icone": ""
+  },
+  {
+    "id": "flores",
+    "nom": "Flores",
+    "camp": "atk",
+    "role": "Drones explosifs Ratero",
+    "icone": ""
+  },
+  {
+    "id": "osa",
+    "nom": "Osa",
+    "camp": "atk",
+    "role": "Bouclier transparent",
+    "icone": ""
+  },
+  {
+    "id": "sens",
+    "nom": "Sens",
+    "camp": "atk",
+    "role": "Écrans de fumée ROU",
+    "icone": ""
+  },
+  {
+    "id": "grim",
+    "nom": "Grim",
+    "camp": "atk",
+    "role": "Détection par essaim Kawan",
+    "icone": ""
+  },
+  {
+    "id": "brava",
+    "nom": "Brava",
+    "camp": "atk",
+    "role": "Pirate les gadgets ennemis",
+    "icone": ""
+  },
+  {
+    "id": "ram",
+    "nom": "Ram",
+    "camp": "atk",
+    "role": "Robot de déblaiement",
+    "icone": ""
+  },
+  {
+    "id": "deimos",
+    "nom": "Deimos",
+    "camp": "atk",
+    "role": "Traque des cibles marquées",
+    "icone": ""
+  },
+  {
+    "id": "striker",
+    "nom": "Striker",
+    "camp": "atk",
+    "role": "Soutien de l’équipe (gadget)",
+    "icone": ""
+  },
+  {
+    "id": "rauora",
+    "nom": "Rauora",
+    "camp": "atk",
+    "role": "Panneaux D.O.M.",
+    "icone": ""
+  },
+  {
+    "id": "solidsnake",
+    "nom": "Solid Snake",
+    "camp": "atk",
+    "role": "Renseignement et flanc",
+    "icone": ""
+  },
+  {
+    "id": "smoke",
+    "nom": "Smoke",
+    "camp": "def",
+    "role": "Gaz toxique",
+    "icone": ""
+  },
+  {
+    "id": "mute",
+    "nom": "Mute",
+    "camp": "def",
+    "role": "Brouille les drones et gadgets",
+    "icone": ""
+  },
+  {
+    "id": "castle",
+    "nom": "Castle",
+    "camp": "def",
+    "role": "Barricades blindées",
+    "icone": ""
+  },
+  {
+    "id": "pulse",
+    "nom": "Pulse",
+    "camp": "def",
+    "role": "Détecteur cardiaque",
+    "icone": ""
+  },
+  {
+    "id": "doc",
+    "nom": "Doc",
+    "camp": "def",
+    "role": "Soin et relève (E-Heal Monitor)",
+    "icone": ""
+  },
+  {
+    "id": "rook",
+    "nom": "Rook",
+    "camp": "def",
+    "role": "Plaques de blindage",
+    "icone": ""
+  },
+  {
+    "id": "kapkan",
+    "nom": "Kapkan",
+    "camp": "def",
+    "role": "Pièges explosifs EDD",
+    "icone": ""
+  },
+  {
+    "id": "tachanka",
+    "nom": "Tachanka",
+    "camp": "def",
+    "role": "Mitrailleuse fixe",
+    "icone": ""
+  },
+  {
+    "id": "jager",
+    "nom": "Jäger",
+    "camp": "def",
+    "role": "Système ADS anti-grenades",
+    "icone": ""
+  },
+  {
+    "id": "bandit",
+    "nom": "Bandit",
+    "camp": "def",
+    "role": "Fils électriques",
+    "icone": ""
+  },
+  {
+    "id": "frost",
+    "nom": "Frost",
+    "camp": "def",
+    "role": "Pièges Welcome Mat",
+    "icone": ""
+  },
+  {
+    "id": "valkyrie",
+    "nom": "Valkyrie",
+    "camp": "def",
+    "role": "Caméras Black Eye",
+    "icone": ""
+  },
+  {
+    "id": "caveira",
+    "nom": "Caveira",
+    "camp": "def",
+    "role": "Interrogatoire, pas silencieux",
+    "icone": ""
+  },
+  {
+    "id": "echo",
+    "nom": "Echo",
+    "camp": "def",
+    "role": "Drones Yokai",
+    "icone": ""
+  },
+  {
+    "id": "mira",
+    "nom": "Mira",
+    "camp": "def",
+    "role": "Fenêtres sans tain",
+    "icone": ""
+  },
+  {
+    "id": "lesion",
+    "nom": "Lesion",
+    "camp": "def",
+    "role": "Mines Gu",
+    "icone": ""
+  },
+  {
+    "id": "ela",
+    "nom": "Ela",
+    "camp": "def",
+    "role": "Mines Grzmot",
+    "icone": ""
+  },
+  {
+    "id": "vigil",
+    "nom": "Vigil",
+    "camp": "def",
+    "role": "Invisible aux caméras",
+    "icone": ""
+  },
+  {
+    "id": "maestro",
+    "nom": "Maestro",
+    "camp": "def",
+    "role": "Caméras blindées Evil Eye",
+    "icone": ""
+  },
+  {
+    "id": "alibi",
+    "nom": "Alibi",
+    "camp": "def",
+    "role": "Leurres Prisma",
+    "icone": ""
+  },
+  {
+    "id": "clash",
+    "nom": "Clash",
+    "camp": "def",
+    "role": "Bouclier électrique",
+    "icone": ""
+  },
+  {
+    "id": "kaid",
+    "nom": "Kaid",
+    "camp": "def",
+    "role": "Électrogriffes",
+    "icone": ""
+  },
+  {
+    "id": "mozzie",
+    "nom": "Mozzie",
+    "camp": "def",
+    "role": "Pirate les drones",
+    "icone": ""
+  },
+  {
+    "id": "warden",
+    "nom": "Warden",
+    "camp": "def",
+    "role": "Lunettes anti-fumée",
+    "icone": ""
+  },
+  {
+    "id": "goyo",
+    "nom": "Goyo",
+    "camp": "def",
+    "role": "Boucliers Volcán",
+    "icone": ""
+  },
+  {
+    "id": "wamai",
+    "nom": "Wamai",
+    "camp": "def",
+    "role": "Aimants anti-grenades",
+    "icone": ""
+  },
+  {
+    "id": "oryx",
+    "nom": "Oryx",
+    "camp": "def",
+    "role": "Course et passage de murs",
+    "icone": ""
+  },
+  {
+    "id": "melusi",
+    "nom": "Melusi",
+    "camp": "def",
+    "role": "Banshees ralentissantes",
+    "icone": ""
+  },
+  {
+    "id": "aruni",
+    "nom": "Aruni",
+    "camp": "def",
+    "role": "Portes laser Surya",
+    "icone": ""
+  },
+  {
+    "id": "thunderbird",
+    "nom": "Thunderbird",
+    "camp": "def",
+    "role": "Stations de soin Kóna",
+    "icone": ""
+  },
+  {
+    "id": "thorn",
+    "nom": "Thorn",
+    "camp": "def",
+    "role": "Pièges Razorbloom",
+    "icone": ""
+  },
+  {
+    "id": "azami",
+    "nom": "Azami",
+    "camp": "def",
+    "role": "Barrières Kiba",
+    "icone": ""
+  },
+  {
+    "id": "solis",
+    "nom": "Solis",
+    "camp": "def",
+    "role": "Détecte l’électronique",
+    "icone": ""
+  },
+  {
+    "id": "fenrir",
+    "nom": "Fenrir",
+    "camp": "def",
+    "role": "Mines de peur",
+    "icone": ""
+  },
+  {
+    "id": "tubarao",
+    "nom": "Tubarão",
+    "camp": "def",
+    "role": "Gel des gadgets (Zoto)",
+    "icone": ""
+  },
+  {
+    "id": "sentry",
+    "nom": "Sentry",
+    "camp": "def",
+    "role": "Défense automatisée",
+    "icone": ""
+  },
+  {
+    "id": "skopos",
+    "nom": "Skopós",
+    "camp": "def",
+    "role": "Drone Talos de défense",
+    "icone": ""
+  },
+  {
+    "id": "denari",
+    "nom": "Denari",
+    "camp": "def",
+    "role": "Connecteurs piège",
+    "icone": ""
+  }
+]

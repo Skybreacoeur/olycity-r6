@@ -1,0 +1,28 @@
+/* Jetons visuels OLYCITY R6 : propriétés personnalisées uniquement. */
+:root {
+  --bg: #0c0d11;
+  --surface: #14161c;
+  --surface-2: #1c1f27;
+  --line: #2a2e38;
+  --ink: #f2f0ea;
+  --ink-dim: #a4a8b3;
+  --red: #ff4656;        /* actions et conseils OLYCITY */
+  --atk: #f08a24;        /* camp attaque, jamais décoratif */
+  --def: #3d8bff;        /* camp défense, jamais décoratif */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  --radius-1: 2px;
+  --radius-2: 3px;
+  --radius-3: 4px;
+
+  --font-title: 'Tomorrow', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
