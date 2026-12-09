@@ -124,10 +124,21 @@ test('les maps avec données Gemi ont équilibre et compos dans les deux camps',
     assert.equal(m.bans.origine, 'OLYCITY', `${slug} : bans choisis par OLYCITY`);
     assert.ok(m.notes.length >= 2 && m.notes.length <= 4, `${slug} : notes`);
   }
+  // Canal, Outback, Casino Calypso : pas de Gemi (« Coming Soon ») → compos d'autres sources ou choix
+  // OLYCITY (passe maps3, 2026-12-09), une compo par bombsite et par camp, confiance dite dans les notes.
   for (const slug of ['kanal', 'outback', 'calypso-casino']) {
     const m = maps.find(x => x.slug === slug);
     assert.equal(m.equilibre, null, `${slug} : pas d'équilibre sans source datée`);
-    assert.equal(m.compos.def.length + m.compos.atk.length, 0, `${slug} : pas de compo inventée`);
+    assert.equal(m.sites.length, 4, `${slug} : 4 bombsites`);
+    const etages = new Set(m.etages.map(e => e.id));
+    for (const s of m.sites) assert.ok(etages.has(s.etage), `${slug} : étage ${s.etage}`);
+    for (const camp of ['def', 'atk']) {
+      assert.deepEqual(m.compos[camp].map(c => c.site), m.sites.map(s => s.nom), `${slug} ${camp} : une compo par bombsite`);
+      for (const c of m.compos[camp]) if (c.source) assert.ok(c.url && c.periode, `${slug} ${camp} : compo sourcée datée`);
+    }
+    assert.ok(m.bans.atk.length === 3 && m.bans.def.length === 3, `${slug} : 3 bans par camp`);
+    assert.equal(m.bans.origine, 'OLYCITY', `${slug} : bans choisis par OLYCITY`);
+    assert.ok(m.notes.some(n => /Confiance (faible|moyenne)/.test(n.texte)), `${slug} : confiance dite`);
   }
   const bank = maps.find(x => x.slug === 'bank');
   assert.ok(bank.notes.some(n => n.texte.includes('Alley Access')), 'banque : entrée Alley Access');

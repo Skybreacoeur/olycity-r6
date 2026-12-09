@@ -537,5 +537,12 @@
     "camp": "def",
     "role": "Connecteurs piège",
     "icone": "assets/agents/denari.webp"
+  },
+  {
+    "id": "noor",
+    "nom": "Noor",
+    "camp": "def",
+    "role": "Lance Horus anti-boucliers",
+    "icone": "assets/agents/noor.webp"
   }
 ]

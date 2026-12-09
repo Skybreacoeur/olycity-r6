@@ -762,18 +762,449 @@
       }
     ],
     "equilibre": null,
-    "sites": [],
+    "sites": [
+      {
+        "etage": "1",
+        "nom": "Salle des cigares / Piscine"
+      },
+      {
+        "etage": "rdc",
+        "nom": "Blackjack / Poker"
+      },
+      {
+        "etage": "rdc",
+        "nom": "Bar / Salle des paris"
+      },
+      {
+        "etage": "ss",
+        "nom": "Vidéosurveillance / Contrôle du coffre"
+      }
+    ],
     "bans": {
-      "atk": [],
-      "def": []
+      "atk": [
+        "ram",
+        "solidsnake",
+        "ace"
+      ],
+      "def": [
+        "mira",
+        "kaid",
+        "azami"
+      ],
+      "origine": "OLYCITY"
     },
     "compos": {
-      "def": [],
-      "atk": []
+      "def": [
+        {
+          "site": "Salle des cigares / Piscine",
+          "agents": [
+            {
+              "id": "thorn",
+              "poste": "Ancre",
+              "alt": [
+                "smoke",
+                "maestro"
+              ]
+            },
+            {
+              "id": "mute",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "kaid"
+              ]
+            },
+            {
+              "id": "azami",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "castle",
+                "goyo"
+              ]
+            },
+            {
+              "id": "melusi",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "ela",
+                "frost"
+              ]
+            },
+            {
+              "id": "aruni",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "wamai",
+                "jager"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Blackjack / Poker",
+          "agents": [
+            {
+              "id": "maestro",
+              "poste": "Ancre",
+              "alt": [
+                "smoke",
+                "doc"
+              ]
+            },
+            {
+              "id": "mute",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "kaid"
+              ]
+            },
+            {
+              "id": "goyo",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "castle",
+                "azami"
+              ]
+            },
+            {
+              "id": "jager",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "wamai",
+                "thunderbird"
+              ]
+            },
+            {
+              "id": "aruni",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "melusi",
+                "clash"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Bar / Salle des paris",
+          "agents": [
+            {
+              "id": "kaid",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "mute"
+              ]
+            },
+            {
+              "id": "azami",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "castle",
+                "goyo"
+              ]
+            },
+            {
+              "id": "valkyrie",
+              "poste": "Info",
+              "alt": [
+                "mozzie",
+                "pulse"
+              ]
+            },
+            {
+              "id": "aruni",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "wamai",
+                "jager"
+              ]
+            },
+            {
+              "id": "melusi",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "smoke",
+                "ela"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Vidéosurveillance / Contrôle du coffre",
+          "agents": [
+            {
+              "id": "castle",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "azami"
+              ]
+            },
+            {
+              "id": "denari",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "thorn",
+                "ela"
+              ]
+            },
+            {
+              "id": "goyo",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "smoke",
+                "echo"
+              ]
+            },
+            {
+              "id": "tubarao",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "azami",
+                "mute"
+              ]
+            },
+            {
+              "id": "kaid",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "mute"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        }
+      ],
+      "atk": [
+        {
+          "site": "Salle des cigares / Piscine",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "rauora",
+              "poste": "Flex",
+              "alt": [
+                "capitao",
+                "fuze"
+              ]
+            },
+            {
+              "id": "dokkaebi",
+              "poste": "Info / drone",
+              "alt": [
+                "solidsnake",
+                "iana"
+              ]
+            },
+            {
+              "id": "flores",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "thatcher",
+                "twitch"
+              ]
+            },
+            {
+              "id": "nomad",
+              "poste": "Flex",
+              "alt": [
+                "gridlock",
+                "glaz"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Blackjack / Poker",
+          "agents": [
+            {
+              "id": "ace",
+              "poste": "Ouverture",
+              "alt": [
+                "thermite",
+                "hibana"
+              ]
+            },
+            {
+              "id": "sens",
+              "poste": "Entrée",
+              "alt": [
+                "osa",
+                "montagne"
+              ]
+            },
+            {
+              "id": "rauora",
+              "poste": "Flex",
+              "alt": [
+                "capitao",
+                "fuze"
+              ]
+            },
+            {
+              "id": "nomad",
+              "poste": "Flex",
+              "alt": [
+                "twitch",
+                "gridlock"
+              ]
+            },
+            {
+              "id": "ram",
+              "poste": "Entrée",
+              "alt": [
+                "sledge",
+                "ash"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Bar / Salle des paris",
+          "agents": [
+            {
+              "id": "hibana",
+              "poste": "Ouverture",
+              "alt": [
+                "ace",
+                "thermite"
+              ]
+            },
+            {
+              "id": "ram",
+              "poste": "Entrée",
+              "alt": [
+                "sledge",
+                "buck"
+              ]
+            },
+            {
+              "id": "gridlock",
+              "poste": "Flex",
+              "alt": [
+                "nomad"
+              ]
+            },
+            {
+              "id": "dokkaebi",
+              "poste": "Info / drone",
+              "alt": [
+                "flores",
+                "solidsnake"
+              ]
+            },
+            {
+              "id": "capitao",
+              "poste": "Flex",
+              "alt": [
+                "fuze",
+                "glaz"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Vidéosurveillance / Contrôle du coffre",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "ram",
+              "poste": "Entrée",
+              "alt": [
+                "sledge",
+                "buck"
+              ]
+            },
+            {
+              "id": "gridlock",
+              "poste": "Flex",
+              "alt": [
+                "nomad"
+              ]
+            },
+            {
+              "id": "rauora",
+              "poste": "Flex",
+              "alt": [
+                "capitao",
+                "fuze"
+              ]
+            },
+            {
+              "id": "flores",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "thatcher",
+                "twitch"
+              ]
+            }
+          ],
+          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "origine": "OLYCITY"
+        }
+      ]
     },
     "notes": [
       {
-        "texte": "Compos à venir : aucune source datée ne donne encore d'agents conseillés par bombsite pour cette map.",
+        "texte": "Compos reprises de GameRant (agents conseillés par bombsite, défense et attaque), qui considère Mira bannie partout ; recoupées en défense avec siegestrats.com (Azami, Kaid, Valkyrie, Castle, Mute, Thorn aussi conseillés). Remplaçants et postes : choix OLYCITY. Noms de bombsites traduits par OLYCITY depuis l'anglais du jeu (Cigar Room / Pool, Bar / Betting, CCTV / Vault Checkpoint).",
+        "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+        "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
+        "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+        "origine": "OLYCITY"
+      },
+      {
+        "texte": "Confiance moyenne : une seule source datée donne des compos complètes (GameRant, juin 2026, avant les changements Y11S4) ; aucune donnée pro ni équilibre attaque/défense publié pour cette map.",
+        "origine": "OLYCITY"
+      },
+      {
+        "texte": "Kaid et Smoke figurent dans les 4 plans défense de siegestrats.com : si Kaid est banni, Bandit ou Mute prennent sa place.",
+        "source": "siegestrats.com, plans défense",
+        "url": "https://siegestrats.com/maps/calypso-casino",
+        "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
         "origine": "OLYCITY"
       },
       {
@@ -3001,25 +3432,448 @@
       }
     ],
     "equilibre": null,
-    "sites": [],
+    "sites": [
+      {
+        "etage": "1",
+        "nom": "Salle des serveurs / Salle radar"
+      },
+      {
+        "etage": "rdc",
+        "nom": "Salle de sécurité / Salle des cartes"
+      },
+      {
+        "etage": "rdc",
+        "nom": "Réunion des garde-côtes / Salon"
+      },
+      {
+        "etage": "ss",
+        "nom": "Réserve / Kayaks"
+      }
+    ],
     "bans": {
-      "atk": [],
-      "def": []
+      "atk": [
+        "thatcher",
+        "solidsnake",
+        "ace"
+      ],
+      "def": [
+        "mira",
+        "valkyrie",
+        "kaid"
+      ],
+      "origine": "OLYCITY"
     },
     "compos": {
-      "def": [],
-      "atk": []
+      "def": [
+        {
+          "site": "Salle des serveurs / Salle radar",
+          "agents": [
+            {
+              "id": "mira",
+              "poste": "Ancre",
+              "alt": [
+                "maestro",
+                "doc"
+              ]
+            },
+            {
+              "id": "smoke",
+              "poste": "Ancre",
+              "alt": [
+                "warden",
+                "tachanka"
+              ]
+            },
+            {
+              "id": "kaid",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "mute"
+              ]
+            },
+            {
+              "id": "wamai",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "jager",
+                "thunderbird"
+              ]
+            },
+            {
+              "id": "melusi",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "ela",
+                "frost"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/kanal",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Salle de sécurité / Salle des cartes",
+          "agents": [
+            {
+              "id": "maestro",
+              "poste": "Ancre",
+              "alt": [
+                "smoke",
+                "doc"
+              ]
+            },
+            {
+              "id": "mute",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "kaid",
+                "tubarao"
+              ]
+            },
+            {
+              "id": "bandit",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "kaid"
+              ]
+            },
+            {
+              "id": "pulse",
+              "poste": "Info",
+              "alt": [
+                "valkyrie",
+                "mozzie"
+              ]
+            },
+            {
+              "id": "melusi",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "ela",
+                "frost"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/kanal",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Réunion des garde-côtes / Salon",
+          "agents": [
+            {
+              "id": "castle",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "azami",
+                "goyo"
+              ]
+            },
+            {
+              "id": "wamai",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "jager",
+                "thunderbird"
+              ]
+            },
+            {
+              "id": "aruni",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "ela",
+                "thorn"
+              ]
+            },
+            {
+              "id": "frost",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "melusi",
+                "lesion"
+              ]
+            },
+            {
+              "id": "caveira",
+              "poste": "Roamer",
+              "alt": [
+                "vigil",
+                "alibi"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/kanal",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Réserve / Kayaks",
+          "agents": [
+            {
+              "id": "mute",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "kaid"
+              ]
+            },
+            {
+              "id": "jager",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "wamai",
+                "thunderbird"
+              ]
+            },
+            {
+              "id": "frost",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "melusi",
+                "ela"
+              ]
+            },
+            {
+              "id": "valkyrie",
+              "poste": "Info",
+              "alt": [
+                "mozzie",
+                "pulse"
+              ]
+            },
+            {
+              "id": "caveira",
+              "poste": "Roamer",
+              "alt": [
+                "vigil",
+                "alibi"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/kanal",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        }
+      ],
+      "atk": [
+        {
+          "site": "Salle des serveurs / Salle radar",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "thatcher",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "kali",
+                "twitch"
+              ]
+            },
+            {
+              "id": "buck",
+              "poste": "Entrée",
+              "alt": [
+                "sledge",
+                "zofia"
+              ]
+            },
+            {
+              "id": "glaz",
+              "poste": "Flex",
+              "alt": [
+                "nomad",
+                "gridlock"
+              ]
+            },
+            {
+              "id": "solidsnake",
+              "poste": "Info / drone",
+              "alt": [
+                "iana",
+                "dokkaebi"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Salle de sécurité / Salle des cartes",
+          "agents": [
+            {
+              "id": "hibana",
+              "poste": "Ouverture",
+              "alt": [
+                "thermite",
+                "ace"
+              ]
+            },
+            {
+              "id": "thatcher",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "kali",
+                "twitch"
+              ]
+            },
+            {
+              "id": "ash",
+              "poste": "Entrée",
+              "alt": [
+                "zofia",
+                "ram"
+              ]
+            },
+            {
+              "id": "glaz",
+              "poste": "Flex",
+              "alt": [
+                "nomad",
+                "gridlock"
+              ]
+            },
+            {
+              "id": "solidsnake",
+              "poste": "Info / drone",
+              "alt": [
+                "iana",
+                "dokkaebi"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Réunion des garde-côtes / Salon",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "thatcher",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "kali",
+                "twitch"
+              ]
+            },
+            {
+              "id": "sledge",
+              "poste": "Entrée",
+              "alt": [
+                "buck",
+                "ram"
+              ]
+            },
+            {
+              "id": "glaz",
+              "poste": "Flex",
+              "alt": [
+                "nomad"
+              ]
+            },
+            {
+              "id": "solidsnake",
+              "poste": "Info / drone",
+              "alt": [
+                "iana",
+                "dokkaebi"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Réserve / Kayaks",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "thatcher",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "kali",
+                "twitch"
+              ]
+            },
+            {
+              "id": "ram",
+              "poste": "Entrée",
+              "alt": [
+                "sledge",
+                "buck"
+              ]
+            },
+            {
+              "id": "nomad",
+              "poste": "Flex",
+              "alt": [
+                "gridlock",
+                "glaz"
+              ]
+            },
+            {
+              "id": "solidsnake",
+              "poste": "Info / drone",
+              "alt": [
+                "iana",
+                "dokkaebi"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        }
+      ]
     },
     "notes": [
       {
-        "texte": "Compos à venir : aucune source datée ne donne encore d'agents conseillés par bombsite pour cette map.",
+        "texte": "Juin 2026 (Y11S2) : Ubisoft annonce une modernisation de Kanal (visuels, éclairage, ombres, textures 4K, éléments destructibles), sans détailler de changement de plan ni de bombsite. Les plans affichés sont les blueprints Ubisoft de 2019 : à vérifier en jeu.",
+        "source": "Ubisoft, page officielle Operation System Override",
+        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/systemoverride",
+        "periode": "Y11S2 (juin 2026), lu le 2026-12-09"
+      },
+      {
+        "texte": "Compos défense reprises des plans de siegestrats.com (map étiquetée « Ranked Y11S3 », donc après juin 2026) ; remplaçants et postes : choix OLYCITY. Étages : Réunion des garde-côtes / Salon au RDC (1F) d'après siegestrats.com, au 1er (2F) d'après siegetactics.io ; siegestrats.com qualifie lui-même cette compo d'approximative. Noms traduits par OLYCITY.",
+        "source": "siegestrats.com, plans défense",
+        "url": "https://siegestrats.com/maps/kanal",
+        "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Map refaite par Ubisoft en juin 2026 : les guides antérieurs ne correspondent plus au plan actuel.",
-        "source": "Ubisoft, page de la map Kanal",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/kanal",
-        "periode": "lu le 2026-12-09"
+        "texte": "Confiance faible en attaque : aucune source postérieure à juin 2026 ne donne d'agents par bombsite. Choix OLYCITY autour de Thermite, Glaz et Thatcher (choix généraux de siegetactics.io, non datés) et de Solid Snake pour l'info.",
+        "source": "siegetactics.io, fiche de la map",
+        "url": "https://siegetactics.io/map/kanal",
+        "periode": "non datée par la source, lue le 2026-12-09",
+        "origine": "OLYCITY"
+      },
+      {
+        "texte": "Bans : siegetactics.io conseille Thatcher et Nøkk en défense (renforts décisifs, flancs par les passerelles), Mira et Valkyrie en attaque (fenêtres et caméras sur les passerelles) ; OLYCITY garde Thatcher, Mira, Valkyrie et ajoute Solid Snake, Ace et Kaid.",
+        "source": "siegetactics.io, fiche de la map",
+        "url": "https://siegetactics.io/map/kanal",
+        "periode": "non datée par la source, lue le 2026-12-09",
+        "origine": "OLYCITY"
       }
     ],
     "strats": "https://strats.olycity.fr/#kanal",
@@ -4147,25 +5001,448 @@
       }
     ],
     "equilibre": null,
-    "sites": [],
+    "sites": [
+      {
+        "etage": "1",
+        "nom": "Salle de fête / Bureau"
+      },
+      {
+        "etage": "1",
+        "nom": "Salle du piano / Buanderie"
+      },
+      {
+        "etage": "rdc",
+        "nom": "Chambre verte / Chambre rouge"
+      },
+      {
+        "etage": "rdc",
+        "nom": "Atelier mécanique / Cuisine"
+      }
+    ],
     "bans": {
-      "atk": [],
-      "def": []
+      "atk": [
+        "solidsnake",
+        "ace",
+        "thatcher"
+      ],
+      "def": [
+        "mira",
+        "valkyrie",
+        "kaid"
+      ],
+      "origine": "OLYCITY"
     },
     "compos": {
-      "def": [],
-      "atk": []
+      "def": [
+        {
+          "site": "Salle de fête / Bureau",
+          "agents": [
+            {
+              "id": "kaid",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "tubarao"
+              ]
+            },
+            {
+              "id": "mute",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit"
+              ]
+            },
+            {
+              "id": "valkyrie",
+              "poste": "Info",
+              "alt": [
+                "mozzie",
+                "pulse"
+              ]
+            },
+            {
+              "id": "frost",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "ela",
+                "melusi"
+              ]
+            },
+            {
+              "id": "vigil",
+              "poste": "Roamer",
+              "alt": [
+                "caveira",
+                "skopos"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/outback",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Salle du piano / Buanderie",
+          "agents": [
+            {
+              "id": "thorn",
+              "poste": "Ancre",
+              "alt": [
+                "smoke",
+                "maestro"
+              ]
+            },
+            {
+              "id": "tubarao",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "mute",
+                "bandit"
+              ]
+            },
+            {
+              "id": "fenrir",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "melusi",
+                "ela"
+              ]
+            },
+            {
+              "id": "aruni",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "wamai",
+                "jager"
+              ]
+            },
+            {
+              "id": "vigil",
+              "poste": "Roamer",
+              "alt": [
+                "alibi",
+                "caveira"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/outback",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Chambre verte / Chambre rouge",
+          "agents": [
+            {
+              "id": "smoke",
+              "poste": "Ancre",
+              "alt": [
+                "maestro",
+                "warden"
+              ]
+            },
+            {
+              "id": "bandit",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "mute",
+                "kaid"
+              ]
+            },
+            {
+              "id": "castle",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "goyo",
+                "azami"
+              ]
+            },
+            {
+              "id": "pulse",
+              "poste": "Info",
+              "alt": [
+                "valkyrie",
+                "mozzie"
+              ]
+            },
+            {
+              "id": "melusi",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "jager",
+                "ela"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/outback",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Atelier mécanique / Cuisine",
+          "agents": [
+            {
+              "id": "noor",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "smoke",
+                "maestro"
+              ]
+            },
+            {
+              "id": "kaid",
+              "poste": "Anti-ouverture",
+              "alt": [
+                "bandit",
+                "mute"
+              ]
+            },
+            {
+              "id": "pulse",
+              "poste": "Info",
+              "alt": [
+                "valkyrie",
+                "mozzie"
+              ]
+            },
+            {
+              "id": "jager",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "wamai",
+                "ela"
+              ]
+            },
+            {
+              "id": "goyo",
+              "poste": "Soutien / gadgets",
+              "alt": [
+                "castle",
+                "azami"
+              ]
+            }
+          ],
+          "source": "siegestrats.com, plans défense",
+          "url": "https://siegestrats.com/maps/outback",
+          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "origine": "OLYCITY"
+        }
+      ],
+      "atk": [
+        {
+          "site": "Salle de fête / Bureau",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "twitch",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "brava",
+                "thatcher"
+              ]
+            },
+            {
+              "id": "zofia",
+              "poste": "Entrée",
+              "alt": [
+                "ash",
+                "buck"
+              ]
+            },
+            {
+              "id": "ying",
+              "poste": "Entrée",
+              "alt": [
+                "blitz",
+                "sledge"
+              ]
+            },
+            {
+              "id": "iana",
+              "poste": "Info / drone",
+              "alt": [
+                "solidsnake",
+                "grim"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Salle du piano / Buanderie",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "flores",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "thatcher",
+                "twitch"
+              ]
+            },
+            {
+              "id": "buck",
+              "poste": "Entrée",
+              "alt": [
+                "sledge",
+                "zofia"
+              ]
+            },
+            {
+              "id": "ying",
+              "poste": "Entrée",
+              "alt": [
+                "blitz",
+                "sledge"
+              ]
+            },
+            {
+              "id": "glaz",
+              "poste": "Flex",
+              "alt": [
+                "nomad",
+                "gridlock"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Chambre verte / Chambre rouge",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "twitch",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "thatcher",
+                "flores"
+              ]
+            },
+            {
+              "id": "zofia",
+              "poste": "Entrée",
+              "alt": [
+                "buck",
+                "sledge"
+              ]
+            },
+            {
+              "id": "ying",
+              "poste": "Entrée",
+              "alt": [
+                "blitz"
+              ]
+            },
+            {
+              "id": "iana",
+              "poste": "Info / drone",
+              "alt": [
+                "solidsnake",
+                "grim"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        },
+        {
+          "site": "Atelier mécanique / Cuisine",
+          "agents": [
+            {
+              "id": "thermite",
+              "poste": "Ouverture",
+              "alt": [
+                "hibana",
+                "ace"
+              ]
+            },
+            {
+              "id": "flores",
+              "poste": "Soutien ouverture",
+              "alt": [
+                "thatcher",
+                "twitch"
+              ]
+            },
+            {
+              "id": "zofia",
+              "poste": "Entrée",
+              "alt": [
+                "buck",
+                "sledge"
+              ]
+            },
+            {
+              "id": "ying",
+              "poste": "Entrée",
+              "alt": [
+                "blitz"
+              ]
+            },
+            {
+              "id": "glaz",
+              "poste": "Flex",
+              "alt": [
+                "nomad",
+                "gridlock"
+              ]
+            }
+          ],
+          "origine": "OLYCITY"
+        }
+      ]
     },
     "notes": [
       {
-        "texte": "Compos à venir : aucune source datée ne donne encore d'agents conseillés par bombsite pour cette map.",
+        "texte": "Bombsites (siege.gg) : Salle de fête / Bureau et Salle du piano / Buanderie au 1er (2F en jeu), Chambre verte / Chambre rouge et Atelier mécanique / Cuisine au RDC (1F), étages d'après siegestrats.com, siegetactics.io et r6coaching.com. Noms traduits par OLYCITY depuis l'anglais du jeu.",
+        "source": "siege.gg, guide de la map Outback",
+        "url": "https://siege.gg/news/rainbow-six-siege-map-guide-outback",
+        "periode": "publié le 2026-02-22 (Y11S1)",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Bombsites : Green Bedroom / Red Bedroom, Mechanic Shop / Kitchen, Party Room / Office, Piano Room / Laundry (étages non précisés par la source).",
-        "source": "siege.gg, guide de la map Outback",
-        "url": "https://siege.gg/news/rainbow-six-siege-map-guide-outback",
-        "periode": "publié le 2026-02-22 (Y11S1)"
+        "texte": "Compos défense reprises des plans de siegestrats.com.",
+        "source": "siegestrats.com, plans défense",
+        "url": "https://siegestrats.com/maps/outback",
+        "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+        "origine": "OLYCITY"
+      },
+      {
+        "texte": "Confiance faible en attaque : aucune source ne donne de compo attaque complète. Choix OLYCITY à partir de Zofia, Ying et Buck (r6coaching.com, mai 2026, 2 agents par site), Thermite, Glaz et Twitch (siegetactics.io, choix généraux) et Iana, Flores (siege.gg).",
+        "source": "Recon 6 (r6coaching.com), guide de la map",
+        "url": "https://r6coaching.com/guides/outback.html",
+        "periode": "publié le 2026-05-23 (Y11S1), lu le 2026-12-09",
+        "origine": "OLYCITY"
+      },
+      {
+        "texte": "Bans : siegetactics.io conseille de bannir Nøkk et Thatcher en défense, Valkyrie et Mira en attaque ; OLYCITY garde Thatcher, Valkyrie et Mira et ajoute Solid Snake, Ace et Kaid (les plus bannis de la saison, Kaid sur 2 plans défense).",
+        "source": "siegetactics.io, fiche de la map",
+        "url": "https://siegetactics.io/map/outback",
+        "periode": "non datée par la source, lue le 2026-12-09",
+        "origine": "OLYCITY"
       }
     ],
     "strats": "https://strats.olycity.fr/#outback",

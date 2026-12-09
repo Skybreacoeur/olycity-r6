@@ -82,7 +82,8 @@ test('hero compact : visuel (fetchpriority, pas lazy), nom en h1, tags tirés de
 });
 
 test('heroTags : hors pool pro, pas de nouveauté, compos à venir', () => {
-  assert.deepEqual(heroTags(real.find(m => m.slug === 'kanal'), season), ['Hors pool pro', 'Compos à venir']);
+  assert.deepEqual(heroTags(real.find(m => m.slug === 'kanal'), season), ['4 bombsites', 'Hors pool pro']);
+  assert.deepEqual(heroTags({ ...real.find(m => m.slug === 'kanal'), sites: [], compos: { def: [], atk: [] } }, season), ['Hors pool pro', 'Compos à venir']);
   assert.deepEqual(heroTags(real.find(m => m.slug === 'villa'), season), ['3 bombsites', 'Pool pro']);
   const sans = renderHero({ ...full, visuel: 'javascript:alert(1)', equilibre: null }, season);
   assert.match(sans, /map-hero sans-visuel/);
@@ -252,9 +253,10 @@ test('bans : liste de la map incomplète → complément par les taux Ubisoft (a
   assert.deepEqual([...t.matchAll(/assets\/agents\/(\w+)\.webp/g)].map(x => x[1]), ['ace', 'ram', 'thermite']);
 });
 
-test('map sans compo ni ban (Kanal, Outback, Casino) : message, notes dépliées, pas de carte vide', () => {
+test('map sans compo ni ban : message, notes dépliées, pas de carte vide', () => {
   for (const slug of ['kanal', 'outback', 'calypso-casino']) {
-    const html = renderCompos(real.find(m => m.slug === slug), operators);
+    const vide = { ...real.find(m => m.slug === slug), sites: [], compos: { def: [], atk: [] }, bans: { atk: [], def: [] } };
+    const html = renderCompos(vide, operators);
     assert.match(html, /Pas encore de compo OLYCITY pour cette map/, slug);
     assert.match(html, /<details class="notes" open>/, slug);
     assert.doesNotMatch(html, /comp-card|variantes|role="tab"/, slug);
@@ -305,8 +307,11 @@ test('legendeEtage : bombsites de l’étage, « pas à cet étage », ou map sa
   for (const e of [rdc, un]) assert.match(legendeEtage({ ...full, sites: [] }, e), /Bombsites non renseignés pour cette map/);
   for (const slug of ['kanal', 'outback', 'calypso-casino']) {
     const m = real.find(x => x.slug === slug);
-    for (const e of m.etages) assert.match(legendeEtage(m, e), /Bombsites non renseignés pour cette map/, `${slug} ${e.id}`);
+    for (const e of m.etages) assert.match(legendeEtage({ ...m, sites: [] }, e), /Bombsites non renseignés pour cette map/, `${slug} ${e.id}`);
   }
+  const casino = real.find(x => x.slug === 'calypso-casino');
+  assert.match(legendeEtage(casino, { id: 'rdc', label: 'RDC' }), /Blackjack \/ Poker · Bar \/ Salle des paris/);
+  assert.match(legendeEtage(real.find(x => x.slug === 'outback'), { id: 'toit', label: 'Toit' }), /Pas de bombsite à cet étage/);
   assert.doesNotMatch(legendeEtage({ sites: [{ etage: 'rdc', nom: '<b>x</b>' }] }, { id: 'rdc', label: '<i>' }), /<b>|<i>/);
   const fort = real.find(x => x.slug === 'fortress');
   assert.match(legendeEtage(fort, { id: '1', label: '1er' }), /Commandant \/ Hammam · Dortoir \/ Briefing/);
