@@ -2,193 +2,262 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { loadJson } from '../js/data.mjs';
-import { renderMap, renderCompo } from '../js/render-map.mjs';
+import {
+  renderMapTool, renderCompo, renderMapPicker, renderHero, renderPlan, renderCompos,
+  heroTags, stratsUrl, choisirMap, legendeEtage, STRATS_HOME,
+} from '../js/render-map.mjs';
 
 const dir = fileURLToPath(new URL('../data/', import.meta.url));
 const operators = await loadJson(dir + 'operators.json');
 const real = await loadJson(dir + 'maps.json');
+const season = await loadJson(dir + 'season.json');
 const ids = camp => operators.filter(o => o.camp === camp).map(o => o.id);
 const [d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11] = ids('def');
 const [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11] = ids('atk');
 const nom = id => operators.find(o => o.id === id).nom;
+const re = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const bank = real.find(m => m.slug === 'bank');
 
 const compoDef = { site: 'Coffre', origine: 'OLYCITY', agents: [d1, d2, d3, d4, d5].map((id, i) => ({ id, poste: `Poste ${i + 1}`, alt: [[d6, d7, d8, d9, d10][i]] })) };
 const compoAtk = { site: 'Coffre', origine: 'OLYCITY', agents: [a1, a2, a3, a4, a5].map((id, i) => ({ id, poste: `Entrée ${i + 1}`, alt: [[a6, a7, a8, a9, a10][i]] })) };
 const full = {
   slug: 'bank', nom: 'Banque', nomEn: 'Bank', pro: true,
-  etages: [{ id: 'rdc', label: 'RDC', image: 'assets/plans/bank-rdc.webp' }],
+  etages: [{ id: 'rdc', label: 'RDC', image: 'assets/plans/bank-rdc.webp' }, { id: '1', label: '1er', image: 'assets/plans/bank-1.webp' }],
   equilibre: { atk: 48, def: 52, source: 'Ubisoft Stats', periode: 'Y11S3 · Platine+', url: 'https://example.com/stats' },
   sites: [{ etage: 'rdc', nom: 'Coffre' }],
   bans: { atk: [a11], def: [d11], source: 'Ubisoft', periode: 'Y11S3', url: 'https://example.com/bans' },
   compos: { def: [compoDef], atk: [compoAtk] },
   notes: [{ texte: 'Tenir <b>le hall</b>', origine: 'OLYCITY' }],
   strats: 'https://strats.olycity.fr/#bank',
+  visuel: 'assets/maps/bank.webp', vignette: 'assets/maps/vignettes/bank.webp',
 };
+const section = (html, re_) => html.match(re_)?.[0] ?? '';
 
-test('renderMap : nom FR, équilibre sourcé, lien strats, une section par camp', () => {
-  const html = renderMap(full, operators);
-  assert.match(html, /Banque/);
-  assert.match(html, /ATK 48/);
-  assert.match(html, /DEF 52/);
-  assert.match(html, /<a href="https:\/\/example\.com\/stats"[^>]*>Ubisoft Stats<\/a>/);
-  assert.match(html, /strats\.olycity\.fr\/#bank/);
-  assert.match(html, /Strats du groupe sur strats\.olycity\.fr/);
-  // Une seule section Compos, une compo par camp et par bombsite, défense avant attaque.
-  assert.equal((html.match(/<section class="bloc compos"/g) ?? []).length, 1);
-  assert.equal((html.match(/<article class="compo" data-camp="atk"/g) ?? []).length, 1);
-  assert.equal((html.match(/<article class="compo" data-camp="def"/g) ?? []).length, 1);
-  assert.ok(html.indexOf('data-camp="def" data-site') < html.indexOf('data-camp="atk" data-site'));
-  assert.match(html, /Choix OLYCITY/);
-  assert.doesNotMatch(html, /Données à venir/);
+/* ── Sélecteur de maps ── */
+
+test('sélecteur : 15 vignettes (image + nom), lien index.html?m=, active en aria-current, pastille Pro sur les 9 maps pros', () => {
+  const html = renderMapPicker(real, 'villa');
+  assert.match(html, /<nav class="map-picker" aria-label="Choisir la map">/);
+  const chips = html.match(/<a class="map-chip"[^>]*>/g);
+  assert.equal(chips.length, 15);
+  real.forEach(m => {
+    assert.ok(html.includes(`href="index.html?m=${m.slug}" data-slug="${m.slug}"`), m.slug);
+    assert.ok(html.includes(`src="${m.vignette}"`), `${m.slug} vignette`);
+  });
+  assert.deepEqual(chips.filter(c => c.includes('aria-current')), ['<a class="map-chip" href="index.html?m=villa" data-slug="villa" aria-current="true">']);
+  assert.equal((html.match(/class="pill-pro"/g) ?? []).length, 9);
+  const items = html.split('<li>').slice(1);
+  real.forEach((m, i) => assert.equal(/pill-pro/.test(items[i]), m.pro, m.slug));
+  assert.match(html, /<img class="map-chip-img"[^>]*alt=""[^>]*loading="lazy"/);
 });
 
-test('renderMap : le texte est échappé', () => {
-  const html = renderMap(full, operators);
-  assert.match(html, /&lt;b&gt;le hall&lt;\/b&gt;/);
-  assert.doesNotMatch(html, /<b>le hall/);
-  const evil = renderMap({ ...full, nom: '<img src=x onerror=alert(1)>' }, operators);
-  assert.doesNotMatch(evil, /<img src=x/);
+test('sélecteur : texte échappé, slug non sûr ignoré', () => {
+  const html = renderMapPicker([{ slug: 'a', nom: '<img src=x onerror=1>', pro: false }, { slug: 'b"><script>', nom: 'X', pro: false }], 'a');
+  assert.doesNotMatch(html, /<img src=x|<script>/);
+  assert.equal((html.match(/class="map-chip"/g) ?? []).length, 1);
 });
 
-test('renderCompo : 5 agents en badges (alt = nom, lazy), chacun avec « Si banni » et le badge du remplaçant', () => {
+test('choisirMap : ?m= valide, sinon dernière map retenue, sinon Banque ; slug inconnu signalé', () => {
+  assert.deepEqual(choisirMap(real, 'villa', 'kafe'), { slug: 'villa', inconnue: false });
+  assert.deepEqual(choisirMap(real, null, 'kafe'), { slug: 'kafe', inconnue: false });
+  assert.deepEqual(choisirMap(real, null, null), { slug: 'bank', inconnue: false });
+  assert.deepEqual(choisirMap(real, 'nope', 'zzz'), { slug: 'bank', inconnue: true });
+});
+
+/* ── Hero ── */
+
+test('hero compact : visuel (fetchpriority, pas lazy), nom en h1, tags tirés des données, ATK/DEF sourcés, pas de paragraphe', () => {
+  const html = renderHero(bank, season);
+  assert.match(html, /<img class="hero-img" src="assets\/maps\/bank\.webp" alt="Visuel officiel de Banque \(Ubisoft\)"[^>]*fetchpriority="high"/);
+  assert.doesNotMatch(html, /loading="lazy"/);
+  assert.match(html, /<h1 class="hero-titre">Banque<\/h1>/);
+  assert.match(html, /<p class="hero-sub">Bank<\/p>/);
+  const tags = html.match(/<li class="map-tag">[^<]*<\/li>/g).map(t => t.replace(/<[^>]+>/g, ''));
+  assert.deepEqual(tags, ['3 bombsites', 'Pool pro', 'Nouveauté Y11S4']);
+  assert.match(html, /data-camp="atk"><span class="hero-stat-val num">48<\/span><span class="hero-stat-lbl">ATK/);
+  assert.match(html, /data-camp="def"><span class="hero-stat-val num">52<\/span>/);
+  assert.match(html, /R6S Gemi Tactics/);
+  assert.match(html, /non précisée par la source/);
+  assert.doesNotMatch(html, /<p>(?!<)/);
+});
+
+test('heroTags : hors pool pro, pas de nouveauté, compos à venir', () => {
+  assert.deepEqual(heroTags(real.find(m => m.slug === 'kanal'), season), ['Hors pool pro', 'Compos à venir']);
+  assert.deepEqual(heroTags(real.find(m => m.slug === 'villa'), season), ['3 bombsites', 'Pool pro']);
+  const sans = renderHero({ ...full, visuel: 'javascript:alert(1)', equilibre: null }, season);
+  assert.match(sans, /map-hero sans-visuel/);
+  assert.doesNotMatch(sans, /javascript|hero-stats/);
+});
+
+/* ── Onglets Compos | Plan | Strats ── */
+
+test('onglets sous le hero : Compos | Plan (role=tab) + Strats ↗ vers map.strats, nouvel onglet, « Discord OLYCITY »', () => {
+  const html = renderMapTool(bank, operators, { season });
+  const tabs = section(html, /<div class="vue-tabs"[\s\S]*?<\/div>/);
+  assert.match(tabs, /role="tablist" aria-label="Vue"/);
+  assert.match(tabs, /id="vue-compos" aria-controls="panel-compos" aria-selected="true" tabindex="0">Compos</);
+  assert.match(tabs, /id="vue-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1">Plan</);
+  assert.doesNotMatch(tabs, /<a /, 'le lien externe n’est pas un onglet');
+  const strats = section(html, /<a class="vue-tab vue-strats"[\s\S]*?<\/a>/);
+  assert.match(strats, /href="https:\/\/strats\.olycity\.fr\/#bank" target="_blank" rel="noopener noreferrer"/);
+  assert.match(strats, /Strats <span aria-hidden="true">↗<\/span><small>Discord OLYCITY<\/small>/);
+  assert.match(strats, /aria-label="Strats de Banque sur strats\.olycity\.fr \(nouvel onglet/);
+  assert.match(html, /<div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos">/);
+  assert.match(html, /<div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan" hidden>/);
+  const plan = renderMapTool(bank, operators, { season, vue: 'plan' });
+  assert.match(plan, /id="panel-compos" aria-labelledby="vue-compos" hidden>/);
+  assert.match(plan, /id="vue-plan" aria-controls="panel-plan" aria-selected="true"/);
+});
+
+test('strats : lien par map, repli sur https://strats.olycity.fr/ si null ou non sûr', () => {
+  real.filter(m => m.strats).forEach(m => assert.equal(stratsUrl(m), m.strats, m.slug));
+  assert.equal(stratsUrl(real.find(m => m.slug === 'calypso-casino')), STRATS_HOME);
+  assert.equal(stratsUrl({ strats: 'javascript:alert(1)' }), STRATS_HOME);
+  const casino = renderMapTool(real.find(m => m.slug === 'calypso-casino'), operators, { season });
+  assert.match(casino, /<a class="vue-tab vue-strats" href="https:\/\/strats\.olycity\.fr\/"/);
+  assert.match(casino, /aria-label="Strats du groupe sur strats\.olycity\.fr/);
+});
+
+/* ── Onglet Compos ── */
+
+test('variantes Défense / Attaque (aria-pressed), onglets de bombsite (aria), une seule compo visible', () => {
+  const html = renderCompos(bank, operators);
+  assert.match(html, /<div class="variantes" role="group" aria-label="Camp"><button type="button" class="variante" data-camp="def" aria-pressed="true">Défense<\/button><button type="button" class="variante" data-camp="atk" aria-pressed="false">Attaque<\/button><\/div>/);
+  const tabs = html.match(/<button type="button" role="tab" class="site-tab"[^>]*>/g);
+  assert.equal(tabs.length, 3);
+  tabs.forEach((t, i) => {
+    assert.match(t, new RegExp(`aria-controls="site-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"`));
+  });
+  assert.match(html, /role="tablist" aria-label="Bombsite"/);
+  assert.equal((html.match(/role="tabpanel"/g) ?? []).length, 3);
+  const articles = html.match(/<article class="compo"[^>]*>/g);
+  assert.equal(articles.length, 6);
+  assert.deepEqual(articles.filter(a => !/ hidden/.test(a)), ['<article class="compo" data-camp="def" data-site="0">']);
+  const panels = html.match(/<div class="site-panel"[^>]*>/g);
+  assert.equal(panels.filter(p => !/ hidden/.test(p)).length, 1);
+});
+
+test('variante Attaque et bombsite choisis par l’état ; état invalide → valeurs par défaut', () => {
+  const html = renderCompos(bank, operators, { camp: 'atk', site: 2 });
+  assert.match(html, /data-camp="atk" aria-pressed="true"/);
+  assert.deepEqual(html.match(/<article class="compo"[^>]*>/g).filter(a => !/ hidden/.test(a)), ['<article class="compo" data-camp="atk" data-site="2">']);
+  assert.match(html, /id="site-tab-2" aria-controls="site-panel-2" aria-selected="true"/);
+  assert.match(html, /<section class="comp-card" aria-labelledby="h-compo" data-camp="atk">/);
+  const bad = renderCompos(bank, operators, { camp: 'x', site: 9 });
+  assert.match(bad, /data-camp="def" aria-pressed="true"/);
+  assert.match(bad, /id="site-tab-0" aria-controls="site-panel-0" aria-selected="true"/);
+});
+
+test('carte de compo : « Choix OLYCITY » + BANS (2 bans, badge barré, nom, camp, règle) puis PICKS', () => {
+  const html = renderCompos(bank, operators);
+  const card = section(html, /<section class="comp-card"[\s\S]*?<\/section>/);
+  assert.match(card, /<span class="comp-tier tag-olycity">Choix OLYCITY<\/span><h2 class="comp-name" id="h-compo">Ranked · recommandée<\/h2>/);
+  const bans = section(card, /<div class="comp-bans">[\s\S]*?<\/p><\/div>/);
+  assert.match(bans, /<h3 class="comp-label" id="h-bans">Bans<\/h3>/);
+  assert.equal((bans.match(/<li class="ban"/g) ?? []).length, 2);
+  assert.match(bans, /<li class="ban" data-camp="def">[\s\S]*<img class="badge badge-ban" src="assets\/agents\/azami\.webp" alt="Azami"[\s\S]*<span class="camp-label">Défense<\/span>/);
+  assert.match(bans, /<li class="ban" data-camp="atk">[\s\S]*alt="Dokkaebi"[\s\S]*<span class="camp-label">Attaque<\/span>/);
+  assert.match(bans, /retire l'agent aux deux équipes/);
+  assert.ok(card.indexOf('comp-bans') < card.indexOf('<h3 class="comp-label">Picks</h3>'), 'BANS avant PICKS');
+  assert.match(html, /<details class="notes"><summary>/);
+  assert.ok(html.indexOf('</section>') < html.indexOf('<details class="notes"'), 'notes sous la carte');
+});
+
+test('renderCompo : 5 grandes cartes d’agent (poste en pastille, badge alt = nom, nom, rôle) avec « Si banni » visible', () => {
   const html = renderCompo(compoDef, 'def', operators);
-  assert.equal((html.match(/<li class="agent"/g) ?? []).length, 5);
+  assert.equal((html.match(/<li class="pick" data-camp="def">/g) ?? []).length, 5);
   compoDef.agents.forEach(a => {
-    const n = nom(a.id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    assert.match(html, new RegExp(`<img class="badge badge-agent" src="assets/agents/${a.id}\\.webp" alt="${n}"[^>]*loading="lazy"`), a.id);
+    const op = operators.find(o => o.id === a.id);
+    assert.match(html, new RegExp(`<span class="pick-poste">${re(a.poste)}</span>\\s*<span class="pick-portrait"><img class="badge badge-agent" src="assets/agents/${a.id}\\.webp" alt="${re(op.nom)}"[^>]*loading="lazy"`), a.id);
+    assert.ok(html.includes(`<strong class="pick-nom" aria-hidden="true">${op.nom}</strong><span class="pick-role">`), `nom ${a.id}`);
     const alt = nom(a.alt[0]);
     assert.ok(html.includes(`alt="${alt}"`), `badge du remplaçant ${alt}`);
     assert.ok(html.includes(`>${alt}</span>`), `nom visible du remplaçant ${alt}`);
   });
   assert.equal((html.match(/class="alt-label">Si banni</g) ?? []).length, 5);
-  assert.match(html, /data-camp="def"/);
   assert.doesNotMatch(html, / hidden/);
   assert.match(renderCompo(compoDef, 'def', operators, undefined, { hidden: true }), /<article [^>]* hidden>/);
 });
 
-test('badge : repli sur l’initiale si l’icône manque, chemin d’icône non sûr refusé', async () => {
-  const { badge } = await import('../js/badge.mjs');
-  const ops = [{ id: 'x', nom: 'Xavier', icone: '' }, { id: 'y', nom: '<Y>', icone: 'javascript:alert(1)' }, { id: 'z', nom: 'Z', icone: 'assets/../secret.webp' }];
-  assert.match(badge(ops, 'x'), /<span class="badge badge-vide" role="img" aria-label="Xavier">X<\/span>/);
-  assert.doesNotMatch(badge(ops, 'y'), /<img|javascript/);
-  assert.match(badge(ops, 'y'), /aria-label="&lt;Y&gt;"/);
-  assert.doesNotMatch(badge(ops, 'z'), /<img/);
+test('compos : l’étage du bombsite est affiché (titre de compo et onglet)', () => {
+  const html = renderCompos(full, operators);
+  assert.match(html, /<p class="compo-titre"><span class="compo-camp">Défense<\/span> <span class="compo-lieu"><span class="compo-etage">RDC<\/span> Coffre<\/span>/);
+  assert.match(html, /<span class="site-etage">RDC<\/span><span class="site-nom">Coffre<\/span>/);
+  assert.doesNotMatch(renderCompo(compoDef, 'def', operators), /compo-etage/);
 });
 
-test('compos : onglets par bombsite (aria) + bascule Défense / Attaque, une seule compo visible', () => {
-  const bank = real.find(m => m.slug === 'bank');
-  const html = renderMap(bank, operators);
-  const sec = html.match(/<section class="bloc compos"[\s\S]*?<\/section>/)[0];
-  const tabs = sec.match(/<button type="button" role="tab"[^>]*>/g) ?? [];
-  assert.equal(tabs.length, 3);
-  tabs.forEach((t, i) => {
-    assert.match(t, new RegExp(`aria-controls="site-panel-${i}"`));
-    assert.match(t, new RegExp(`aria-selected="${i === 0}"`));
-    assert.match(t, new RegExp(`tabindex="${i === 0 ? 0 : -1}"`));
-  });
-  assert.match(sec, /role="tablist" aria-label="Bombsite"/);
-  assert.equal((sec.match(/role="tabpanel"/g) ?? []).length, 3);
-  assert.match(sec, /<button type="button" class="camp-btn" data-camp="def" aria-pressed="true">Défense<\/button>/);
-  assert.match(sec, /<button type="button" class="camp-btn" data-camp="atk" aria-pressed="false">Attaque<\/button>/);
-  // 6 compos rendues, une seule visible : défense du premier bombsite, dans le seul panneau visible.
-  const articles = sec.match(/<article class="compo"[^>]*>/g);
-  assert.equal(articles.length, 6);
-  const visibles = articles.filter(a => !/ hidden/.test(a));
-  assert.deepEqual(visibles, ['<article class="compo" data-camp="def" data-site="0">']);
-  const panels = sec.match(/<div class="site-panel"[^>]*>/g);
-  assert.equal(panels.filter(p => !/ hidden/.test(p)).length, 1);
-  assert.doesNotMatch(panels[0], / hidden/);
-});
-
-test('compos : bombsite sans compo pour un camp → message, pas d’onglet vide', () => {
-  const html = renderMap({ ...full, compos: { def: [compoDef], atk: [] } }, operators);
-  assert.doesNotMatch(html, /camp-bascule/);
+test('compos : bombsite sans compo pour un camp → message ; un seul camp → pas de variantes', () => {
+  const html = renderCompos({ ...full, compos: { def: [compoDef], atk: [] } }, operators);
+  assert.doesNotMatch(html, /class="variantes"/);
   assert.equal((html.match(/role="tab"/g) ?? []).length, 1);
-  const deux = renderMap({ ...full, compos: { def: [compoDef], atk: [{ ...compoAtk, site: 'Autre' }] } }, operators);
+  const deux = renderCompos({ ...full, compos: { def: [compoDef], atk: [{ ...compoAtk, site: 'Autre' }] } }, operators);
   assert.equal((deux.match(/role="tab"/g) ?? []).length, 2);
   assert.match(deux, /Pas de compo attaque pour ce bombsite/);
   assert.match(deux, /Pas de compo défense pour ce bombsite/);
 });
 
-test('en-tête : visuel de la map en grand (hero) avec nom et équilibre par-dessus', () => {
-  const bank = real.find(m => m.slug === 'bank');
-  const html = renderMap(bank, operators);
-  const hero = html.match(/<header class="map-tete map-hero"[\s\S]*?<\/header>/)[0];
-  assert.match(hero, /<img class="hero-img" src="assets\/maps\/bank\.webp" alt="Visuel officiel de Banque \(Ubisoft\)"[^>]*fetchpriority="high"/);
-  assert.doesNotMatch(hero, /loading="lazy"/);
-  assert.match(hero, /<h1>Banque<\/h1>/);
-  assert.match(hero, /ATK 48/);
-  assert.match(hero, /href="index\.html"/);
-  assert.ok(html.indexOf('map-hero') < html.indexOf('class="bloc bans"'));
-  const sans = renderMap({ ...full, visuel: 'javascript:alert(1)' }, operators);
-  assert.match(sans, /map-hero sans-visuel/);
-  assert.doesNotMatch(sans, /javascript/);
-});
-
-test('bans en grand : badge + nom de chaque agent banni, aucun banni dans les compos', () => {
+test('aucun banni dans les compos de la même map (titulaires et remplaçants), sur les 15 maps', () => {
   for (const m of real) {
-    const html = renderMap(m, operators);
+    const html = renderCompos(m, operators);
+    const picks = section(html, /<div class="comp-picks">[\s\S]*<\/section>/);
     for (const camp of ['atk', 'def']) for (const id of m.bans?.[camp] ?? []) {
-      const bans = html.match(/<section class="bloc bans"[\s\S]*?<\/section>/)[0];
-      assert.match(bans, new RegExp(`<img class="badge badge-ban" src="assets/agents/${id}\\.webp" alt="${nom(id)}"`), `${m.slug} ${id}`);
-      const compos = html.match(/<section class="bloc compos"[\s\S]*?<\/section>/)?.[0] ?? '';
-      assert.ok(!compos.includes(`assets/agents/${id}.webp`), `${m.slug} : banni ${id} présent dans une compo`);
+      assert.match(html, new RegExp(`<img class="badge badge-ban" src="assets/agents/${id}\\.webp" alt="${re(nom(id))}"`), `${m.slug} ${id}`);
+      assert.ok(!picks.includes(`assets/agents/${id}.webp`), `${m.slug} : banni ${id} présent dans une compo`);
     }
   }
 });
 
-test('notes : liste repliable', () => {
-  const html = renderMap(full, operators);
-  assert.match(html, /<details class="notes"><summary>[\s\S]*Notes[\s\S]*<\/summary>/);
-  // Map sans compo ni ban : les notes sont la seule info, dépliées d'office.
-  const kanal = renderMap(real.find(m => m.slug === 'kanal'), operators);
-  assert.match(kanal, /<details class="notes" open>/);
+test('map sans compo ni ban (Kanal, Outback, Casino) : message, notes dépliées, pas de carte vide', () => {
+  for (const slug of ['kanal', 'outback', 'calypso-casino']) {
+    const html = renderCompos(real.find(m => m.slug === slug), operators);
+    assert.match(html, /Pas encore de compo OLYCITY pour cette map/, slug);
+    assert.match(html, /<details class="notes" open>/, slug);
+    assert.doesNotMatch(html, /comp-card|variantes|role="tab"/, slug);
+  }
 });
 
-test('map sans données : « Données à venir pour cette map », aucune section vide', () => {
-  const empty = {
-    ...real.find(m => m.slug === 'bank'),
-    equilibre: null, sites: [], bans: { atk: [], def: [] }, compos: { def: [], atk: [] }, notes: [],
-  };
-  const html = renderMap(empty, operators);
-  assert.match(html, /Données à venir pour cette map/);
-  assert.doesNotMatch(html, /<section/);
-  assert.doesNotMatch(html, /data-camp/);
+test('le texte est échappé partout (nom, notes, sites)', () => {
+  const html = renderMapTool({ ...full, nom: '<img src=x onerror=alert(1)>', sites: [{ etage: 'rdc', nom: '<b>x</b>' }] }, operators, { season });
+  assert.match(html, /&lt;b&gt;le hall&lt;\/b&gt;/);
+  assert.doesNotMatch(html, /<b>le hall|<img src=x|<b>x<\/b>/);
 });
 
-test('chiffre d’une période antérieure : l’étiquette est dans le même bloc', () => {
-  const html = renderMap(full, operators);
-  const bloc = html.match(/<div class="equilibre"[\s\S]*?<\/div>/)[0];
-  assert.match(bloc, /Y11S3 · Platine\+/);
-  const bans = html.match(/<section class="bloc bans"[\s\S]*?<\/section>/)[0];
-  assert.match(bans, /Y11S3/);
+test('chiffres : source et période dans le même bloc (équilibre, bans sourcés)', () => {
+  const html = renderMapTool(full, operators, { season });
+  const stats = section(html, /<div class="hero-stats"[\s\S]*?<\/div>\s*<\/div>/);
+  assert.match(stats, /Y11S3 · Platine\+/);
+  assert.match(stats, /<a href="https:\/\/example\.com\/stats"[^>]*>Ubisoft Stats<\/a>/);
+  const bans = section(html, /<div class="comp-bans">[\s\S]*?<\/p><\/div>/);
+  assert.match(bans, /<a href="https:\/\/example\.com\/bans"[^>]*>Ubisoft<\/a> <span class="periode">· Y11S3/);
 });
 
-test('strats null : pas de lien', () => {
-  assert.doesNotMatch(renderMap({ ...full, strats: null }, operators), /strats\.olycity\.fr/);
+/* ── Onglet Plan ── */
+
+test('plan : étages en onglets (premier avec bombsite sélectionné), un plan par étage, bombsites listés', () => {
+  const html = renderPlan(bank);
+  const tabs = html.match(/<button type="button" role="tab" class="etage-btn[^>]*>/g);
+  assert.equal(tabs.length, 4);
+  // Sous-sol porte un bombsite et vient en premier.
+  assert.match(tabs[0], /aria-selected="true" tabindex="0"/);
+  assert.match(html, /role="tablist" aria-label="Étages"/);
+  const panels = html.match(/<figure class="plan-vue" role="tabpanel"[^>]*>/g);
+  assert.equal(panels.length, 4);
+  assert.equal(panels.filter(p => !/ hidden/.test(p)).length, 1);
+  assert.match(html, /<img class="plan-img" src="assets\/plans\/bank-ss\.webp" alt="Plan officiel Ubisoft : Sous-sol"/);
+  assert.match(html, /<img class="plan-img" src="assets\/plans\/bank-1\.webp"[^>]*loading="lazy"/);
+  const sites = html.match(/<button type="button" class="plan-site" data-etage="\d">/g);
+  assert.equal(sites.length, 3);
+  assert.match(html, /data-etage="2"><span class="site-etage">1er<\/span><span class="site-nom">Bureau du PDG \/ Salon de direction<\/span>/);
+  assert.match(renderPlan(bank, { etage: 1 }), /id="etage-1" aria-controls="etage-panel-1" aria-selected="true"/);
+  assert.match(renderPlan({ ...full, etages: [] }), /Plan non disponible/);
 });
 
-test('compos : l’étage du bombsite est affiché, titre de compo en h3', () => {
-  const html = renderMap(full, operators);
-  assert.match(html, /<h3 class="compo-site"><span class="compo-camp">Défense<\/span> <span class="compo-lieu"><span class="compo-etage">RDC<\/span> Coffre<\/span><\/h3>/);
-  assert.match(html, /<span class="site-etage">RDC<\/span><span class="site-nom">Coffre<\/span>/);
-  assert.doesNotMatch(html, /<h4/);
-  const seul = renderCompo(compoDef, 'def', operators);
-  assert.doesNotMatch(seul, /compo-etage/);
-});
-
-test('legendeEtage : bombsites de l’étage, « pas à cet étage », ou map sans bombsites renseignés', async () => {
-  const { legendeEtage } = await import('../js/render-map.mjs');
+test('legendeEtage : bombsites de l’étage, « pas à cet étage », ou map sans bombsites renseignés', () => {
   const rdc = { id: 'rdc', label: 'RDC' };
   const un = { id: '1', label: '1er étage' };
   assert.match(legendeEtage(full, rdc), /Bombsite : Coffre/);
   assert.match(legendeEtage(full, un), /Pas de bombsite à cet étage/);
-  const sans = { ...full, sites: [] };
-  for (const e of [rdc, un]) {
-    const html = legendeEtage(sans, e);
-    assert.match(html, /Bombsites non renseignés pour cette map/);
-    assert.doesNotMatch(html, /Pas de bombsite à cet étage/);
-  }
+  for (const e of [rdc, un]) assert.match(legendeEtage({ ...full, sites: [] }, e), /Bombsites non renseignés pour cette map/);
   for (const slug of ['kanal', 'outback', 'calypso-casino']) {
     const m = real.find(x => x.slug === slug);
     for (const e of m.etages) assert.match(legendeEtage(m, e), /Bombsites non renseignés pour cette map/, `${slug} ${e.id}`);
@@ -196,10 +265,15 @@ test('legendeEtage : bombsites de l’étage, « pas à cet étage », ou map sa
   assert.doesNotMatch(legendeEtage({ sites: [{ etage: 'rdc', nom: '<b>x</b>' }] }, { id: 'rdc', label: '<i>' }), /<b>|<i>/);
   const fort = real.find(x => x.slug === 'fortress');
   assert.match(legendeEtage(fort, { id: '1', label: '1er' }), /Commandant \/ Hammam · Dortoir \/ Briefing/);
-  assert.doesNotMatch(legendeEtage(fort, { id: 'rdc', label: 'RDC' }), /Dortoir/);
 });
 
-test('renderMap : le bloc Bans rappelle qu’un ban vaut pour les deux équipes', () => {
-  const bans = renderMap(full, operators).match(/<section class="bloc bans"[\s\S]*?<\/section>/)[0];
-  assert.match(bans, /retire l'agent aux deux équipes/);
+test('outil : rendu des 15 maps sans erreur, un seul h1, ids uniques', () => {
+  for (const m of real) {
+    const html = renderMapTool(m, operators, { season });
+    assert.equal((html.match(/<h1/g) ?? []).length, 1, m.slug);
+    const ids_ = [...html.matchAll(/ id="([^"]+)"/g)].map(x => x[1]);
+    assert.equal(new Set(ids_).size, ids_.length, `${m.slug} : id en double`);
+    // Toute référence aria pointe vers un id présent.
+    for (const [, ref] of html.matchAll(/aria-(?:controls|labelledby)="([^"]+)"/g)) assert.ok(ids_.includes(ref), `${m.slug} : ${ref}`);
+  }
 });

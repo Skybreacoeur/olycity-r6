@@ -1,77 +1,100 @@
-/* Base partagée. Les jetons viennent de tokens.css. */
+/* Base partagée (barre du haut, pied, petits composants). Les jetons viennent de tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  line-height: 1.5;
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.5;
   -webkit-text-size-adjust: 100%;
 }
-
-h1, h2, h3 { font-family: var(--font-title); line-height: 1.1; text-wrap: balance; }
+main { flex: 1; }
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.1; text-wrap: balance; margin: 0; }
 p { text-wrap: pretty; }
 img { max-width: 100%; }
+button { font: inherit; color: inherit; }
 
-/* Liens secondaires : encre, soulignement discret. Le rouge est réservé à l'essentiel (.action). */
 a { color: inherit; text-decoration-color: var(--ink-faint); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-color: currentColor; }
-
-:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: var(--radius-1); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 .num { font-variant-numeric: tabular-nums; }
-
-/* Action principale : aplat rouge OLYCITY. */
-.action {
-  display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-5);
-  background: var(--red); color: var(--on-color); border-radius: var(--radius-2);
-  font: 700 0.9375rem var(--font-title); letter-spacing: 0.02em; text-decoration: none;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease;
-}
-.action:hover { background: #ff6170; }
-.action:active { transform: scale(0.97); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Provenance : petit, gris, liens gris. */
-.prov, .bloc-prov { font-size: 0.8125rem; color: var(--ink-faint); }
-.prov a, .bloc-prov a { color: var(--ink-dim); }
-.bloc-prov strong { color: var(--ink-dim); font-weight: 500; }
-.tag-olycity { font: 600 0.75rem var(--font-title); letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+.prov { font-size: 0.75rem; color: var(--ink-faint); }
+.prov a { color: var(--ink-dim); }
+.prov strong { color: var(--ink-dim); font-weight: 500; }
+.tag-olycity { font: 700 0.6875rem var(--font-title); letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+.camp-label { font: 600 0.6875rem var(--font-title); letter-spacing: 0.1em; text-transform: uppercase; }
+[data-camp="atk"] > .camp-label, .camp-label[data-camp="atk"] { color: var(--atk); }
+[data-camp="def"] > .camp-label, .camp-label[data-camp="def"] { color: var(--def); }
 
 /* Badges d'agents (visuels officiels Ubisoft, fond transparent). */
 .badge { display: block; flex: none; width: 40px; height: 40px; object-fit: contain; }
 .badge-vide {
-  display: grid; place-items: center; background: var(--surface-2); border-radius: var(--radius-2);
+  display: grid; place-items: center; background: var(--surface-3); border-radius: var(--radius-2);
   font: 700 1rem var(--font-title); color: var(--ink-dim);
 }
 
-/* En-tête et pied de page partagés. */
-.site-header {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5);
-  padding: var(--space-2) var(--gutter); background: var(--bg);
+/* Barre du haut façon tracker : logo, onglets, lien Strats. */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: var(--space-2) var(--space-5);
+  min-height: var(--topbar-h); padding: 0 var(--gutter);
+  background: rgb(11 12 16 / 0.94); border-bottom: 1px solid var(--line);
 }
-.wordmark { white-space: nowrap; font: 700 1.125rem var(--font-title); letter-spacing: 0.06em; color: var(--ink); text-decoration: none; }
-.wordmark span { color: var(--red); }
-.site-header nav { display: flex; gap: var(--space-1); }
-.site-header nav a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3);
-  color: var(--ink-dim); font: 600 0.875rem var(--font-title); text-decoration: none;
+@supports (backdrop-filter: blur(1px)) { .topbar { background: rgb(11 12 16 / 0.82); backdrop-filter: blur(10px); } }
+.logo { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; text-decoration: none; min-height: 44px; }
+.logo-mark { display: block; flex: none; }
+.logo-txt { font: 700 1rem var(--font-title); letter-spacing: 0.08em; color: var(--ink); }
+.logo-txt span { color: var(--red); }
+.topnav { display: flex; gap: var(--space-1); }
+.topnav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-4);
+  border: 1px solid transparent; border-radius: var(--radius-2);
+  color: var(--ink-dim); font: 600 0.8125rem var(--font-title); letter-spacing: 0.02em; text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
 }
-.site-header nav a:hover { color: var(--ink); }
-.site-header nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px var(--red); }
+.topnav a:hover { color: var(--ink); background: var(--surface-2); }
+.topnav a[aria-current="page"] { color: var(--red); background: var(--red-low); border-color: var(--red-mid); box-shadow: inset 0 -2px var(--red); }
+.nav-saison { margin-left: 0.3em; }
+.topbar-strats {
+  margin-left: auto; display: inline-grid; justify-items: start; align-content: center; min-height: 44px; padding: 2px var(--space-4);
+  border: 1px solid var(--line-2); border-radius: var(--radius-2);
+  font: 600 0.8125rem/1.15 var(--font-title); color: var(--ink); text-decoration: none; letter-spacing: 0.04em;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.topbar-strats:hover { border-color: var(--red-mid); background: var(--red-low); }
+.topbar-strats-l { white-space: nowrap; }
+.topbar-strats small { font: 500 0.625rem var(--font-body); letter-spacing: 0.02em; color: var(--ink-faint); }
 
-.site-footer { margin-top: var(--space-8); padding: var(--space-6) var(--gutter); background: var(--surface); color: var(--ink-faint); font-size: 0.8125rem; }
+.site-footer { margin-top: var(--space-8); padding: var(--space-5) var(--gutter); border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 0.75rem; }
 .site-footer p { margin: 0 auto; width: var(--cadre); }
 
 /* Lien d'évitement : visible seulement au clavier. */
-.evitement { position: absolute; left: var(--space-3); top: -100px; z-index: 10; padding: var(--space-2) var(--space-3); background: var(--red); color: var(--on-color); font-weight: 700; text-decoration: none; border-radius: var(--radius-2); }
+.evitement { position: absolute; left: var(--space-3); top: -100px; z-index: 30; padding: var(--space-2) var(--space-3); background: var(--red); color: var(--on-color); font-weight: 700; text-decoration: none; border-radius: var(--radius-2); }
 .evitement:focus { top: var(--space-3); }
 
-.a-venir { padding: var(--space-5); background: var(--surface); border-radius: var(--radius-3); color: var(--ink-dim); }
+.outil { width: var(--cadre); margin: 0 auto; }
+.a-venir { margin: var(--space-4) 0; padding: var(--space-4) var(--space-5); background: var(--surface); border: 1px solid var(--line); color: var(--ink-dim); }
 
-@media (max-width: 30rem) {
-  .site-header nav a { padding: 0 var(--space-2); }
+/* En-tête des pages outil (Agents, Patch). */
+.page-outil { padding-top: var(--space-6); }
+.page-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+.page-tete h1 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.page-sous { margin: 0; color: var(--ink-faint); font: 600 0.6875rem var(--font-title); letter-spacing: 0.14em; text-transform: uppercase; }
+
+@media (max-width: 40rem) {
+  .topbar { flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; position: static; }
+  .topnav { order: 3; width: 100%; }
+  .topnav a { flex: 1; justify-content: center; padding: 0 var(--space-2); min-height: 44px; }
+  .topbar-strats { padding: 2px var(--space-3); }
+}
+@media (max-width: 22rem) {
+  .logo-txt { font-size: 0.875rem; }
+  .topbar-strats-l { white-space: nowrap; }
+.topbar-strats small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

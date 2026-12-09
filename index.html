@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OLYCITY R6 — Aide au classé Rainbow Six Siege (Y11S4)</title>
+  <title>Maps — OLYCITY R6</title>
+  <meta name="description" content="Bans et picks OLYCITY par map pour le classé Rainbow Six Siege Y11S4.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%230c0d11%22/%3E%3Cpath d=%22M9 8h14v16H9z%22 fill=%22none%22 stroke=%22%23ff4656%22 stroke-width=%223%22/%3E%3Cpath d=%22M16 8v16%22 stroke=%22%23f2f0ea%22 stroke-width=%222%22/%3E%3C/svg%3E">
   <meta name="theme-color" content="#0c0d11">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,25 +12,21 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Tomorrow:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/maps.css">
 </head>
 <body>
   <a class="evitement" href="#main">Aller au contenu</a>
-  <header class="site-header">
-    <a class="wordmark" href="index.html">OLYCITY <span>R6</span></a>
-    <nav aria-label="Principal"><a href="index.html" aria-current="page">Accueil</a><a href="index.html#maps">Maps</a><a href="agents.html">Agents</a></nav>
+  <header class="topbar">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#14161c"/><path d="M9 8h14v16H9z" fill="none" stroke="#ff4656" stroke-width="3"/><path d="M16 8v16" stroke="#f2f0ea" stroke-width="2"/></svg><span class="logo-txt">OLYCITY <span>R6</span></span></a>
+    <nav class="topnav" aria-label="Principal"><a href="index.html" aria-current="page">Maps</a><a href="agents.html">Agents</a><a href="patch.html">Patch <span class="nav-saison">Y11S4</span></a></nav>
+    <a class="topbar-strats" href="https://strats.olycity.fr/" target="_blank" rel="noopener noreferrer" aria-label="Strats du groupe sur strats.olycity.fr (nouvel onglet, connexion Discord)"><span class="topbar-strats-l">Strats <span aria-hidden="true">↗</span></span><small>Connexion Discord</small></a>
   </header>
-  <main class="home" id="main">
-    <section class="maps" id="maps" aria-labelledby="maps-titre">
-      <div class="home-tete">
-        <h1 id="maps-titre">Choisis la map</h1>
-        <p class="home-intro">Les 15 maps du classé Y11S4. Pour chacune : le plan, nos bans et une compo par bombsite.</p>
-      </div>
-      <div id="maps-root"><p class="a-venir">Chargement…</p></div>
-    </section>
-    <div id="season-root"></div>
+  <main class="outil" id="main">
+    <div id="picker-root" class="picker-zone"></div>
+    <p id="statut" class="sr-only" aria-live="polite"></p>
+    <div id="tool-root" class="tool"><p class="a-venir">Chargement…</p></div>
   </main>
-  <footer class="site-footer"><p>Visuels, badges et plans : Ubisoft. Site de fans non officiel.</p></footer>
-  <script type="module" src="js/home-page.mjs"></script>
+  <footer class="site-footer"><p>Visuels, badges et plans : Ubisoft. Site de fans non officiel, sans lien avec Ubisoft.</p></footer>
+  <script type="module" src="js/maps-page.mjs"></script>
 </body>
 </html>

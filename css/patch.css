@@ -1,0 +1,20 @@
+/* Page Patch : liste compacte des changements. */
+.changes-liste { margin: 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+.change { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--line); }
+.change:last-child { border-bottom: 0; }
+.change .badge { width: 48px; height: 48px; justify-self: center; }
+.change-type {
+  justify-self: center; align-self: start; margin-top: 4px; padding: 3px 6px; border: 1px solid var(--line-2);
+  font: 700 0.5625rem var(--font-title); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim);
+}
+.change[data-type="Map"] .change-type { color: var(--red); border-color: var(--red-mid); background: var(--red-low); }
+.change-titre { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.change-texte p { margin: var(--space-1) 0 0; max-width: 80ch; color: var(--ink-dim); }
+.change-lien { margin-left: var(--space-1); color: var(--ink); white-space: nowrap; }
+.patch-prov { margin-top: var(--space-3); }
+@media (max-width: 40rem) {
+  .changes-liste { margin: 0 calc(-1 * var(--gutter)); border-left: 0; border-right: 0; }
+  .change { grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) var(--gutter); }
+  .change .badge { width: 40px; height: 40px; }
+  .change-type { font-size: 0.5rem; padding: 2px 4px; letter-spacing: 0.08em; }
+}

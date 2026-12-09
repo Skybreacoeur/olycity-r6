@@ -1,53 +1,76 @@
-/* Page agents. Jetons uniquement (css/tokens.css) ; camps = sens, jamais décor. */
-.agents-page { width: var(--cadre); margin: 0 auto; padding-top: var(--space-6); }
-#agents-root { display: grid; gap: var(--space-9); }
-[data-camp="atk"] { --camp: var(--atk); }
-[data-camp="def"] { --camp: var(--def); }
-.agents-tete h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 0.95; text-transform: uppercase; }
-.map-en { margin: 0 0 var(--space-2); color: var(--ink-dim); font: 600 0.875rem var(--font-title); letter-spacing: 0.12em; text-transform: uppercase; }
-.bloc h2 { margin: 0 0 var(--space-4); font-size: clamp(1.5rem, 3vw, 2rem); text-transform: uppercase; }
-.bloc h3 { margin: 0 0 var(--space-2); font-size: 1.125rem; }
-.intro { margin: 0 0 var(--space-5); color: var(--ink-dim); max-width: 44rem; }
-.prov { margin: var(--space-3) 0 0; }
-.intro .tag-olycity { margin-right: var(--space-2); }
-
-/* Changements : badge de l'agent concerné, texte sans cadre. */
-.changes-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
-.change { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-4); align-items: start; }
-.change:not(:has(.badge)) { grid-template-columns: 1fr; }
-.badge-change { width: 56px; height: 56px; }
-.change p { margin: 0; color: var(--ink-dim); font-size: 0.9375rem; }
-
-/* Taux de ban : badge, nom, barre du camp, pourcentage. */
-.bans-grille, .conseil-grille { display: grid; gap: var(--space-6) var(--space-7); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.bans-bloc, .conseil-bloc { min-width: 0; }
-.bans-bloc h3, .conseil-bloc h3 { padding-bottom: var(--space-2); font: 700 0.875rem var(--font-title); text-transform: uppercase; letter-spacing: 0.08em; color: var(--camp); box-shadow: inset 0 -2px var(--camp); }
-.ban-liste, .conseil-liste { list-style: none; margin: 0; padding: 0; display: grid; }
-.ban-ligne { display: grid; grid-template-columns: 32px minmax(5.5rem, 7.5rem) 1fr 3.25rem; align-items: center; gap: var(--space-3); padding: 6px 0; }
-.ban-ligne .badge { width: 32px; height: 32px; }
-.ban-nom { font: 600 0.9375rem var(--font-title); }
-.ban-piste { height: 8px; background: var(--surface-2); }
-.ban-barre { display: block; height: 100%; background: var(--camp); }
-.bans-bloc[data-camp="atk"] .ban-barre { background: var(--atk); }
-.bans-bloc[data-camp="def"] .ban-barre { background: var(--def); }
-.ban-pct { text-align: right; font: 700 1rem var(--font-title); }
-
-/* Agents conseillés : badge, nom, nombre de compos, maps. */
-.conseil { display: grid; grid-template-columns: 48px 1fr auto; grid-template-rows: auto auto; column-gap: var(--space-3); align-items: center; padding: var(--space-3) 0; }
-.conseil + .conseil { border-top: 1px solid var(--line); }
-.conseil .badge { grid-row: 1 / span 2; width: 48px; height: 48px; }
-.conseil-nom { font: 700 1.125rem var(--font-title); text-transform: uppercase; }
-.conseil-n { grid-column: 3; grid-row: 1; color: var(--ink-dim); font-size: 0.875rem; }
-.conseil-maps { grid-column: 2 / -1; font-size: 0.875rem; color: var(--ink-faint); }
-.conseil-maps a { color: var(--ink-dim); display: inline-block; padding: 2px 0; text-decoration: none; }
-.conseil-maps a:hover { text-decoration: underline; }
-.conseil-maps a:hover { color: var(--ink); }
-.a-venir { color: var(--ink-dim); }
-
-@media (max-width: 48rem) {
-  .changes-liste, .bans-grille, .conseil-grille { grid-template-columns: 1fr; }
+/* Page Agents : tableau d'outil triable. */
+.outil-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.filtres { display: flex; gap: 6px; }
+.filtre {
+  min-height: 40px; padding: 0 var(--space-5) 0 var(--space-4); cursor: pointer;
+  background: var(--surface-2); border: 1px solid var(--line-2); color: var(--ink-dim);
+  font: 700 0.6875rem var(--font-title); letter-spacing: 0.14em; text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
 }
-@media (max-width: 24rem) {
-  .ban-ligne { grid-template-columns: 28px minmax(4.5rem, 1fr) 4rem 2.75rem; gap: var(--space-2); }
-  .ban-ligne .badge { width: 28px; height: 28px; }
+.filtre:hover { color: var(--ink); background: var(--surface-3); }
+.filtre[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.filtre[data-camp="def"][aria-pressed="true"] { background: var(--def); border-color: var(--def); }
+.filtre[data-camp="atk"][aria-pressed="true"] { background: var(--atk); border-color: var(--atk); color: var(--on-color); }
+.outil-aide { margin: 0; font-size: 0.75rem; color: var(--ink-faint); }
+
+.table-zone { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+.outil-table { width: 100%; border-collapse: collapse; }
+.outil-table thead th { position: sticky; top: var(--topbar-h); z-index: 1; background: var(--surface-2); border-bottom: 1px solid var(--line-2); text-align: left; padding: 0; }
+.tri {
+  display: inline-flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 var(--space-4); cursor: pointer;
+  background: none; border: 0; color: var(--ink-faint); font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; text-align: left;
+}
+.tri:hover { color: var(--ink); }
+th[aria-sort] .tri { color: var(--red); }
+.tri-fleche { font-size: 0.625rem; }
+.outil-table thead th.col-maps { padding: 0 var(--space-4); font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); }
+.outil-table tbody tr { border-bottom: 1px solid var(--line); }
+.outil-table tbody tr:last-child { border-bottom: 0; }
+.outil-table tbody tr:hover { background: var(--surface-2); }
+.outil-table td, .outil-table tbody th { padding: var(--space-2) var(--space-4); vertical-align: middle; text-align: left; font-weight: 400; }
+.col-agent { width: 15rem; }
+.outil-table tbody .col-agent { display: flex; align-items: center; gap: var(--space-3); }
+.agent-txt { display: grid; }
+.agent-nom { font: 700 0.9375rem var(--font-title); letter-spacing: 0.04em; text-transform: uppercase; }
+.col-ban { width: 16rem; }
+.ban-cell { display: flex; align-items: center; gap: var(--space-3); }
+.ban-piste { flex: 1; height: 6px; background: var(--surface-3); }
+.ban-barre { display: block; height: 100%; background: var(--red); }
+.ban-pct { min-width: 3.2em; text-align: right; font: 700 0.9375rem var(--font-title); }
+.col-compos { width: 9rem; }
+.outil-table td.col-compos { font: 700 0.9375rem var(--font-title); }
+.ban-olycity { display: block; font: 500 0.6875rem var(--font-body); color: var(--red); }
+.outil-table td.col-maps { font-size: 0.8125rem; color: var(--ink-dim); }
+.col-maps a { text-decoration: none; }
+.col-maps a:hover { text-decoration: underline; color: var(--ink); }
+.vide { color: var(--ink-faint); font-weight: 400; }
+.sources { margin-top: var(--space-3); }
+.sources .prov { margin: 0 0 var(--space-1); }
+
+@media (max-width: 52rem) {
+  .col-maps { display: none; }
+  .col-ban { width: auto; }
+}
+@media (max-width: 40rem) {
+  .outil-aide { display: none; }
+  .filtres { width: 100%; }
+  .filtre { flex: 1; padding: 0 var(--space-3); }
+  .outil-table thead th { top: 0; }
+  .table-zone { margin: 0 calc(-1 * var(--gutter)); border-left: 0; border-right: 0; }
+  .outil-table td, .outil-table tbody th { padding: var(--space-2) var(--space-2); }
+  .tri { padding: 0 var(--space-2); letter-spacing: 0.1em; }
+  .col-agent { width: auto; }
+  .outil-table tbody .col-agent { gap: var(--space-2); }
+  .outil-table tbody .badge { width: 32px; height: 32px; }
+  .agent-nom { font-size: 0.8125rem; }
+  .ban-cell { gap: var(--space-2); }
+  .ban-piste { min-width: 2.5rem; }
+  .col-compos { width: 6.5rem; }
+  .ban-olycity { font-size: 0.625rem; white-space: nowrap; }
+}
+@media (max-width: 22rem) {
+  .ban-piste { display: none; }
+  .tri { letter-spacing: 0.04em; }
+  .agent-nom { font-size: 0.75rem; }
+  .col-compos { width: 5.5rem; }
 }

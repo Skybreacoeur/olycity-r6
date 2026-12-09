@@ -1,15 +1,21 @@
-// Rendu HTML d'une page de map. Fonctions pures : données en entrée, chaîne en sortie.
+// Rendu de l'outil Maps (index.html). Fonctions pures : données + état en entrée, chaîne HTML en sortie.
 import { escapeHtml as esc, safeUrl } from './html.mjs';
-import { badge, opName } from './badge.mjs';
+import { badge, findOp, opName } from './badge.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
 const CAMP_ORDER = ['def', 'atk'];
+/** Accueil du site de strats du groupe (repli quand la map n'a pas d'ancre). */
+export const STRATS_HOME = 'https://strats.olycity.fr/';
 
 /** Chemin d'image local (assets/…) ou https, sinon chaîne vide. */
 const localImg = v => safeUrl(v) || (typeof v === 'string' && /^assets\/[\w./-]+$/.test(v) && !v.includes('..') ? v : '');
+const slugSur = s => typeof s === 'string' && /^[\w-]+$/.test(s);
+
+/** Lien strats de la map : son ancre sur strats.olycity.fr, sinon l'accueil du site. */
+export const stratsUrl = map => safeUrl(map?.strats) || STRATS_HOME;
 
 /** Provenance d'un chiffre ou d'un conseil : source + période liées, ou tag « Choix OLYCITY ». */
-function provenance(obj) {
+function provenance(obj, { olycity = true } = {}) {
   if (!obj) return '';
   const parts = [];
   if (obj.source) {
@@ -20,40 +26,146 @@ function provenance(obj) {
   } else if (obj.periode) {
     parts.push(`<span class="periode">${esc(obj.periode)}</span>`);
   }
-  if (obj.origine === 'OLYCITY') parts.push('<span class="tag-olycity">Choix OLYCITY</span>');
+  if (obj.origine === 'OLYCITY') { if (olycity) parts.push('<span class="tag-olycity">Choix OLYCITY</span>'); }
   else if (obj.origine && !obj.source) parts.push(`<span class="src">${esc(obj.origine)}</span>`);
   return parts.length ? `<span class="prov">${parts.join(' ')}</span>` : '';
 }
 
-/** Une composition façon écran de sélection : 5 badges, nom et poste dessous,
- *  remplaçants (« si banni ») en petits badges toujours visibles.
- *  `etage` (facultatif) : libellé de l'étage du bombsite, affiché comme sur le plan.
- *  `opts.hidden` : compo rendue masquée (une seule compo visible à la fois sur la page). */
-export function renderCompo(compo, camp, operators, etage, { hidden = false, site } = {}) {
-  const agents = (compo.agents ?? []).map(a => {
-    const nom = esc(opName(operators, a.id));
-    const alts = (a.alt ?? []).map(id => `<span class="alt-op">${badge(operators, id, { size: 28, cls: 'badge-alt' })}<span class="alt-nom" aria-hidden="true">${esc(opName(operators, id))}</span></span>`);
-    return `<li class="agent">${badge(operators, a.id, { size: 96, cls: 'badge-agent' })}
-      <span class="agent-body"><strong class="agent-nom" aria-hidden="true">${nom}</strong>
-      <span class="agent-poste">${esc(a.poste)}</span></span>
-      ${alts.length ? `<span class="agent-alt"><span class="alt-label">Si banni</span> ${alts.join(' ')}</span>` : ''}</li>`;
+/* ───────────── Sélecteur de maps ───────────── */
+
+/** Rangée de vignettes : image + nom FR + pastille Pro ; la map active porte aria-current. */
+export function renderMapPicker(maps, active) {
+  const items = (maps ?? []).filter(m => slugSur(m.slug)).map(m => {
+    const src = localImg(m.vignette ?? m.visuel);
+    const on = m.slug === active;
+    return `<li><a class="map-chip" href="index.html?m=${esc(m.slug)}" data-slug="${esc(m.slug)}"${on ? ' aria-current="true"' : ''}>
+      ${src ? `<img class="map-chip-img" src="${esc(src)}" alt="" width="64" height="36" loading="lazy" decoding="async">` : '<span class="map-chip-img" aria-hidden="true"></span>'}
+      <span class="map-chip-nom">${esc(m.nom)}</span>${m.pro ? '<span class="pill-pro" title="Map du circuit pro">Pro</span>' : ''}</a></li>`;
   }).join('');
-  return `<article class="compo" data-camp="${esc(camp)}"${site !== undefined ? ` data-site="${esc(site)}"` : ''}${hidden ? ' hidden' : ''}>
-    <header class="compo-tete"><h3 class="compo-site"><span class="compo-camp">${CAMP_LABEL[camp] ?? esc(camp)}</span> <span class="compo-lieu">${etage ? `<span class="compo-etage">${esc(etage)}</span> ` : ''}${esc(compo.site)}</span></h3>${provenance(compo)}</header>
-    <ol class="agents">${agents}</ol></article>`;
+  return `<nav class="map-picker" aria-label="Choisir la map"><ul class="map-picker-liste">${items}</ul></nav>`;
 }
 
+/* ───────────── Hero ───────────── */
+
+/** Tags courts tirés des données : bombsites, pool pro, nouveauté de saison, compos à venir. */
+export function heroTags(map, season) {
+  const tags = [];
+  const n = (map.sites ?? []).length;
+  if (n) tags.push(`${n} bombsite${n > 1 ? 's' : ''}`);
+  tags.push(map.pro ? 'Pool pro' : 'Hors pool pro');
+  if ((season?.changements ?? []).some(c => c.id === map.slug)) tags.push(`Nouveauté ${season.saison}`);
+  if (!CAMP_ORDER.some(c => (map.compos?.[c] ?? []).length)) tags.push('Compos à venir');
+  return tags;
+}
+
+function renderStats(eq) {
+  if (!eq) return '';
+  return `<div class="hero-stats" aria-label="Équilibre des rounds">
+    <div class="hero-stat-ligne">${['atk', 'def'].map(c => `<p class="hero-stat" data-camp="${c}"><span class="hero-stat-val num">${esc(eq[c])}</span><span class="hero-stat-lbl">${c.toUpperCase()}</span></p>`).join('')}</div>
+    <p class="hero-stat-src">${provenance(eq)}</p></div>`;
+}
+
+/** Hero compact : visuel, nom, tags et chiffres clés (ATK / DEF sourcés). Pas de paragraphe. */
+export function renderHero(map, season) {
+  const src = localImg(map.visuel);
+  return `<header class="map-hero${src ? '' : ' sans-visuel'}">
+    ${src ? `<img class="hero-img" src="${esc(src)}" alt="Visuel officiel de ${esc(map.nom)} (Ubisoft)" width="1600" height="900" fetchpriority="high">` : ''}
+    <div class="hero-contenu">
+      <div class="hero-gauche"><p class="hero-sub">${esc(map.nomEn)}</p><h1 class="hero-titre">${esc(map.nom)}</h1>
+        <ul class="hero-tags">${heroTags(map, season).map(t => `<li class="map-tag">${esc(t)}</li>`).join('')}</ul></div>
+      ${renderStats(map.equilibre)}
+    </div></header>`;
+}
+
+/* ───────────── Onglet Compos ───────────── */
+
+/** Libellé de l'étage d'un bombsite (comme sur le plan), ou undefined. */
+function etageDe(map, site) {
+  const s = (map.sites ?? []).find(x => x.nom === site);
+  return s ? (map.etages ?? []).find(e => e.id === s.etage)?.label ?? s.etage : undefined;
+}
+
+/** Les 5 picks d'une compo en grandes cartes d'agent : pastille de poste, badge, nom + rôle,
+ *  remplaçants « Si banni » visibles dans la carte. */
+export function renderCompo(compo, camp, operators, etage, { hidden = false, site } = {}) {
+  const picks = (compo.agents ?? []).map(a => {
+    const op = findOp(operators, a.id);
+    const alts = (a.alt ?? []).map(id => `<li class="alt-op">${badge(operators, id, { size: 28, cls: 'badge-alt' })}<span class="alt-nom" aria-hidden="true">${esc(opName(operators, id))}</span></li>`);
+    return `<li class="pick" data-camp="${esc(camp)}">
+      <span class="pick-poste">${esc(a.poste)}</span>
+      <span class="pick-portrait">${badge(operators, a.id, { size: 112, cls: 'badge-agent' })}</span>
+      <span class="pick-pied"><strong class="pick-nom" aria-hidden="true">${esc(opName(operators, a.id))}</strong>${op?.role ? `<span class="pick-role">${esc(op.role)}</span>` : ''}</span>
+      ${alts.length ? `<div class="pick-alt"><span class="alt-label">Si banni</span><ul class="alt-liste">${alts.join('')}</ul></div>` : ''}</li>`;
+  }).join('');
+  const prov = provenance(compo, { olycity: false });
+  return `<article class="compo" data-camp="${esc(camp)}"${site !== undefined ? ` data-site="${esc(site)}"` : ''}${hidden ? ' hidden' : ''}>
+    <p class="compo-titre"><span class="compo-camp">${CAMP_LABEL[camp] ?? esc(camp)}</span> <span class="compo-lieu">${etage ? `<span class="compo-etage">${esc(etage)}</span> ` : ''}${esc(compo.site)}</span>${prov ? ` ${prov}` : ''}</p>
+    <ol class="picks">${picks}</ol></article>`;
+}
+
+/** Bloc BANS de la carte : 2 bans conseillés (badge barré + nom + camp) et la règle des bans. */
 function renderBans(map, operators) {
   const bans = map.bans ?? {};
   const items = CAMP_ORDER.flatMap(c => (bans[c] ?? []).map(id => `<li class="ban" data-camp="${c}">
-      <span class="ban-badge">${badge(operators, id, { size: 72, cls: 'badge-ban' })}</span>
+      <span class="ban-badge">${badge(operators, id, { size: 56, cls: 'badge-ban' })}</span>
       <span class="ban-texte"><strong class="ban-nom" aria-hidden="true">${esc(opName(operators, id))}</strong><span class="camp-label">${CAMP_LABEL[c]}</span></span></li>`));
   if (!items.length) return '';
-  return `<section class="bloc bans" aria-labelledby="h-bans"><h2 id="h-bans">Bannis</h2>
-    <ul class="bans-liste">${items.join('')}</ul>
-    <div class="bans-pied"><p class="bans-regle">Un ban retire l'agent aux deux équipes : nos bans visent des agents absents de nos compos sur cette map.</p>
-    <p class="bloc-prov">${provenance(bans)}</p></div></section>`;
+  const prov = provenance(bans, { olycity: false });
+  return `<div class="comp-bans"><h3 class="comp-label" id="h-bans">Bans</h3>
+    <ul class="bans-liste" aria-labelledby="h-bans">${items.join('')}</ul>
+    <p class="bans-regle">Un ban retire l'agent aux deux équipes : nos bans visent des agents absents de nos compos sur cette map.${prov ? ` ${prov}` : ''}</p></div>`;
 }
+
+/** Onglet Compos : variantes Défense / Attaque, bombsites, carte BANS + PICKS (une compo visible), notes. */
+export function renderCompos(map, operators, { camp, site = 0 } = {}) {
+  const lienStrats = `<a class="action-lien" href="${esc(stratsUrl(map))}" target="_blank" rel="noopener noreferrer">Ouvrir les strats ↗</a>`;
+  const camps = CAMP_ORDER.filter(c => (map.compos?.[c] ?? []).length);
+  const bans = renderBans(map, operators);
+  const notesOuvertes = !camps.length;
+  if (!camps.length && !bans) {
+    return `<p class="a-venir">Pas encore de compo OLYCITY pour cette map. Les notes et les strats du groupe restent disponibles.${lienStrats}</p>${renderNotes(map, notesOuvertes)}`;
+  }
+  const actif = camps.includes(camp) ? camp : camps[0];
+  const sites = [];
+  for (const c of camps) for (const co of map.compos[c]) if (!sites.includes(co.site)) sites.push(co.site);
+  const siteActif = Number.isInteger(site) && site >= 0 && site < sites.length ? site : 0;
+
+  const variantes = camps.length > 1 ? `<div class="variantes" role="group" aria-label="Camp">${camps.map(c =>
+    `<button type="button" class="variante" data-camp="${c}" aria-pressed="${c === actif}">${CAMP_LABEL[c]}</button>`).join('')}</div>` : '';
+  const tabs = sites.map((s, i) => {
+    const et = etageDe(map, s);
+    return `<button type="button" role="tab" class="site-tab" id="site-tab-${i}" aria-controls="site-panel-${i}" aria-selected="${i === siteActif}" tabindex="${i === siteActif ? 0 : -1}">${et ? `<span class="site-etage">${esc(et)}</span>` : ''}<span class="site-nom">${esc(s)}</span></button>`;
+  }).join('');
+  const panels = sites.map((s, i) => {
+    const inner = CAMP_ORDER.filter(c => camps.includes(c)).map(c => {
+      const co = (map.compos?.[c] ?? []).find(x => x.site === s);
+      const visible = i === siteActif && c === actif;
+      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i })
+        : `<p class="compo-absente" data-camp="${c}"${visible ? '' : ' hidden'}>Pas de compo ${c === 'def' ? 'défense' : 'attaque'} pour ce bombsite.</p>`;
+    }).join('');
+    return `<div class="site-panel" role="tabpanel" id="site-panel-${i}" aria-labelledby="site-tab-${i}"${i === siteActif ? '' : ' hidden'}>${inner}</div>`;
+  }).join('');
+  const olycity = map.bans?.origine === 'OLYCITY' || camps.some(c => map.compos[c].some(co => co.origine === 'OLYCITY'));
+
+  return `<div class="compos-controles" data-camp="${actif ?? ''}">${variantes}
+      ${sites.length ? `<div class="site-tabs" role="tablist" aria-label="Bombsite">${tabs}</div>` : ''}</div>
+    <section class="comp-card" aria-labelledby="h-compo" data-camp="${actif ?? ''}">
+      <header class="comp-header">${olycity ? '<span class="comp-tier tag-olycity">Choix OLYCITY</span>' : ''}<h2 class="comp-name" id="h-compo">Ranked · recommandée</h2></header>
+      ${bans}
+      ${sites.length ? `<div class="comp-picks"><h3 class="comp-label">Picks</h3>${panels}</div>`
+        : '<p class="a-venir">Pas encore de compo OLYCITY pour cette map.</p>'}
+    </section>
+    ${renderNotes(map, notesOuvertes)}`;
+}
+
+function renderNotes(map, ouvert = false) {
+  const notes = map.notes ?? [];
+  if (!notes.length) return '';
+  return `<details class="notes"${ouvert ? ' open' : ''}><summary><span class="notes-titre">Notes de la map</span> <span class="notes-n num">${notes.length}</span></summary>
+    <ul>${notes.map(n => `<li>${esc(n.texte)} ${provenance(n)}</li>`).join('')}</ul></details>`;
+}
+
+/* ───────────── Onglet Plan ───────────── */
 
 /** Légende du plan pour un étage : ses bombsites, ou un message si l'étage (ou la map) n'en a pas. */
 export function legendeEtage(map, etage) {
@@ -64,70 +176,58 @@ export function legendeEtage(map, etage) {
   return `<strong>${esc(etage.label)}</strong> <span${sites.length ? ' class="legende-site"' : ''}>${msg}</span>`;
 }
 
-function renderEquilibre(eq) {
-  if (!eq) return '';
-  const atk = Number(eq.atk), def = Number(eq.def);
-  const ok = Number.isFinite(atk) && Number.isFinite(def) && atk + def > 0;
-  const part = ok ? Math.round((atk / (atk + def)) * 1000) / 10 : 50;
-  return `<div class="equilibre" aria-label="Équilibre des rounds">
-    <p class="equilibre-chiffres num"><span data-camp="atk">ATK ${esc(eq.atk)}</span> <span class="sep">·</span> <span data-camp="def">DEF ${esc(eq.def)}</span></p>
-    ${ok ? `<span class="equilibre-barre" aria-hidden="true"><span class="eq-atk" style="width:${part}%"></span></span>` : ''}
-    <p class="equilibre-src">${provenance(eq)}</p></div>`;
+/** Étage affiché d'abord : le premier qui porte un bombsite, sinon le RDC, sinon le premier. */
+export function etageInitial(map) {
+  const etages = (map.etages ?? []).filter(e => e.image);
+  const i = etages.findIndex(e => (map.sites ?? []).some(s => s.etage === e.id));
+  return i >= 0 ? i : Math.max(0, etages.findIndex(e => e.id === 'rdc'));
 }
 
-/** En-tête : visuel officiel de la map en grand, nom et équilibre posés dessus. */
-function renderHero(map) {
-  const src = localImg(map.visuel);
-  return `<header class="map-tete map-hero${src ? '' : ' sans-visuel'}">
-    ${src ? `<img class="hero-img" src="${esc(src)}" alt="Visuel officiel de ${esc(map.nom)} (Ubisoft)" width="1600" height="900" fetchpriority="high">` : ''}
-    <div class="hero-texte"><a class="retour" href="index.html">Toutes les maps</a>
-      <div class="hero-titre"><p class="map-en">${esc(map.nomEn)}</p><h1>${esc(map.nom)}</h1></div>
-      ${renderEquilibre(map.equilibre)}</div></header>`;
-}
-
-/** Compos : onglets par bombsite + bascule Défense / Attaque ; une seule compo visible à la fois. */
-function renderCompos(map, operators) {
-  const etageDe = site => {
-    const s = (map.sites ?? []).find(x => x.nom === site);
-    return s ? (map.etages ?? []).find(e => e.id === s.etage)?.label ?? s.etage : undefined;
-  };
-  const camps = CAMP_ORDER.filter(c => (map.compos?.[c] ?? []).length);
-  if (!camps.length) return '';
-  const sites = [];
-  for (const c of camps) for (const co of map.compos[c]) if (!sites.includes(co.site)) sites.push(co.site);
-  const premierCamp = camps[0];
-  const tabs = sites.map((s, i) => `<button type="button" role="tab" class="site-tab" id="site-tab-${i}" aria-controls="site-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
-      ${etageDe(s) ? `<span class="site-etage">${esc(etageDe(s))}</span>` : ''}<span class="site-nom">${esc(s)}</span></button>`).join('');
-  const panels = sites.map((s, i) => {
-    const inner = CAMP_ORDER.map(c => {
-      const co = (map.compos?.[c] ?? []).find(x => x.site === s);
-      const visible = i === 0 && c === premierCamp;
-      return co ? renderCompo(co, c, operators, etageDe(s), { hidden: !visible, site: i })
-        : `<p class="compo-absente" data-camp="${c}"${visible ? '' : ' hidden'}>Pas de compo ${c === 'def' ? 'défense' : 'attaque'} pour ce bombsite.</p>`;
-    }).join('');
-    return `<div class="site-panel" role="tabpanel" id="site-panel-${i}" aria-labelledby="site-tab-${i}"${i === 0 ? '' : ' hidden'}>${inner}</div>`;
+/** Onglet Plan : étages en onglets, un plan par étage (chargé à l'affichage), bombsites listés. */
+export function renderPlan(map, { etage } = {}) {
+  const etages = (map.etages ?? []).filter(e => localImg(e.image));
+  if (!etages.length) return '<p class="a-venir">Plan non disponible pour cette map.</p>';
+  const actif = Number.isInteger(etage) && etage >= 0 && etage < etages.length ? etage : etageInitial(map);
+  const nSites = id => (map.sites ?? []).filter(s => s.etage === id).length;
+  const tabs = etages.map((e, i) => `<button type="button" role="tab" class="etage-btn${nSites(e.id) ? ' a-site' : ''}" id="etage-${i}" aria-controls="etage-panel-${i}" aria-selected="${i === actif}" tabindex="${i === actif ? 0 : -1}"><span class="etage-nom">${esc(e.label)}</span>${nSites(e.id) ? `<span class="etage-n">${nSites(e.id) > 1 ? `${nSites(e.id)} sites` : 'Site'}</span>` : ''}</button>`).join('');
+  const panels = etages.map((e, i) => `<figure class="plan-vue" role="tabpanel" id="etage-panel-${i}" aria-labelledby="etage-${i}"${i === actif ? '' : ' hidden'}>
+      <img class="plan-img" src="${esc(localImg(e.image))}" alt="Plan officiel Ubisoft : ${esc(e.label)}" width="1200" height="900"${i === actif ? '' : ' loading="lazy"'} decoding="async">
+      <figcaption class="plan-legende">${legendeEtage(map, e)}</figcaption></figure>`).join('');
+  const sites = (map.sites ?? []).map(s => {
+    const i = etages.findIndex(e => e.id === s.etage);
+    if (i < 0) return '';
+    return `<li><button type="button" class="plan-site" data-etage="${i}"><span class="site-etage">${esc(etages[i].label)}</span><span class="site-nom">${esc(s.nom)}</span></button></li>`;
   }).join('');
-  const bascule = camps.length > 1 ? `<div class="camp-bascule" role="group" aria-label="Camp">${CAMP_ORDER.map(c =>
-    `<button type="button" class="camp-btn" data-camp="${c}" aria-pressed="${c === premierCamp}">${CAMP_LABEL[c]}</button>`).join('')}</div>` : '';
-  return `<section class="bloc compos" aria-labelledby="h-compos">
-    <div class="compos-barre"><h2 id="h-compos">Compos</h2>${bascule}</div>
-    <div class="site-tabs" role="tablist" aria-label="Bombsite">${tabs}</div>
-    ${panels}</section>`;
+  return `<div class="plan">
+    <div class="etages" role="tablist" aria-label="Étages">${tabs}</div>
+    <div class="plan-grille"><div class="plan-cadre">${panels}</div>
+      <aside class="plan-sites" aria-labelledby="h-sites"><h3 class="comp-label" id="h-sites">Bombsites</h3>
+        ${sites ? `<ul>${sites}</ul>` : '<p class="a-venir">Bombsites non renseignés pour cette map.</p>'}</aside></div></div>`;
 }
 
-function renderNotes(map, ouvert = false) {
-  const notes = map.notes ?? [];
-  if (!notes.length) return '';
-  return `<details class="notes"${ouvert ? ' open' : ''}><summary><h2 id="h-notes">Notes</h2> <span class="notes-n num">${notes.length}</span></summary>
-    <ul>${notes.map(n => `<li>${esc(n.texte)} ${provenance(n)}</li>`).join('')}</ul></details>`;
+/* ───────────── Outil complet ───────────── */
+
+/** Outil d'une map : hero, onglets Compos | Plan | Strats ↗ (lien externe), panneau actif.
+ *  `state` : { vue: 'compos' | 'plan', camp: 'def' | 'atk', site, etage }. */
+export function renderMapTool(map, operators, { season, vue = 'compos', camp = 'def', site = 0, etage } = {}) {
+  const v = vue === 'plan' ? 'plan' : 'compos';
+  const strats = stratsUrl(map);
+  const vues = [['compos', 'Compos'], ['plan', 'Plan']].map(([id, label]) =>
+    `<button type="button" role="tab" class="vue-tab" id="vue-${id}" aria-controls="panel-${id}" aria-selected="${id === v}" tabindex="${id === v ? 0 : -1}">${label}</button>`).join('');
+  const titreStrats = strats === STRATS_HOME ? 'Strats du groupe' : `Strats de ${map.nom}`;
+  return `${renderHero(map, season)}
+    <div class="vue-barre">
+      <div class="vue-tabs" role="tablist" aria-label="Vue">${vues}</div>
+      <a class="vue-tab vue-strats" href="${esc(strats)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(titreStrats)} sur strats.olycity.fr (nouvel onglet, Discord OLYCITY)">Strats <span aria-hidden="true">↗</span><small>Discord OLYCITY</small></a>
+    </div>
+    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site })}</div>
+    <div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan"${v === 'plan' ? '' : ' hidden'}>${renderPlan(map, { etage })}</div>`;
 }
 
-/** Page d'une map : visuel + équilibre, (plan inséré par map-page), bans, compos, notes, lien strats. */
-export function renderMap(map, operators) {
-  const strats = safeUrl(map.strats)
-    ? `<p class="strats"><a class="action" href="${esc(map.strats)}" target="_blank" rel="noopener noreferrer">Strats du groupe sur strats.olycity.fr</a></p>` : '';
-  const body = [renderBans(map, operators), renderCompos(map, operators)].join('');
-  return `${renderHero(map)}
-    ${body.trim() ? body : '<p class="a-venir">Données à venir pour cette map</p>'}
-    ${strats}${renderNotes(map, !body.trim())}`;
+/** Map à afficher : ?m= valide, sinon dernière map retenue, sinon Banque, sinon la première. */
+export function choisirMap(maps, demande, memoire) {
+  const ok = s => (maps ?? []).some(m => m.slug === s);
+  if (ok(demande)) return { slug: demande, inconnue: false };
+  const repli = ok(memoire) ? memoire : ok('bank') ? 'bank' : maps?.[0]?.slug;
+  return { slug: repli, inconnue: Boolean(demande) };
 }
