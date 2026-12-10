@@ -31,7 +31,7 @@
       "def": 52,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/bank",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -40,7 +40,7 @@
       },
       {
         "etage": "rdc",
-        "nom": "Salle du personnel / Guichets"
+        "nom": "Espace ouvert / Salle du personnel"
       },
       {
         "etage": "ss",
@@ -91,7 +91,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -106,10 +106,18 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mira",
+            "wamai",
+            "castle",
+            "mozzie"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         },
         {
-          "site": "Salle du personnel / Guichets",
+          "site": "Espace ouvert / Salle du personnel",
           "agents": [
             {
               "id": "smoke",
@@ -121,7 +129,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -152,6 +160,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "smoke",
+            "wamai",
+            "goyo",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Bandit, pars sur Mute (ses brouilleurs empêchent Thermite de déclencher ses charges). En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         },
         {
@@ -191,13 +207,21 @@
             },
             {
               "id": "kaid",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "mute"
               ]
             }
           ],
+          "priorite": [
+            "kaid",
+            "smoke",
+            "maestro",
+            "tachanka",
+            "wamai"
+          ],
+          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Maestro ou Doc ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ],
@@ -246,10 +270,18 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "hibana",
+            "zofia",
+            "osa",
+            "glaz"
+          ],
+          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, si aucun random ne prend Zofia ou Ash, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
-          "site": "Salle du personnel / Guichets",
+          "site": "Espace ouvert / Salle du personnel",
           "agents": [
             {
               "id": "hibana",
@@ -269,7 +301,7 @@
             },
             {
               "id": "twitch",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "kali"
@@ -292,6 +324,14 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "twitch",
+            "zofia",
+            "ram",
+            "solidsnake"
+          ],
+          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -307,7 +347,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -338,34 +378,35 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "thatcher",
+            "zofia",
+            "solidsnake",
+            "fuze"
+          ],
+          "randoms": "Si un random a déjà Thermite, pars sur Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, personne sur Solid Snake ou Iana ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Nouvelle entrée attaquants avec du couvert près du spawn Alley Access : en défense, la surveiller (caméra, roamer) dès la préparation.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "Nouvelle entrée attaquants près du spawn Alley Access : la surveiller dès la préparation.",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Kaid (banni à 50 % en Y11S3.1, classé PC Platine+) tient les Casiers / Vidéosurveillance : prévoir Bandit ou Mute à sa place.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Le TCSG12 passe à 50 dégâts en Y11S4 : Kaid et Goyo perdent de l'impact avec, préférer leur autre arme principale.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "TCSG12 à 50 dégâts en Y11S4 : sur Kaid et Goyo, prendre l'autre arme principale.",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       }
     ],
@@ -400,15 +441,15 @@
       "def": 54,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/border",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
         "etage": "1",
-        "nom": "Armurerie / Casiers"
+        "nom": "Casiers de l'armurerie / Archives"
       },
       {
-        "etage": "1",
+        "etage": "rdc",
         "nom": "Ventilation / Atelier"
       },
       {
@@ -432,7 +473,7 @@
     "compos": {
       "def": [
         {
-          "site": "Armurerie / Casiers",
+          "site": "Casiers de l'armurerie / Archives",
           "agents": [
             {
               "id": "tachanka",
@@ -459,7 +500,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -474,6 +515,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "tachanka",
+            "azami",
+            "wamai",
+            "goyo"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Azami ou Castle, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
           "origine": "OLYCITY"
         },
         {
@@ -505,7 +554,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "kaid",
                 "tubarao"
@@ -513,13 +562,21 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "kaid",
                 "tubarao"
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mute",
+            "tachanka",
+            "azami",
+            "pulse"
+          ],
+          "randoms": "Si un random a déjà Bandit, joue Kaid (il électrifie murs renforcés et trappes). En duo, s'il n'y a ni Mute ni Kaid chez les randoms, demande à l'un d'eux de le prendre. Les brouilleurs de Mute empêchent Thermite de déclencher ses charges.",
           "origine": "OLYCITY"
         },
         {
@@ -535,7 +592,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -566,12 +623,20 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "tachanka",
+            "goyo",
+            "pulse",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Goyo ou Azami ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ],
       "atk": [
         {
-          "site": "Armurerie / Casiers",
+          "site": "Casiers de l'armurerie / Archives",
           "agents": [
             {
               "id": "ace",
@@ -591,7 +656,7 @@
             },
             {
               "id": "kali",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "twitch"
@@ -614,6 +679,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "kali",
+            "zofia",
+            "solidsnake",
+            "blackbeard"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -660,6 +733,14 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "zero",
+            "zofia",
+            "ram",
+            "solidsnake"
+          ],
+          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, s'il n'y a ni Zero ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -706,27 +787,28 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "zofia",
+            "ram",
+            "solidsnake",
+            "nomad"
+          ],
+          "randoms": "Si un random a déjà Hibana, joue Ace. En duo, personne sur Ram ou Ash ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Bans en attaque : Mira d'abord, puis Mute, conseillé sur les trois bombsites, et Azami. En Siege X un ban ne vise que l'équipe adverse : on peut bannir Mute même si on le joue nous-mêmes en défense.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Goyo : le TCSG12 passe à 50 dégâts en Y11S4, préférer le Vector.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "TCSG12 à 50 dégâts en Y11S4 : sur Goyo, prendre le Vector.",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       }
     ],
@@ -808,7 +890,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -839,9 +921,17 @@
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "mute",
+            "thorn",
+            "azami",
+            "melusi",
+            "aruni"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Azami ou Castle, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         },
         {
@@ -857,7 +947,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -888,9 +978,17 @@
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "mute",
+            "maestro",
+            "jager",
+            "goyo",
+            "aruni"
+          ],
+          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Jäger ni Wamai chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         },
         {
@@ -898,7 +996,7 @@
           "agents": [
             {
               "id": "kaid",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "mute"
@@ -937,9 +1035,17 @@
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "kaid",
+            "azami",
+            "melusi",
+            "aruni",
+            "valkyrie"
+          ],
+          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Melusi ou Smoke ? Demande à l'un d'eux de le prendre.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         },
         {
@@ -970,7 +1076,7 @@
             },
             {
               "id": "tubarao",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "azami",
                 "mute"
@@ -978,16 +1084,24 @@
             },
             {
               "id": "kaid",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "mute"
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "kaid",
+            "tubarao",
+            "castle",
+            "goyo",
+            "denari"
+          ],
+          "randoms": "Si un random a déjà Kaid, joue Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Castle ou Azami, demande à l'un d'eux de le prendre.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         }
       ],
@@ -1021,7 +1135,7 @@
             },
             {
               "id": "flores",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "twitch"
@@ -1036,9 +1150,17 @@
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "thermite",
+            "flores",
+            "dokkaebi",
+            "nomad",
+            "rauora"
+          ],
+          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, s'il n'y a ni Dokkaebi ni Solid Snake chez les randoms, demande à l'un d'eux de le prendre.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         },
         {
@@ -1085,9 +1207,17 @@
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "ace",
+            "ram",
+            "sens",
+            "nomad",
+            "rauora"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, personne sur Sens ou Osa ? Demande à l'un d'eux de le prendre.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         },
         {
@@ -1133,9 +1263,17 @@
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "hibana",
+            "dokkaebi",
+            "ram",
+            "gridlock",
+            "capitao"
+          ],
+          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, si aucun random ne prend Ram ou Sledge, demande à l'un d'eux de le prendre.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         },
         {
@@ -1174,44 +1312,45 @@
             },
             {
               "id": "flores",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "twitch"
               ]
             }
           ],
-          "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+          "priorite": [
+            "thermite",
+            "flores",
+            "ram",
+            "gridlock",
+            "rauora"
+          ],
+          "randoms": "Si un random a déjà Thermite, joue Hibana. En duo, s'il n'y a ni Ram ni Sledge chez les randoms, demande à l'un d'eux de le prendre.",
+          "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-          "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+          "periode": "juin 2026 (Y11S2)",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos reprises de GameRant (agents conseillés par bombsite, défense et attaque), qui considère Mira bannie partout ; recoupées en défense avec siegestrats.com (Azami, Kaid, Valkyrie, Castle, Mute, Thorn aussi conseillés). Remplaçants et postes : choix OLYCITY. Noms de bombsites traduits par OLYCITY depuis l'anglais du jeu (Cigar Room / Pool, Bar / Betting, CCTV / Vault Checkpoint).",
-        "source": "GameRant, « Calypso Casino Meta & Pro Strats »",
+        "texte": "Compos d'après GameRant (juin 2026, avant Y11S4), recoupées en défense avec siegestrats.com. Noms de bombsites traduits par OLYCITY.",
+        "source": "GameRant",
         "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
-        "periode": "publié le 2026-06-16 (Y11S2), lu le 2026-12-09",
+        "periode": "juin 2026 (Y11S2)",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Confiance moyenne : une seule source datée donne des compos complètes (GameRant, juin 2026, avant les changements Y11S4) ; aucune donnée pro ni équilibre attaque/défense publié pour cette map.",
+        "texte": "Confiance moyenne : une seule source complète, ni donnée pro ni équilibre ATK/DEF publiés.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Kaid et Smoke figurent dans les 4 plans défense de siegestrats.com : si Kaid est banni, Bandit ou Mute prennent sa place.",
-        "source": "siegestrats.com, plans défense",
-        "url": "https://siegestrats.com/maps/calypso-casino",
-        "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Map conçue pour le compétitif selon Ubisoft, qui conseille d'apprendre les angles de l'atrium et les rotations par l'aquarium.",
-        "source": "Ubisoft, annonce Operation System Override",
+        "texte": "Apprendre les angles de l'atrium et les rotations par l'aquarium (conseil Ubisoft).",
+        "source": "Ubisoft",
         "url": "https://news.ubisoft.com/en-us/article/75JAC7c5Ka6wnsxMyq2Ylz/rainbow-six-siege-operation-system-override-dokkaebi-remaster-calypso-casino-map-and-ranked-30",
-        "periode": "publié le 2026-05-17"
+        "periode": "mai 2026"
       }
     ],
     "strats": null,
@@ -1250,12 +1389,12 @@
       "def": 52,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/chalet",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
         "etage": "1",
-        "nom": "Chambre principale / Piano"
+        "nom": "Chambre principale / Bureau"
       },
       {
         "etage": "rdc",
@@ -1282,7 +1421,7 @@
     "compos": {
       "def": [
         {
-          "site": "Chambre principale / Piano",
+          "site": "Chambre principale / Bureau",
           "agents": [
             {
               "id": "mira",
@@ -1325,6 +1464,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mira",
+            "azami",
+            "jager",
+            "valkyrie",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, personne sur Jäger ou Wamai ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         },
         {
@@ -1356,7 +1503,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -1371,6 +1518,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "mira",
+            "doc",
+            "wamai",
+            "melusi"
+          ],
+          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Doc ou Warden, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -1386,7 +1541,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -1417,12 +1572,20 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mira",
+            "azami",
+            "jager",
+            "thorn"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, s'il n'y a ni Azami ni Castle chez les randoms, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
           "origine": "OLYCITY"
         }
       ],
       "atk": [
         {
-          "site": "Chambre principale / Piano",
+          "site": "Chambre principale / Bureau",
           "agents": [
             {
               "id": "ace",
@@ -1465,6 +1628,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "zofia",
+            "solidsnake",
+            "blackbeard",
+            "nomad"
+          ],
+          "randoms": "Si un random a déjà Ace, joue Hibana. En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -1488,7 +1659,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -1511,6 +1682,14 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "thatcher",
+            "blackbeard",
+            "sledge",
+            "gridlock"
+          ],
+          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, si aucun random ne prend Blackbeard ou Osa, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -1526,7 +1705,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -1557,27 +1736,28 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "thatcher",
+            "solidsnake",
+            "ram",
+            "gridlock"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Doc remasterisé : l'E-Heal Monitor relève un allié à distance, utile pour tenir Bar / Salle de jeux à deux ancres.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "Bar / Salle de jeux : Doc relève un allié à distance avec son E-Heal Monitor.",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Mira est sur les trois bombsites ; bannie à 89 % en Y11S3.1 (classé PC Platine+) : préparer Maestro ou Doc pour la remplacer.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       }
     ],
@@ -1617,7 +1797,7 @@
       "def": 54,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/clubhouse",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -1692,6 +1872,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mira",
+            "azami",
+            "wamai",
+            "denari",
+            "ela"
+          ],
+          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         },
         {
@@ -1699,7 +1887,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "tubarao",
                 "kaid"
@@ -1723,7 +1911,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "tubarao",
                 "kaid"
@@ -1738,6 +1926,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mute",
+            "azami",
+            "jager",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Bandit, joue Tubarão (il gèle les gadgets dans sa zone). En duo, si aucun random ne prend Azami ou Castle, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
           "origine": "OLYCITY"
         },
         {
@@ -1784,6 +1980,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mira",
+            "azami",
+            "wamai",
+            "thorn",
+            "ela"
+          ],
+          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         }
       ],
@@ -1832,6 +2036,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "thermite",
+            "zofia",
+            "blackbeard",
+            "nomad"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -1847,7 +2059,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -1878,6 +2090,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "thatcher",
+            "montagne",
+            "nomad",
+            "capitao"
+          ],
+          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Montagne ou Blackbeard, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -1924,27 +2144,28 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "grim",
+            "ram",
+            "blackbeard",
+            "nomad"
+          ],
+          "randoms": "Si un random a déjà Hibana, joue Ace. En duo, s'il n'y a ni Ram ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Jäger reçoit le MBZ-19 (64 balles) : bon choix pour tenir Vidéosurveillance / Salle de l'argent.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "Vidéosurveillance / Salle de l'argent : Jäger a le MBZ-19 (chargeur de 64).",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Bans en attaque : Mira, puis Azami, conseillée sur les trois bombsites, puis Kaid. Si l'adversaire bannit notre Mira, Maestro ou Doc la remplacent.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       }
     ],
@@ -1979,7 +2200,7 @@
       "def": 48,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/coastline",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -2031,7 +2252,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -2054,6 +2275,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "smoke",
+            "wamai",
+            "mozzie",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         },
         {
@@ -2061,7 +2290,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -2099,6 +2328,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "azami",
+            "wamai",
+            "valkyrie",
+            "mozzie"
+          ],
+          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         },
         {
@@ -2114,7 +2351,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -2144,6 +2381,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "smoke",
+            "valkyrie",
+            "mozzie",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Valkyrie ni Solis chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ],
@@ -2192,6 +2437,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "dokkaebi",
+            "grim",
+            "zofia",
+            "ash"
+          ],
+          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, personne sur Grim ou Lion ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -2238,6 +2491,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "dokkaebi",
+            "zofia",
+            "ash",
+            "solidsnake"
+          ],
+          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Dokkaebi ou Lion, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -2284,26 +2545,21 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "zofia",
+            "ram",
+            "buck",
+            "gridlock"
+          ],
+          "randoms": "Si un random a déjà Thermite, pars sur Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, s'il n'y a ni Zofia ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Seule map, parmi les 12 couvertes par R6S Gemi Tactics, où l'attaque est donnée favorisée (52 %).",
-        "source": "R6S Gemi Tactics",
-        "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/coastline",
-        "periode": "non précisée par la source, relevé le 2026-12-09"
-      },
-      {
-        "texte": "Mozzie est conseillé sur les trois bombsites : c'est notre deuxième ban en attaque, après Mira, la défenseuse la plus bannie en classé. En défense, on le garde dans nos compos : un ban ne vise que l'équipe adverse.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       }
     ],
@@ -2343,7 +2599,7 @@
       "def": 63,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/consulate",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -2395,7 +2651,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -2418,6 +2674,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "smoke",
+            "goyo",
+            "denari",
+            "mozzie"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, personne sur Goyo ou Azami ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -2463,6 +2727,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mira",
+            "wamai",
+            "ela",
+            "vigil",
+            "skopos"
+          ],
+          "randoms": "Si un random a déjà Mira, joue Maestro. En duo, si aucun random ne prend Ela ou Melusi, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         },
         {
@@ -2508,6 +2780,14 @@
               ]
             }
           ],
+          "priorite": [
+            "smoke",
+            "maestro",
+            "tachanka",
+            "vigil",
+            "skopos"
+          ],
+          "randoms": "Si un random a déjà Smoke, prends Warden. En duo, s'il n'y a ni Tachanka ni Warden chez les randoms, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit, un Mute ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         }
       ],
@@ -2556,6 +2836,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "zofia",
+            "blackbeard",
+            "gridlock",
+            "flores"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, personne sur Blackbeard ou Osa ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -2601,6 +2889,14 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "zofia",
+            "blackbeard",
+            "nomad",
+            "fuze"
+          ],
+          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, si aucun random ne prend Blackbeard ou Osa, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -2646,26 +2942,21 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "blackbeard",
+            "sledge",
+            "nomad",
+            "fuze"
+          ],
+          "randoms": "Si un random a déjà Thermite, joue Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, s'il n'y a ni Sledge ni Buck chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Map la plus favorable à la défense parmi les 12 couvertes par R6S Gemi Tactics (63 %) : jouer lentement en attaque.",
-        "source": "R6S Gemi Tactics",
-        "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/consulate",
-        "periode": "non précisée par la source, relevé le 2026-12-09"
-      },
-      {
-        "texte": "Blackbeard est conseillé sur les trois bombsites en attaque : on le garde dans nos compos et il est notre troisième ban en défense, après Ace et Solid Snake, l'attaquant le plus banni en classé.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       }
     ],
@@ -2700,12 +2991,12 @@
       "def": 56,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/fortress",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
         "etage": "1",
-        "nom": "Commandant / Hammam"
+        "nom": "Bureau du commandant / Salle de bains"
       },
       {
         "etage": "1",
@@ -2732,11 +3023,11 @@
     "compos": {
       "def": [
         {
-          "site": "Commandant / Hammam",
+          "site": "Bureau du commandant / Salle de bains",
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -2775,6 +3066,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "smoke",
+            "wamai",
+            "goyo",
+            "mozzie"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         },
         {
@@ -2798,7 +3097,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -2821,6 +3120,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "smoke",
+            "tachanka",
+            "goyo",
+            "thunderbird"
+          ],
+          "randoms": "Si un random a déjà Bandit, pars sur Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, si aucun random ne prend Tachanka ou Warden, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -2867,12 +3174,20 @@
               ]
             }
           ],
+          "priorite": [
+            "smoke",
+            "tachanka",
+            "wamai",
+            "goyo",
+            "mozzie"
+          ],
+          "randoms": "Si un random a déjà Smoke, prends Maestro. En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         }
       ],
       "atk": [
         {
-          "site": "Commandant / Hammam",
+          "site": "Bureau du commandant / Salle de bains",
           "agents": [
             {
               "id": "thermite",
@@ -2884,7 +3199,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -2915,6 +3230,14 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "thatcher",
+            "zofia",
+            "blackbeard",
+            "gridlock"
+          ],
+          "randoms": "Si un random a déjà Thermite, joue Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -2930,7 +3253,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -2961,6 +3284,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "thatcher",
+            "zofia",
+            "solidsnake",
+            "blackbeard"
+          ],
+          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -3007,27 +3338,32 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "zofia",
+            "solidsnake",
+            "blackbeard",
+            "nomad"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, s'il n'y a ni Zofia ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "R6S Gemi Tactics ne donne que 4 défenseurs sur Dortoir / Briefing : on complète avec Thunderbird (4 stations, recharge 10 s, retire étourdissement et commotion).",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
+        "texte": "Dortoir / Briefing : la source ne donne que 4 défenseurs, Thunderbird ajouté par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Goyo : le TCSG12 passe à 50 dégâts en Y11S4, préférer le Vector.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "TCSG12 à 50 dégâts en Y11S4 : sur Goyo, prendre le Vector.",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       }
     ],
@@ -3067,7 +3403,7 @@
       "def": 56,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/kafe",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -3103,7 +3439,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -3142,6 +3478,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "maestro",
+            "azami",
+            "jager",
+            "solis"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Azami ou Castle ? Demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
           "origine": "OLYCITY"
         },
         {
@@ -3187,6 +3531,14 @@
               ]
             }
           ],
+          "priorite": [
+            "tachanka",
+            "wamai",
+            "valkyrie",
+            "vigil",
+            "skopos"
+          ],
+          "randoms": "Si un random a déjà Tachanka, joue Smoke. En duo, si aucun random ne prend Valkyrie ou Mozzie, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         },
         {
@@ -3194,7 +3546,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -3233,6 +3585,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "wamai",
+            "castle",
+            "valkyrie",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Castle ni Azami chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ],
@@ -3258,7 +3618,7 @@
             },
             {
               "id": "kali",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher"
               ]
@@ -3273,12 +3633,20 @@
             },
             {
               "id": "twitch",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher"
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "twitch",
+            "zofia",
+            "kali",
+            "gridlock"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, personne sur Twitch ou Thatcher ? Demande à l'un d'eux de le prendre. Le drone de Twitch détruit les gadgets défensifs.",
           "origine": "OLYCITY"
         },
         {
@@ -3318,13 +3686,21 @@
             },
             {
               "id": "twitch",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "kali"
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "twitch",
+            "zofia",
+            "buck",
+            "gridlock"
+          ],
+          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Zofia ou Ash, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -3371,27 +3747,28 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "dokkaebi",
+            "zofia",
+            "ram",
+            "blitz"
+          ],
+          "randoms": "Si un random a déjà Hibana, joue Ace. En duo, s'il n'y a ni Ram ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Jäger reçoit le MBZ-19 (64 balles) : bon choix pour le Bar / Salon cocktail.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "Bar / Salon cocktail : Jäger a le MBZ-19 (chargeur de 64).",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Mute (anti-ouverture) est conseillé sur le Bar et la Cuisine : on le garde en défense, et il est notre deuxième ban en attaque, après Mira, la défenseuse la plus bannie en classé.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       }
     ],
@@ -3486,7 +3863,7 @@
             },
             {
               "id": "kaid",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "mute"
@@ -3509,9 +3886,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "kaid",
+            "mira",
+            "smoke",
+            "wamai",
+            "melusi"
+          ],
+          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Smoke ou Warden ? Demande à l'un d'eux de le prendre.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         },
         {
@@ -3527,7 +3912,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "kaid",
                 "tubarao"
@@ -3535,7 +3920,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "kaid"
               ]
@@ -3557,9 +3942,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "bandit",
+            "maestro",
+            "mute",
+            "melusi",
+            "pulse"
+          ],
+          "randoms": "Si un random a déjà Bandit, pars sur Kaid (il électrifie murs renforcés et trappes). En duo, si aucun random ne prend Mute ou Kaid, demande à l'un d'eux de le prendre. Les brouilleurs de Mute empêchent Thermite de déclencher ses charges.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         },
         {
@@ -3606,9 +3999,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "wamai",
+            "castle",
+            "aruni",
+            "frost",
+            "caveira"
+          ],
+          "randoms": "Si un random a déjà Wamai, prends Jäger (il détruit les projectiles adverses). En duo, s'il n'y a ni Aruni ni Ela chez les randoms, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit, un Mute ou un Kaid aux randoms.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         },
         {
@@ -3616,7 +4017,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -3655,9 +4056,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "mute",
+            "jager",
+            "frost",
+            "valkyrie",
+            "caveira"
+          ],
+          "randoms": "Si un random a déjà Mute, joue Bandit (il électrifie les murs renforcés). En duo, personne sur Frost ou Melusi ? Demande à l'un d'eux de le prendre.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         }
       ],
@@ -3675,7 +4084,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -3706,6 +4115,14 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "thatcher",
+            "solidsnake",
+            "buck",
+            "glaz"
+          ],
+          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -3721,7 +4138,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -3752,6 +4169,14 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "thatcher",
+            "ash",
+            "solidsnake",
+            "glaz"
+          ],
+          "randoms": "Si un random a déjà Hibana, pars sur Thermite. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -3767,7 +4192,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -3797,6 +4222,14 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "thatcher",
+            "sledge",
+            "solidsnake",
+            "glaz"
+          ],
+          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, personne sur Solid Snake ou Iana ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -3812,7 +4245,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -3843,36 +4276,44 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "thatcher",
+            "solidsnake",
+            "ram",
+            "nomad"
+          ],
+          "randoms": "Si un random a déjà Thermite, joue Hibana. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Juin 2026 (Y11S2) : Ubisoft annonce une modernisation de Kanal (visuels, éclairage, ombres, textures 4K, éléments destructibles), sans détailler de changement de plan ni de bombsite. Les plans affichés sont les blueprints Ubisoft de 2019 : à vérifier en jeu.",
-        "source": "Ubisoft, page officielle Operation System Override",
+        "texte": "Plans : blueprints Ubisoft de 2019, map modernisée en Y11S2 : vérifier en jeu.",
+        "source": "Ubisoft, System Override",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/systemoverride",
-        "periode": "Y11S2 (juin 2026), lu le 2026-12-09"
+        "periode": "Y11S2"
       },
       {
-        "texte": "Compos défense reprises des plans de siegestrats.com (map étiquetée « Ranked Y11S3 », donc après juin 2026) ; remplaçants et postes : choix OLYCITY. Étages : Réunion des garde-côtes / Salon au RDC (1F) d'après siegestrats.com, au 1er (2F) d'après siegetactics.io ; siegestrats.com qualifie lui-même cette compo d'approximative. Noms traduits par OLYCITY.",
-        "source": "siegestrats.com, plans défense",
+        "texte": "Compos défense d'après siegestrats.com (approximatives selon la source) ; postes, remplaçants et noms : OLYCITY. Étage de Réunion des garde-côtes / Salon incertain (RDC ou 1er selon les sources).",
+        "source": "siegestrats.com",
         "url": "https://siegestrats.com/maps/kanal",
-        "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+        "periode": "« Ranked Y11S3 »",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Confiance faible en attaque : aucune source postérieure à juin 2026 ne donne d'agents par bombsite. Choix OLYCITY autour de Thermite, Glaz et Thatcher (choix généraux de siegetactics.io, non datés) et de Solid Snake pour l'info.",
-        "source": "siegetactics.io, fiche de la map",
+        "texte": "Confiance faible en attaque : aucune compo par bombsite publiée depuis juin 2026, choix OLYCITY.",
+        "source": "siegetactics.io",
         "url": "https://siegetactics.io/map/kanal",
-        "periode": "non datée par la source, lue le 2026-12-09",
+        "periode": "non datée",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Bans : siegetactics.io conseille Thatcher et Nøkk en défense (renforts décisifs, flancs par les passerelles), Mira et Valkyrie en attaque (fenêtres et caméras sur les passerelles) ; OLYCITY garde Thatcher, Mira, Valkyrie et ajoute Solid Snake, Ace et Kaid.",
-        "source": "siegetactics.io, fiche de la map",
+        "texte": "Bans d'après siegetactics.io (Thatcher, Mira, Valkyrie), complétés par OLYCITY.",
+        "source": "siegetactics.io",
         "url": "https://siegetactics.io/map/kanal",
-        "periode": "non datée par la source, lue le 2026-12-09",
+        "periode": "non datée",
         "origine": "OLYCITY"
       }
     ],
@@ -3912,7 +4353,7 @@
       "def": 56,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/lair",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -3964,7 +4405,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -3987,6 +4428,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mira",
+            "wamai",
+            "thorn",
+            "valkyrie"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         },
         {
@@ -4010,7 +4459,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -4033,6 +4482,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mira",
+            "warden",
+            "wamai",
+            "mozzie"
+          ],
+          "randoms": "Si un random a déjà Bandit, pars sur Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, personne sur Warden ou Smoke ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4040,7 +4497,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -4079,6 +4536,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "smoke",
+            "wamai",
+            "goyo",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         }
       ],
@@ -4127,6 +4592,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "maverick",
+            "zofia",
+            "solidsnake",
+            "blackbeard"
+          ],
+          "randoms": "Si un random a déjà Ace, joue Hibana. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4173,6 +4646,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "ash",
+            "ram",
+            "solidsnake",
+            "blackbeard"
+          ],
+          "randoms": "Si un random a déjà Ace, prends Hibana. En duo, personne sur Ram ou Sledge ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4219,24 +4700,21 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "lion",
+            "zofia",
+            "solidsnake",
+            "blackbeard"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, si aucun random ne prend Lion ou Dokkaebi, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Ace, Blackbeard et Solid Snake sont conseillés sur les trois bombsites : ce sont nos trois bans en défense. En attaque, si l'adversaire bannit notre Solid Snake, prévoir Iana ou Dokkaebi ; s'il bannit Ace, Hibana ou Thermite.",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Wamai est conseillé sur les trois bombsites : on le garde. Bans en attaque : Mira, puis Bandit (deux bombsites) et Kaid, le deuxième défenseur le plus banni en classé.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       }
     ],
@@ -4276,7 +4754,7 @@
       "def": 55,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/nighthaven",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -4289,7 +4767,7 @@
       },
       {
         "etage": "ss",
-        "nom": "Assembly / Tank"
+        "nom": "Assemblage / Cuve"
       }
     ],
     "bans": {
@@ -4328,7 +4806,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -4336,7 +4814,7 @@
             },
             {
               "id": "tubarao",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -4351,6 +4829,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mira",
+            "tubarao",
+            "azami",
+            "thorn"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, s'il n'y a ni Tubarão ni Mute chez les randoms, demande à l'un d'eux de le prendre. Tubarão gèle les gadgets dans sa zone.",
           "origine": "OLYCITY"
         },
         {
@@ -4382,7 +4868,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -4397,10 +4883,18 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "mira",
+            "wamai",
+            "thorn",
+            "ela"
+          ],
+          "randoms": "Si un random a déjà Mute, joue Bandit (il électrifie les murs renforcés). En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "origine": "OLYCITY"
         },
         {
-          "site": "Assembly / Tank",
+          "site": "Assemblage / Cuve",
           "agents": [
             {
               "id": "mira",
@@ -4420,7 +4914,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -4428,7 +4922,7 @@
             },
             {
               "id": "tubarao",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -4443,6 +4937,14 @@
               ]
             }
           ],
+          "priorite": [
+            "bandit",
+            "mira",
+            "tubarao",
+            "wamai",
+            "skopos"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, si aucun random ne prend Tubarão ou Mute, demande à l'un d'eux de le prendre. Tubarão gèle les gadgets dans sa zone.",
           "origine": "OLYCITY"
         }
       ],
@@ -4490,6 +4992,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "maverick",
+            "solidsnake",
+            "blackbeard",
+            "montagne"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4536,10 +5046,18 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "solidsnake",
+            "lion",
+            "ram",
+            "blackbeard"
+          ],
+          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, personne sur Lion ou Dokkaebi ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
-          "site": "Assembly / Tank",
+          "site": "Assemblage / Cuve",
           "agents": [
             {
               "id": "ace",
@@ -4551,7 +5069,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali",
                 "twitch"
@@ -4582,24 +5100,21 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "thatcher",
+            "maverick",
+            "buck",
+            "fuze"
+          ],
+          "randoms": "Si un random a déjà Ace, joue Hibana. En duo, si aucun random ne prend Maverick ou Hibana, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Tubarão gèle les charges de brèche sur Commandement / Serveurs et Assembly / Tank : garder Thatcher ou une seconde charge.",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Mira est sur les trois bombsites ; bannie à 89 % en Y11S3.1 (classé PC Platine+) : préparer Maestro ou Doc pour la remplacer.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       }
     ],
@@ -4644,7 +5159,7 @@
       "def": 53,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/oregon",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -4680,7 +5195,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -4719,6 +5234,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "smoke",
+            "azami",
+            "wamai",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Azami ni Castle chez les randoms, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
           "origine": "OLYCITY"
         },
         {
@@ -4726,7 +5249,7 @@
           "agents": [
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "kaid"
@@ -4765,6 +5288,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mute",
+            "smoke",
+            "azami",
+            "wamai",
+            "mozzie"
+          ],
+          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, personne sur Azami ou Castle ? Demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
           "origine": "OLYCITY"
         },
         {
@@ -4811,6 +5342,14 @@
               ]
             }
           ],
+          "priorite": [
+            "smoke",
+            "jager",
+            "denari",
+            "mozzie",
+            "skopos"
+          ],
+          "randoms": "Si un random a déjà Smoke, prends Tachanka. En duo, si aucun random ne prend Denari ou Thorn, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         }
       ],
@@ -4859,6 +5398,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "maverick",
+            "zofia",
+            "ash",
+            "gridlock"
+          ],
+          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, s'il n'y a ni Zofia ni Buck chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4905,6 +5452,14 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "dokkaebi",
+            "zofia",
+            "ying",
+            "capitao"
+          ],
+          "randoms": "Si un random a déjà Thermite, prends Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4950,27 +5505,28 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "zofia",
+            "ying",
+            "gridlock",
+            "capitao"
+          ],
+          "randoms": "Si un random a déjà Hibana, pars sur Ace. En duo, si aucun random ne prend Ying ou Blitz, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Smoke est conseillé sur les trois bombsites : on le garde en défense, et il est notre deuxième ban en attaque, après Mira, la défenseuse la plus bannie en classé.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
-        "origine": "OLYCITY"
-      },
-      {
-        "texte": "Thunderbird (4 stations, recharge 10 s) retire les commotions de Zofia, conseillée sur les trois bombsites en attaque.",
-        "source": "Ubisoft, page officielle Operation Vital Signal",
+        "texte": "Thunderbird retire les commotions : utile contre Zofia.",
+        "source": "Ubisoft, Vital Signal",
         "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
-        "periode": "Y11S4, lu le 2026-12-08",
+        "periode": "Y11S4",
         "origine": "OLYCITY"
       }
     ],
@@ -5039,7 +5595,7 @@
           "agents": [
             {
               "id": "kaid",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "tubarao"
@@ -5047,7 +5603,7 @@
             },
             {
               "id": "mute",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit"
               ]
@@ -5077,9 +5633,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "kaid",
+            "mute",
+            "frost",
+            "valkyrie",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Frost ni Ela chez les randoms, demande à l'un d'eux de le prendre.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         },
         {
@@ -5095,7 +5659,7 @@
             },
             {
               "id": "tubarao",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "bandit"
@@ -5126,9 +5690,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "tubarao",
+            "thorn",
+            "aruni",
+            "fenrir",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Tubarão, joue Mute (ses brouilleurs empêchent Thermite de déclencher ses charges). En duo, personne sur Aruni ou Wamai ? Demande à l'un d'eux de le prendre.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         },
         {
@@ -5144,7 +5716,7 @@
             },
             {
               "id": "bandit",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "mute",
                 "kaid"
@@ -5175,9 +5747,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "bandit",
+            "smoke",
+            "castle",
+            "melusi",
+            "pulse"
+          ],
+          "randoms": "Si un random a déjà Bandit, prends Mute (ses brouilleurs empêchent Thermite de déclencher ses charges). En duo, si aucun random ne prend Castle ou Goyo, demande à l'un d'eux de le prendre.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         },
         {
@@ -5185,7 +5765,7 @@
           "agents": [
             {
               "id": "noor",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-bouclier",
               "alt": [
                 "smoke",
                 "maestro"
@@ -5193,7 +5773,7 @@
             },
             {
               "id": "kaid",
-              "poste": "Anti-ouverture",
+              "poste": "Anti-brèche",
               "alt": [
                 "bandit",
                 "mute"
@@ -5224,9 +5804,17 @@
               ]
             }
           ],
-          "source": "siegestrats.com, plans défense",
+          "priorite": [
+            "kaid",
+            "jager",
+            "goyo",
+            "noor",
+            "pulse"
+          ],
+          "randoms": "Si un random a déjà Kaid, pars sur Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Goyo ni Castle chez les randoms, demande à l'un d'eux de le prendre.",
+          "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
-          "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+          "periode": "« Ranked Y11S3 »",
           "origine": "OLYCITY"
         }
       ],
@@ -5244,7 +5832,7 @@
             },
             {
               "id": "twitch",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "brava",
                 "thatcher"
@@ -5275,6 +5863,14 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "twitch",
+            "iana",
+            "zofia",
+            "ying"
+          ],
+          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, personne sur Iana ou Solid Snake ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -5290,7 +5886,7 @@
             },
             {
               "id": "flores",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "twitch"
@@ -5321,6 +5917,14 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "flores",
+            "buck",
+            "ying",
+            "glaz"
+          ],
+          "randoms": "Si un random a déjà Thermite, joue Hibana. En duo, si aucun random ne prend Buck ou Sledge, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -5336,7 +5940,7 @@
             },
             {
               "id": "twitch",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "flores"
@@ -5366,6 +5970,14 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "twitch",
+            "iana",
+            "zofia",
+            "ying"
+          ],
+          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, s'il n'y a ni Iana ni Solid Snake chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -5381,7 +5993,7 @@
             },
             {
               "id": "flores",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "thatcher",
                 "twitch"
@@ -5411,37 +6023,45 @@
               ]
             }
           ],
+          "priorite": [
+            "thermite",
+            "flores",
+            "zofia",
+            "ying",
+            "glaz"
+          ],
+          "randoms": "Si un random a déjà Thermite, pars sur Hibana. En duo, personne sur Zofia ou Buck ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Bombsites (siege.gg) : Salle de fête / Bureau et Salle du piano / Buanderie au 1er (2F en jeu), Chambre verte / Chambre rouge et Atelier mécanique / Cuisine au RDC (1F), étages d'après siegestrats.com, siegetactics.io et r6coaching.com. Noms traduits par OLYCITY depuis l'anglais du jeu.",
-        "source": "siege.gg, guide de la map Outback",
+        "texte": "Noms de bombsites traduits par OLYCITY ; étages d’après siegestrats.com, siegetactics.io et r6coaching.com.",
+        "source": "siege.gg",
         "url": "https://siege.gg/news/rainbow-six-siege-map-guide-outback",
-        "periode": "publié le 2026-02-22 (Y11S1)",
+        "periode": "février 2026 (Y11S1)",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Compos défense reprises des plans de siegestrats.com.",
-        "source": "siegestrats.com, plans défense",
+        "texte": "Compos défense d'après siegestrats.com.",
+        "source": "siegestrats.com",
         "url": "https://siegestrats.com/maps/outback",
-        "periode": "étiqueté « Ranked Y11S3 », non daté, lu le 2026-12-09",
+        "periode": "« Ranked Y11S3 »",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Confiance faible en attaque : aucune source ne donne de compo attaque complète. Choix OLYCITY à partir de Zofia, Ying et Buck (r6coaching.com, mai 2026, 2 agents par site), Thermite, Glaz et Twitch (siegetactics.io, choix généraux) et Iana, Flores (siege.gg).",
-        "source": "Recon 6 (r6coaching.com), guide de la map",
+        "texte": "Confiance faible en attaque : pas de compo complète publiée, choix OLYCITY (r6coaching.com, siegetactics.io, siege.gg).",
+        "source": "r6coaching.com",
         "url": "https://r6coaching.com/guides/outback.html",
-        "periode": "publié le 2026-05-23 (Y11S1), lu le 2026-12-09",
+        "periode": "mai 2026",
         "origine": "OLYCITY"
       },
       {
-        "texte": "Bans : siegetactics.io conseille de bannir Nøkk et Thatcher en défense, Valkyrie et Mira en attaque ; OLYCITY garde Thatcher, Valkyrie et Mira et ajoute Solid Snake, Ace et Kaid (les plus bannis de la saison, Kaid sur 2 plans défense).",
-        "source": "siegetactics.io, fiche de la map",
+        "texte": "Bans d'après siegetactics.io (Thatcher, Valkyrie, Mira), complétés par OLYCITY.",
+        "source": "siegetactics.io",
         "url": "https://siegetactics.io/map/outback",
-        "periode": "non datée par la source, lue le 2026-12-09",
+        "periode": "non datée",
         "origine": "OLYCITY"
       }
     ],
@@ -5481,7 +6101,7 @@
       "def": 61,
       "source": "R6S Gemi Tactics",
       "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/villa",
-      "periode": "non précisée par la source, relevé le 2026-12-09"
+      "periode": "période non précisée"
     },
     "sites": [
       {
@@ -5494,7 +6114,7 @@
       },
       {
         "etage": "ss",
-        "nom": "Atelier d'art / Ancien bureau"
+        "nom": "Réserve d'art / Ancien bureau"
       }
     ],
     "bans": {
@@ -5554,6 +6174,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mira",
+            "azami",
+            "wamai",
+            "mozzie",
+            "solis"
+          ],
+          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         },
         {
@@ -5598,10 +6226,18 @@
               ]
             }
           ],
+          "priorite": [
+            "mira",
+            "wamai",
+            "mozzie",
+            "solis",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mira, joue Maestro. En duo, s'il n'y a ni Mozzie ni Valkyrie chez les randoms, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         },
         {
-          "site": "Atelier d'art / Ancien bureau",
+          "site": "Réserve d'art / Ancien bureau",
           "agents": [
             {
               "id": "mira",
@@ -5644,6 +6280,14 @@
               ]
             }
           ],
+          "priorite": [
+            "mira",
+            "wamai",
+            "thorn",
+            "mozzie",
+            "vigil"
+          ],
+          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, personne sur Thorn ou Melusi ? Demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
           "origine": "OLYCITY"
         }
       ],
@@ -5692,6 +6336,14 @@
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "zofia",
+            "solidsnake",
+            "blackbeard",
+            "nomad"
+          ],
+          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, si aucun random ne prend Zofia ou Ash, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -5738,10 +6390,18 @@
               ]
             }
           ],
+          "priorite": [
+            "hibana",
+            "zofia",
+            "solidsnake",
+            "blackbeard",
+            "flores"
+          ],
+          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, s'il n'y a ni Zofia ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
-          "site": "Atelier d'art / Ancien bureau",
+          "site": "Réserve d'art / Ancien bureau",
           "agents": [
             {
               "id": "ace",
@@ -5753,7 +6413,7 @@
             },
             {
               "id": "thatcher",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali"
               ]
@@ -5776,33 +6436,34 @@
             },
             {
               "id": "twitch",
-              "poste": "Soutien ouverture",
+              "poste": "Soutien brèche",
               "alt": [
                 "kali"
               ]
             }
           ],
+          "priorite": [
+            "ace",
+            "thatcher",
+            "twitch",
+            "zofia",
+            "buck"
+          ],
+          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, personne sur Twitch ou Kali ? Demande à l'un d'eux de le prendre. Le drone de Twitch détruit les gadgets défensifs.",
           "origine": "OLYCITY"
         }
       ]
     },
     "notes": [
       {
-        "texte": "Compos construites à partir des agents conseillés par bombsite sur R6S Gemi Tactics, recoupés avec les bans officiels Ubisoft (Y11S3.1, classé PC Platine+) et les changements de Y11S4.",
+        "texte": "Compos d'après R6S Gemi Tactics, ajustées par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
-        "texte": "R6S Gemi Tactics ne publie que 3 bombsites sur 4 pour Villa.",
+        "texte": "Pas de compo pour le 4e bombsite : la source n’en publie que 3.",
         "source": "R6S Gemi Tactics",
         "url": "https://www.r6s-gemi-strategy.com/en/maps/guide/villa",
-        "periode": "non précisée par la source, relevé le 2026-12-09"
-      },
-      {
-        "texte": "Mira est sur les trois bombsites ; bannie à 89 % en Y11S3.1 (classé PC Platine+) : préparer Maestro ou Doc pour la remplacer.",
-        "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
-        "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-        "periode": "Y11S3.1 · classé PC Platine+",
-        "origine": "OLYCITY"
+        "periode": "relevé le 2026-12-09"
       }
     ],
     "strats": "https://strats.olycity.fr/#villa",

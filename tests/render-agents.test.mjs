@@ -53,7 +53,7 @@ test('compos OLYCITY : compte des compos (titulaires), maps liées vers l’outi
   const html = renderAgents(operators, season, maps);
   assert.match(html, /href="index\.html\?m=bank"/);
   assert.doesNotMatch(html, /map\.html/);
-  assert.match(html, /Choix OLYCITY d'après nos compos|Choix OLYCITY d&#39;après nos compos/);
+  assert.match(html, /<strong>Compos<\/strong> : nos compos où l(?:'|&#39;)agent est titulaire\. <span class="tag-olycity">Choix OLYCITY<\/span>/);
   const azami = lignes(html).find(tr => nomLigne(tr) === 'Azami');
   assert.match(azami, /banni sur \d+ maps?/);
 });

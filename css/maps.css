@@ -1,8 +1,15 @@
 /* Outil Maps (index.html) : sélecteur, hero compact, onglets, carte BANS + PICKS, plan. */
 
+/* ── Mise en page : sélecteur de maps à gauche (PC), bande collante en haut (mobile) ── */
+.outil-maps { --ctrl-top: var(--topbar-h); }
+.contenu { min-width: 0; }
+.tool { min-height: 100vh; } /* le pied de page reste hors écran pendant le chargement (pas de décalage) */
+
 /* ── Sélecteur de maps ── */
 .picker-zone { padding: var(--space-4) 0 var(--space-3); }
+.picker-root { min-width: 0; }
 .map-picker-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.map-picker-liste > li[hidden] { display: none; }
 .map-chip {
   position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: var(--space-2);
   height: 100%; min-height: 44px; padding: 4px var(--space-3) 4px 4px;
@@ -12,16 +19,67 @@
 }
 .map-chip:hover { color: var(--ink); border-color: var(--red-mid); }
 .map-chip[aria-current="true"] { color: var(--ink); background: var(--red-low); border-color: var(--red-mid); box-shadow: inset 0 -2px 0 var(--red); }
+.map-chip.premier { border-color: var(--red); color: var(--ink); }
 .map-chip-img { display: block; width: 48px; height: 30px; object-fit: cover; border-radius: var(--radius-1); background: var(--surface-3); filter: saturate(0.8); }
 .map-chip[aria-current="true"] .map-chip-img { filter: none; }
 .map-chip-nom { font: 600 0.6875rem/1.15 var(--font-title); letter-spacing: 0.06em; text-transform: uppercase; }
 .pill-pro { position: absolute; left: 4px; bottom: 4px; padding: 0 3px; background: rgb(11 12 16 / 0.85); line-height: 1.4; border: 1px solid var(--line-2); border-radius: var(--radius-1); font: 700 0.5625rem var(--font-title); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
 .map-chip[aria-current="true"] .pill-pro { color: var(--red); border-color: var(--red-mid); }
 
+/* Recherche : champ sur PC (touche /), bouton loupe qui ouvre le champ sur mobile. */
+.recherche { position: relative; display: flex; align-items: center; }
+.recherche-btn {
+  display: none; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-2); color: var(--ink-dim);
+}
+.recherche-btn:hover, .recherche-btn[aria-expanded="true"] { color: var(--ink); border-color: var(--red-mid); }
+.recherche-champ {
+  width: 100%; min-height: 40px; padding: 0 2.25rem 0 var(--space-3);
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-2);
+  color: var(--ink); font: 500 0.875rem var(--font-body);
+}
+.recherche-champ::placeholder { color: var(--ink-faint); }
+.recherche-champ:focus { outline: none; border-color: var(--red); background: var(--surface-2); }
+.recherche-champ::-webkit-search-cancel-button { display: none; }
+kbd {
+  display: inline-grid; place-items: center; min-width: 1.5em; padding: 0 4px; border: 1px solid var(--line-2); border-bottom-width: 2px;
+  border-radius: var(--radius-1); background: var(--surface-2); color: var(--ink-dim); font: 600 0.6875rem/1.5 var(--font-title);
+}
+.recherche-kbd { position: absolute; right: var(--space-2); pointer-events: none; }
+.recherche-champ:focus ~ .recherche-kbd { display: none; }
+.raccourcis { display: none; margin: 0 0 var(--space-2); font-size: 0.6875rem; line-height: 2; color: var(--ink-faint); }
+.raccourcis kbd { font-size: 0.625rem; }
+
+/* Barre collante : camp + bombsite, toujours à portée pendant la lecture des picks. */
+.ctrl-zone {
+  position: sticky; top: var(--ctrl-top); z-index: 15; min-height: 68px;
+  padding: var(--space-3) 0; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.ctrl-zone .compos-controles { margin: 0; }
+.ctrl-zone .compos-controles:empty, .ctrl-zone .compos-controles[data-camp=""]:not(:has(.site-tab)) { display: none; }
+
+@media (min-width: 70rem) {
+  .outil-maps { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
+  .picker-zone {
+    position: sticky; top: var(--topbar-h); max-height: calc(100vh - var(--topbar-h)); overflow-y: auto; scrollbar-width: thin;
+    padding: var(--space-3) var(--space-1) var(--space-4) 0;
+  }
+  .recherche { margin-bottom: var(--space-2); }
+  .map-picker-liste { grid-template-columns: 1fr; gap: 3px; }
+  .map-chip { grid-template-columns: 44px minmax(0, 1fr); min-height: 36px; padding: 3px var(--space-2) 3px 3px; }
+  .map-chip-img { width: 44px; height: 28px; }
+  .pill-pro { left: auto; right: 6px; bottom: auto; top: 50%; transform: translateY(-50%); }
+  .map-chip-nom { padding-right: 2.25rem; }
+}
+@media (min-width: 70rem) and (hover: hover) {
+  .raccourcis { display: block; }
+}
+
+.tool > .map-hero, .tool > .notice { margin-top: var(--space-4); }
 .notice { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-4); border-left: 2px solid var(--red); background: var(--red-low); font-size: 0.875rem; }
 
 /* ── Hero compact ── */
-.map-hero { position: relative; height: 280px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+.map-hero { position: relative; height: 200px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) saturate(0.85); }
 .map-hero::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -29,7 +87,8 @@
     linear-gradient(100deg, rgb(11 12 16 / 0.94) 0%, rgb(11 12 16 / 0.35) 55%, rgb(11 12 16 / 0.15) 100%),
     linear-gradient(to top, rgb(11 12 16 / 0.92) 0%, transparent 65%);
 }
-.hero-contenu { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4) var(--space-6); padding: var(--space-6) var(--space-7); }
+.hero-contenu { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4) var(--space-6); padding: var(--space-5) var(--space-6); }
+.map-hero.squelette { margin-top: var(--space-4); }
 .hero-sub { margin: 0 0 var(--space-2); font: 600 0.6875rem var(--font-title); letter-spacing: 0.32em; text-transform: uppercase; color: var(--red); }
 .hero-titre { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4rem); font-weight: 700; line-height: 0.95; letter-spacing: 0.03em; text-transform: uppercase; }
 .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
@@ -45,7 +104,7 @@
 .hero-stat-src .prov { font-size: 0.6875rem; }
 
 /* ── Onglets Compos | Plan | Strats ↗ ── */
-.vue-barre { display: flex; align-items: stretch; margin-top: var(--space-5); border-bottom: 1px solid var(--line); }
+.vue-barre { display: flex; align-items: stretch; margin-top: var(--space-3); border-bottom: 1px solid var(--line); }
 .vue-tabs { display: flex; }
 .vue-tab {
   display: inline-flex; align-items: center; gap: 6px; min-height: 46px; margin-bottom: -1px; padding: 0 var(--space-5);
@@ -57,7 +116,7 @@
 .vue-tab[aria-selected="true"] { color: var(--red); border-bottom-color: var(--red); }
 .vue-strats { flex-wrap: wrap; column-gap: 6px; row-gap: 0; align-content: center; color: var(--ink-dim); }
 .vue-strats small { font: 500 0.625rem var(--font-body); letter-spacing: 0.02em; text-transform: none; color: var(--ink-faint); }
-.vue-panel { padding-top: var(--space-5); }
+.vue-panel { padding-top: var(--space-4); }
 
 /* ── Contrôles : variantes Défense / Attaque + bombsites ── */
 .compos-controles { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-4); }
@@ -141,6 +200,37 @@
 .alt-op .badge { width: 26px; height: 26px; }
 .compo-absente { margin: 0; padding: var(--space-5); color: var(--ink-dim); background: var(--surface-2); }
 
+/* ── On est 2 · 3 · 5 ── */
+.stack { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.stack-label { margin-right: var(--space-2); font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); }
+.stack-btn {
+  min-width: 44px; min-height: 44px; padding: 0 var(--space-3); cursor: pointer;
+  background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--radius-2);
+  color: var(--ink-dim); font: 700 1rem var(--font-title); font-variant-numeric: tabular-nums;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms var(--ease-out);
+}
+.stack-btn:hover { color: var(--ink); border-color: var(--red-mid); }
+.stack-btn:active { transform: scale(0.96); }
+.stack-btn[aria-pressed="true"] { color: var(--on-color); background: var(--red); border-color: var(--red); }
+.stack-btn:focus-visible { outline-offset: 3px; }
+
+/* À 2 ou 3 : nos picks en grand à gauche, consigne randoms et le reste à droite. */
+.compo[data-stack="2"]:not([hidden]), .compo[data-stack="3"]:not([hidden]) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--space-6); align-items: start; }
+.compo[data-stack="2"] > .compo-titre, .compo[data-stack="3"] > .compo-titre { grid-column: 1 / -1; }
+.picks-2, .picks-3 { grid-row: 2 / span 2; }
+.picks-2 { grid-template-columns: repeat(2, 13.5rem); }
+.picks-3 { grid-template-columns: repeat(3, 13.5rem); }
+.picks-2 .pick-portrait, .picks-3 .pick-portrait { height: 160px; }
+.picks-2 .pick-portrait .badge, .picks-3 .pick-portrait .badge { width: 112px; height: 112px; }
+.pick-rang { color: var(--ink); }
+.randoms { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); max-width: 42rem; background: var(--red-low); border-left: 2px solid var(--red); font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+.randoms-label { display: block; margin-bottom: 2px; font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
+.reste-label { display: block; margin-bottom: var(--space-2); font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); }
+.reste-liste { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
+.reste-op { display: inline-flex; align-items: center; gap: 6px; font: 600 0.8125rem var(--font-title); color: var(--ink-dim); }
+.reste-op .badge { width: 32px; height: 32px; filter: saturate(0.7); }
+.reste { margin-bottom: var(--space-2); }
+
 /* ── Notes repliées ── */
 .notes { margin-top: var(--space-4); border: 1px solid var(--line); background: var(--surface); }
 .notes summary { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-5); cursor: pointer; list-style: none; font: 600 0.75rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); }
@@ -180,9 +270,40 @@
 .plan-site[aria-pressed="true"] { color: var(--ink); border-color: var(--red-mid); background: var(--red-low); }
 .plan-site[aria-pressed="true"] .site-etage { color: var(--red); }
 
+/* ── Tablette et mobile : bande de maps + barre camp/bombsite collantes en haut ── */
+@media (max-width: 69.99rem) {
+  .outil-maps { --stick-top: var(--topbar-h); --picker-h: 58px; --ctrl-top: calc(var(--stick-top) + var(--picker-h)); }
+  .picker-zone {
+    position: sticky; top: var(--stick-top); z-index: 16; display: flex; align-items: center; gap: 6px;
+    height: var(--picker-h); margin: 0 calc(-1 * var(--gutter)); padding: 0 0 0 var(--gutter);
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .recherche { flex: none; }
+  .recherche-btn { display: grid; }
+  .recherche-champ, .recherche-kbd { display: none; }
+  .picker-zone.cherche .recherche-btn { display: none; }
+  .picker-zone.cherche .recherche-champ { display: block; width: 10.5rem; min-height: 44px; padding-right: var(--space-2); font-size: 1rem; }
+  .picker-root { flex: 1; align-self: stretch; display: flex; }
+  .map-picker { flex: 1; min-width: 0; display: flex; }
+  .map-picker-liste {
+    flex: 1; display: flex; flex-wrap: nowrap; align-items: center; overflow-x: auto; padding: 0 var(--gutter) 0 0;
+    scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .map-picker-liste::-webkit-scrollbar { display: none; }
+  .map-picker-liste li { flex: none; scroll-snap-align: center; }
+  .map-chip { grid-template-columns: 42px auto; min-height: 44px; }
+  .map-chip-img { width: 42px; height: 28px; }
+  .map-chip-nom { white-space: nowrap; }
+  .ctrl-zone { margin: 0 calc(-1 * var(--gutter)); padding: 6px var(--gutter); min-height: 56px; }
+}
+
 /* ── Tablette ── */
 @media (max-width: 70rem) {
   .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compo[data-stack="2"]:not([hidden]), .compo[data-stack="3"]:not([hidden]) { display: block; }
+  .picks-2 { grid-template-columns: repeat(2, minmax(0, 13.5rem)); }
+  .picks-3 { grid-template-columns: repeat(3, minmax(0, 13.5rem)); }
+  .picks-2, .picks-3 { margin-bottom: var(--space-4); }
   .ban-bloc { grid-template-columns: 1fr; }
   .bans-regle { justify-self: start; text-align: left; }
   .plan-grille { grid-template-columns: 1fr; }
@@ -190,24 +311,21 @@
 
 /* ── Mobile ── */
 @media (max-width: 40rem) {
-  .picker-zone { margin: 0 calc(-1 * var(--gutter)); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
-  .map-picker-liste { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 2px var(--gutter); scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .map-picker-liste::-webkit-scrollbar { display: none; }
-  .map-picker-liste li { flex: none; scroll-snap-align: center; }
-  .map-chip { grid-template-columns: 42px auto; min-height: 48px; }
-  .map-chip-img { width: 42px; height: 28px; }
-  .map-chip-nom { white-space: nowrap; }
-  .tool { padding-top: var(--space-3); }
+  /* Barre du haut non collante sur téléphone : la bande de maps prend le haut de l'écran. */
+  .outil-maps { --stick-top: 0px; --picker-h: 56px; }
+  .ctrl-zone { min-height: 106px; }
 
-  .map-hero { height: 220px; }
-  .hero-contenu { padding: var(--space-4); align-content: flex-end; gap: var(--space-3); }
-  .hero-sub { letter-spacing: 0.24em; margin-bottom: var(--space-1); }
-  .hero-tags { margin-top: var(--space-3); }
-  .hero-stats { justify-items: start; text-align: left; }
-  .hero-stat { justify-items: start; }
-  .hero-stat-ligne { gap: var(--space-4); }
-  .hero-stat-val { font-size: 1.5rem; }
-  .hero-stat-src .prov { font-size: 0.625rem; }
+  /* Hero replié : nom et ATK / DEF seulement, les picks remontent au-dessus de la ligne de flottaison. */
+  .tool > .map-hero, .tool > .notice { margin-top: var(--space-3); }
+  .map-hero { height: 112px; }
+  .hero-contenu { display: block; padding: var(--space-3) var(--space-4); }
+  .hero-gauche { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-3); }
+  .hero-stats { position: absolute; top: var(--space-3); right: var(--space-4); }
+  .hero-sub { letter-spacing: 0.24em; margin-bottom: 2px; font-size: 0.625rem; }
+  .hero-titre { font-size: min(2rem, 8vw); line-height: 0.95; }
+  .hero-tags, .hero-stat-src { display: none; }
+  .hero-stat-ligne { gap: var(--space-3); }
+  .hero-stat-val { font-size: 1.375rem; }
 
   .etages { flex-wrap: nowrap; }
   .etage-btn { flex: 1 1 auto; justify-content: center; padding: 0 var(--space-2); }
@@ -218,19 +336,37 @@
   .vue-strats { margin-left: auto; }
   .vue-strats small { display: none; }
 
-  .compos-controles { flex-direction: column; flex-wrap: nowrap; }
-  .site-tabs { min-width: 0; }
+  /* Barre collante : camp sur une ligne, tous les bombsites visibles sur la suivante (sans défilement). */
+  .compos-controles { flex-direction: column; flex-wrap: nowrap; gap: 6px; }
   .variantes { width: 100%; }
-  .variante { flex: 1; padding: 0 var(--space-4); }
-  .site-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter); scrollbar-width: none; }
-  .site-tabs::-webkit-scrollbar { display: none; }
-  .site-tab { flex: none; max-width: 15rem; }
+  .variante { flex: 1; min-height: 44px; padding: 0 var(--space-4); }
+  .site-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+  .site-tab { min-width: 0; padding: 3px var(--space-2); }
+  .site-tab .site-nom { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; }
 
   .comp-card { margin: 0 calc(-1 * var(--gutter)); padding: var(--space-4) var(--gutter); border-left: 0; border-right: 0; }
   .comp-header { margin-bottom: var(--space-4); }
+  /* En-tête sur une ligne : « Classé » reste pour les lecteurs d'écran, la provenance et le groupe restent visibles. */
+  .comp-header { gap: var(--space-2); flex-wrap: nowrap; margin-bottom: var(--space-3); }
+  .comp-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .stack-label { margin-right: 2px; }
+  /* Bans sur une ligne : 3 colonnes (rang, badge, nom) ; « Choix OLYCITY » est déjà dans l'en-tête. */
+  .ban-bloc { gap: var(--space-2); }
+  .bans-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ban { position: relative; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 4px; min-width: 0; text-align: center; }
+  .ban-badge .badge { width: 34px; height: 34px; }
+  .ban-rang { position: absolute; top: 4px; left: 6px; font-size: 0.625rem; line-height: 1; }
+  .ban-nom { font-size: 0.75rem; line-height: 1.15; letter-spacing: 0.02em; }
+  .ban-texte { min-width: 0; justify-items: center; }
+  .ban-info:has(.tag-olycity:only-child) { display: none; }
+  .ban-info { font-size: 0.625rem; }
+  .bans-regle { font-size: 0.6875rem; line-height: 1.4; }
+  .picks-2, .picks-3 { grid-template-columns: 1fr; }
+  .picks-2 .pick-portrait, .picks-3 .pick-portrait { height: auto; }
+  .picks-2 .pick-portrait .badge, .picks-3 .pick-portrait .badge { width: 60px; height: 60px; }
+  .randoms { font-size: 0.875rem; }
   .comp-name { font-size: 0.9375rem; }
   .comp-bans { padding-bottom: var(--space-4); margin-bottom: var(--space-4); }
-  .ban { flex: 1 1 9rem; }
 
   /* Picks en cartes horizontales : badge à gauche, nom et rôle, remplaçants dessous. */
   .picks { grid-template-columns: 1fr; gap: var(--space-2); }
@@ -247,7 +383,6 @@
 }
 @media (max-width: 22rem) {
   .vue-tab { padding: 0 var(--space-3); letter-spacing: 0.1em; }
-  .hero-titre { font-size: 2.125rem; }
 }
 .a-venir .action-lien { margin-left: var(--space-2); color: var(--ink); font-weight: 600; white-space: nowrap; }
 .bans-regle .num, .ban-info .num { white-space: nowrap; }

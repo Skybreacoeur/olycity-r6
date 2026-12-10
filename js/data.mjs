@@ -55,6 +55,15 @@ function checkCompo(compo, camp, where, byId, errors) {
       if (TRES_BANNIS.includes(a.id) && a.alt.length < 2) errors.push(`${where} : « ${a.id} » très banni, 2 remplaçants attendus`);
     }
   }
+  // À 2 ou 3 joueurs : ordre de pick des 5 titulaires (jugement OLYCITY) et consigne sur les randoms.
+  const prio = compo.priorite;
+  const ids = agents.map(a => a.id);
+  if (!Array.isArray(prio) || prio.length !== ids.length || new Set(prio).size !== prio.length
+    || !prio.every(id => ids.includes(id))) {
+    errors.push(`${where} : « priorite » doit être une permutation exacte des 5 titulaires`);
+  }
+  if (!filled(compo.randoms)) errors.push(`${where} : « randoms » manquant`);
+  else if (compo.origine !== 'OLYCITY') errors.push(`${where} : « priorite » et « randoms » sont un choix OLYCITY (origine attendue)`);
 }
 
 /** Renvoie la liste des erreurs (vide si les maps sont valides). */

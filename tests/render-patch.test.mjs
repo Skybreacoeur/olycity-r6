@@ -23,9 +23,9 @@ test('patch : les chiffres portent leur source liée et leur période', () => {
   const html = renderPatch(season, operators, maps);
   const prov = html.match(/<p class="prov patch-prov">[\s\S]*?<\/p>/)[0];
   assert.ok(prov.includes(`href="${season.url}"`));
-  assert.match(prov, /Ubisoft, page officielle Operation Vital Signal/);
+  assert.match(prov, />Ubisoft, Vital Signal<\/a>/);
   assert.ok(prov.includes(PERIODE_CHANGES));
-  assert.match(prov, /href="agents\.html"/);
+  assert.doesNotMatch(prov, /Source :|Taux de ban/, 'ligne de source courte');
 });
 
 test('patch : badge pour les agents, lien vers l’outil pour une map, type sinon', () => {

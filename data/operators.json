@@ -10,7 +10,7 @@
     "id": "thatcher",
     "nom": "Thatcher",
     "camp": "atk",
-    "role": "Désactive les gadgets (EMP)",
+    "role": "Désactive l’électronique (E.G.S.)",
     "icone": "assets/agents/thatcher.webp"
   },
   {
@@ -45,7 +45,7 @@
     "id": "glaz",
     "nom": "Glaz",
     "camp": "atk",
-    "role": "Tireur d’élite, fumigène",
+    "role": "Tireur d’élite (lunette thermique)",
     "icone": "assets/agents/glaz.webp"
   },
   {
@@ -87,7 +87,7 @@
     "id": "capitao",
     "nom": "Capitão",
     "camp": "atk",
-    "role": "Arbalète fumigène/asphyxiante",
+    "role": "Arbalète tactique",
     "icone": "assets/agents/capitao.webp"
   },
   {
@@ -115,7 +115,7 @@
     "id": "zofia",
     "nom": "Zofia",
     "camp": "atk",
-    "role": "Commotion et soin de soi",
+    "role": "Lance-grenades commotion/impact (KS79)",
     "icone": "assets/agents/zofia.webp"
   },
   {
@@ -178,7 +178,7 @@
     "id": "kali",
     "nom": "Kali",
     "camp": "atk",
-    "role": "Lance explosive à longue portée",
+    "role": "Lance explosive anti-gadgets",
     "icone": "assets/agents/kali.webp"
   },
   {
@@ -220,7 +220,7 @@
     "id": "sens",
     "nom": "Sens",
     "camp": "atk",
-    "role": "Écrans de fumée ROU",
+    "role": "Écrans ROU (bloquent la vue)",
     "icone": "assets/agents/sens.webp"
   },
   {
@@ -255,7 +255,7 @@
     "id": "striker",
     "nom": "Striker",
     "camp": "atk",
-    "role": "Soutien de l’équipe (gadget)",
+    "role": "Accès à tous les gadgets secondaires",
     "icone": "assets/agents/striker.webp"
   },
   {
@@ -283,7 +283,7 @@
     "id": "mute",
     "nom": "Mute",
     "camp": "def",
-    "role": "Brouille les drones et gadgets",
+    "role": "Brouille drones et signaux sans fil",
     "icone": "assets/agents/mute.webp"
   },
   {
@@ -325,7 +325,7 @@
     "id": "tachanka",
     "nom": "Tachanka",
     "camp": "def",
-    "role": "Mitrailleuse fixe",
+    "role": "Lance-grenades incendiaires (Shumikha)",
     "icone": "assets/agents/tachanka.webp"
   },
   {
@@ -402,7 +402,7 @@
     "id": "maestro",
     "nom": "Maestro",
     "camp": "def",
-    "role": "Caméras blindées Evil Eye",
+    "role": "Tourelles caméra Evil Eye",
     "icone": "assets/agents/maestro.webp"
   },
   {
@@ -458,7 +458,7 @@
     "id": "oryx",
     "nom": "Oryx",
     "camp": "def",
-    "role": "Course et passage de murs",
+    "role": "Course Remah",
     "icone": "assets/agents/oryx.webp"
   },
   {
@@ -521,14 +521,14 @@
     "id": "sentry",
     "nom": "Sentry",
     "camp": "def",
-    "role": "Défense automatisée",
+    "role": "Accès à tous les gadgets secondaires",
     "icone": "assets/agents/sentry.webp"
   },
   {
     "id": "skopos",
     "nom": "Skopós",
     "camp": "def",
-    "role": "Drone Talos de défense",
+    "role": "Coques robotiques V10 Pantheon",
     "icone": "assets/agents/skopos.webp"
   },
   {

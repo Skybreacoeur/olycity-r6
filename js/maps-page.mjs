@@ -1,18 +1,33 @@
-// Outil Maps (index.html?m=<slug>) : sélecteur de maps, hero, onglets Compos | Plan, sans rechargement.
+// Outil Maps (index.html?m=<map>&c=<camp>&s=<bombsite>&v=plan&n=<groupe>) : sélecteur de maps,
+// barre collante camp + bombsite, hero, onglets Compos | Plan, sans rechargement.
+// L'URL porte tout l'état (lien partageable) ; changer de map ajoute une entrée d'historique
+// (Retour = map précédente), le reste remplace l'entrée courante.
 import { loadJson } from './data.mjs';
-import { renderMapPicker, renderMapTool, choisirMap } from './render-map.mjs';
+import { renderMapPicker, renderMapTool, renderCompos, renderControles, etatCompos } from './render-map.mjs';
+import {
+  lireUrl, ecrireUrl, lireMemoire, memoriser, resoudreEtat, voisine, filtrerMaps, raccourci, decrireCible,
+} from './nav-state.mjs';
 import { escapeHtml } from './html.mjs';
 
 const CLE = 'olycity-r6:map';
+const CLE_STACK = 'olycity-r6:stack';
+const CLE_ETAT = 'olycity-r6:etat';
+const pickerZone = document.getElementById('picker-zone');
 const pickerRoot = document.getElementById('picker-root');
+const ctrlRoot = document.getElementById('ctrl-root');
 const toolRoot = document.getElementById('tool-root');
 const statut = document.getElementById('statut');
+const champ = document.getElementById('recherche');
+const boutonRecherche = document.getElementById('recherche-btn');
 const reduit = matchMedia('(prefers-reduced-motion: reduce)');
 
-const memoire = {
-  lire() { try { return localStorage.getItem(CLE); } catch { return null; } },
-  ecrire(v) { try { localStorage.setItem(CLE, v); } catch { /* stockage indisponible */ } },
-};
+const stockage = cle => ({
+  lire() { try { return localStorage.getItem(cle); } catch { return null; } },
+  ecrire(v) { try { localStorage.setItem(cle, v); } catch { /* stockage indisponible */ } },
+});
+const memoire = stockage(CLE);
+const memoireStack = stockage(CLE_STACK);
+const memoireEtat = stockage(CLE_ETAT);
 
 /** Onglets au clavier : flèches, Début, Fin (focus suit la sélection). */
 function arrowNav(tabs, select) {
@@ -42,24 +57,51 @@ function tabGroup(tabs, onSelect) {
 }
 
 let maps = [], operators = [], season = null;
-const etat = { slug: null, vue: 'compos', camp: 'def', site: 0 };
+let parMap = lireMemoire(memoireEtat.lire());
+const etat = { slug: null, vue: 'compos', camp: 'def', site: 0, stack: 2 };
+const actions = { camp: null, site: null, etage: null };
+const mapDe = slug => maps.find(m => m.slug === slug);
+
+/** URL (pushState si la map change, sinon replaceState) et mémoire locale à jour. */
+function synchroniser({ push = false } = {}) {
+  const query = ecrireUrl(etat);
+  if (query !== location.search) history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + query + location.hash);
+  memoire.ecrire(etat.slug);
+  parMap = memoriser(parMap, etat.slug, { camp: etat.camp, site: etat.site });
+  memoireEtat.ecrire(JSON.stringify(parMap));
+}
+
+/** Charge les plans de l'onglet Plan (différés tant qu'il est caché). */
+function chargerPlans() {
+  toolRoot.querySelectorAll('img.plan-img[data-src]').forEach(img => {
+    img.loading = img.closest('[hidden]') ? 'lazy' : 'eager'; // étages cachés : chargés à l'ouverture
+    img.src = img.dataset.src; img.removeAttribute('data-src');
+  });
+}
+
+/** Précharge le visuel d'une map (survol, focus ou toucher de sa vignette), une seule fois. */
+const prechargees = new Map();
+function prechargerHero(slug) {
+  const src = mapDe(slug)?.visuel;
+  if (!src || prechargees.has(src) || slug === etat.slug) return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = src;
+  prechargees.set(src, img);
+}
+
+/** Copie dans `etat` les seuls champs de navigation d'un état résolu. */
+function appliquer({ slug, camp, site, vue, stack }) {
+  Object.assign(etat, { slug, camp, site, vue, stack });
+}
 
 function bindTool() {
-  tabGroup([...toolRoot.querySelectorAll('.vue-tab[role="tab"]')], i => { etat.vue = i === 1 ? 'plan' : 'compos'; });
-
-  // Compos : variantes Défense / Attaque (aria-pressed) et bombsites (onglets).
-  const ctrl = toolRoot.querySelector('.compos-controles');
-  const card = toolRoot.querySelector('.comp-card');
-  const panels = [...toolRoot.querySelectorAll('.site-panel')];
-  const montrerCamp = () => {
-    if (ctrl) ctrl.dataset.camp = etat.camp;
-    if (card) card.dataset.camp = etat.camp;
-    toolRoot.querySelectorAll('.variante').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.camp === etat.camp)));
-    panels.forEach(p => p.querySelectorAll('.compo, .compo-absente').forEach(c => { c.hidden = c.dataset.camp !== etat.camp; }));
-    toolRoot.querySelectorAll('.ban-bloc').forEach(b => { b.hidden = b.dataset.camp !== etat.camp; });
-  };
-  toolRoot.querySelectorAll('.variante').forEach(b => b.addEventListener('click', () => { etat.camp = b.dataset.camp; montrerCamp(); }));
-  tabGroup([...toolRoot.querySelectorAll('.site-tab')], i => { etat.site = i; });
+  tabGroup([...toolRoot.querySelectorAll('.vue-tab[role="tab"]')], i => {
+    etat.vue = i === 1 ? 'plan' : 'compos';
+    if (etat.vue === 'plan') { actions.etage?.(); chargerPlans(); }
+    synchroniser();
+  });
+  bindCompos();
 
   // Plan : étages (onglets) et liste des bombsites qui ouvre l'étage concerné.
   const etages = [...toolRoot.querySelectorAll('.etage-btn')];
@@ -69,44 +111,181 @@ function bindTool() {
   toolRoot.querySelectorAll('.plan-site').forEach(b => b.addEventListener('click', () => choisirEtage(Number(b.dataset.etage))));
   const sel = etages.findIndex(t => t.getAttribute('aria-selected') === 'true');
   if (sel >= 0) toolRoot.querySelectorAll('.plan-site').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.etage) === sel)));
+  // Bombsite choisi dans la barre → son étage sur le plan.
+  actions.etage = () => {
+    const nom = ctrlRoot.querySelectorAll('.site-tab .site-nom')[etat.site]?.textContent;
+    const b = [...toolRoot.querySelectorAll('.plan-site')].find(x => x.querySelector('.site-nom')?.textContent === nom);
+    if (b) choisirEtage(Number(b.dataset.etage));
+  };
 }
 
-/** Affiche une map (sans recharger) et met à jour l'URL, la mémoire, le sélecteur et le titre. */
-function afficher(slug, { annoncer = false, notice = '' } = {}) {
-  const map = maps.find(m => m.slug === slug);
+/** Taille du groupe : redessine l'onglet Compos (même camp, même bombsite), mémorise le choix
+ *  pour toutes les maps et rend le focus au bouton choisi. */
+function choisirStack(k) {
+  etat.stack = Number(k);
+  memoireStack.ecrire(String(etat.stack));
+  const map = mapDe(etat.slug);
+  const panel = document.getElementById('panel-compos');
+  if (!map || !panel) return;
+  panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false });
+  bindCompos();
+  synchroniser();
+  panel.querySelector(`.stack-btn[data-stack="${etat.stack}"]`)?.focus();
+  if (statut) statut.textContent = etat.stack === 5 ? 'Compo complète affichée' : `Vos ${etat.stack} picks affichés`;
+}
+
+/** Variantes Défense / Attaque (aria-pressed) et bombsites (onglets) de la barre, liés aux panneaux. */
+function bindCompos() {
+  const ctrl = ctrlRoot.querySelector('.compos-controles');
+  const card = toolRoot.querySelector('.comp-card');
+  const panels = [...toolRoot.querySelectorAll('.site-panel')];
+  const montrerCamp = () => {
+    if (ctrl) ctrl.dataset.camp = etat.camp;
+    if (card) card.dataset.camp = etat.camp;
+    ctrlRoot.querySelectorAll('.variante').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.camp === etat.camp)));
+    panels.forEach(p => p.querySelectorAll('.compo, .compo-absente').forEach(c => { c.hidden = c.dataset.camp !== etat.camp; }));
+    toolRoot.querySelectorAll('.ban-bloc').forEach(b => { b.hidden = b.dataset.camp !== etat.camp; });
+  };
+  const variantes = [...ctrlRoot.querySelectorAll('.variante')];
+  actions.camp = camp => {
+    if (!variantes.some(b => b.dataset.camp === camp)) return false;
+    etat.camp = camp; montrerCamp(); synchroniser(); return true;
+  };
+  variantes.forEach(b => { b.onclick = () => actions.camp(b.dataset.camp); });
+  const tabs = [...ctrlRoot.querySelectorAll('.site-tab')];
+  // Les onglets de la barre survivent au changement de taille de groupe : on ne les relie qu'une fois.
+  if (!ctrlRoot.dataset.lie) {
+    ctrlRoot.dataset.lie = '1';
+    const choisirSite = tabGroup(tabs, i => {
+      etat.site = i;
+      if (etat.vue === 'plan') actions.etage?.();
+      synchroniser();
+    });
+    actions.site = i => { if (i < 0 || i >= tabs.length) return false; choisirSite(i); return true; };
+  } else {
+    // Nouveau panneau Compos : on rattache la visibilité des panneaux au bombsite actif.
+    panels.forEach((p, i) => { p.hidden = i !== etat.site; });
+  }
+  toolRoot.querySelectorAll('.stack-btn').forEach(b => b.addEventListener('click', () => {
+    if (Number(b.dataset.stack) !== etat.stack) choisirStack(b.dataset.stack);
+  }));
+}
+
+/** Affiche l'état courant (sans recharger) : barre, outil, titre, sélecteur. */
+function afficher({ annoncer = false, notice = '', push = false } = {}) {
+  const map = mapDe(etat.slug);
   if (!map) return;
-  if (etat.slug !== slug) etat.site = 0;
-  etat.slug = slug;
+  const valide = etatCompos(map, etat);
+  etat.camp = valide.camp; etat.site = valide.site;
+  ctrlRoot.innerHTML = renderControles(map, etat);
+  delete ctrlRoot.dataset.lie;
   toolRoot.innerHTML = (notice ? `<p class="notice">${escapeHtml(notice)}</p>` : '')
-    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site });
+    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false });
   bindTool();
+  if (etat.vue === 'plan') actions.etage?.();
   document.title = `${map.nom} — OLYCITY R6`;
-  memoire.ecrire(slug);
-  const url = new URL(location.href);
-  url.searchParams.set('m', slug);
-  history.replaceState(null, '', url.pathname + url.search + url.hash);
+  synchroniser({ push });
   pickerRoot.querySelectorAll('.map-chip').forEach(a => {
-    if (a.dataset.slug === slug) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    if (a.dataset.slug === etat.slug) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
   const chip = pickerRoot.querySelector('.map-chip[aria-current="true"]');
-  chip?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduit.matches ? 'auto' : 'smooth' });
+  const liste = pickerRoot.querySelector('.map-picker-liste');
+  // Centre la vignette active dans la bande (mobile) sans faire défiler la page.
+  if (chip && liste && liste.scrollWidth > liste.clientWidth) {
+    liste.scrollTo({ left: chip.offsetLeft - (liste.clientWidth - chip.offsetWidth) / 2, behavior: reduit.matches ? 'auto' : 'smooth' });
+  }
   if (annoncer && statut) statut.textContent = `${map.nom} affichée`;
 }
+
+/** Change de map : camp et bombsite retenus pour cette map, sinon camp courant et 1er bombsite. */
+function allerA(slug, { annoncer = true } = {}) {
+  if (!mapDe(slug)) return;
+  if (slug === etat.slug) return;
+  appliquer({ ...resoudreEtat({ maps, url: { slug }, memoire: parMap, courant: etat }), stack: etat.stack });
+  afficher({ annoncer, push: true });
+}
+
+/* ── Recherche de map ── */
+function filtrer() {
+  const trouves = filtrerMaps(maps, champ.value);
+  pickerRoot.querySelectorAll('.map-picker-liste > li').forEach(li => {
+    const slug = li.querySelector('.map-chip')?.dataset.slug;
+    li.hidden = !trouves.includes(slug);
+    li.querySelector('.map-chip')?.classList.toggle('premier', Boolean(champ.value.trim()) && slug === trouves[0]);
+  });
+  return trouves;
+}
+function ouvrirRecherche() {
+  pickerZone.classList.add('cherche');
+  boutonRecherche.setAttribute('aria-expanded', 'true');
+  champ.focus(); champ.select();
+}
+function fermerRecherche({ rendreFocus = false } = {}) {
+  champ.value = ''; filtrer();
+  pickerZone.classList.remove('cherche');
+  boutonRecherche.setAttribute('aria-expanded', 'false');
+  if (rendreFocus) boutonRecherche.offsetParent ? boutonRecherche.focus() : champ.blur();
+}
+boutonRecherche.addEventListener('click', () => (pickerZone.classList.contains('cherche') ? fermerRecherche() : ouvrirRecherche()));
+champ.addEventListener('input', filtrer);
+champ.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter') {
+    ev.preventDefault();
+    const [premier] = filtrer();
+    if (premier) { fermerRecherche(); champ.blur(); allerA(premier); }
+  } else if (ev.key === 'Escape') {
+    ev.preventDefault(); fermerRecherche({ rendreFocus: true });
+  }
+});
+// Sortie du champ vide : on referme après le tap éventuel sur une vignette (la bande ne bouge pas sous le doigt).
+champ.addEventListener('blur', () => setTimeout(() => {
+  if (document.activeElement !== champ && !champ.value.trim()) fermerRecherche();
+}, 300));
+
+/* ── Raccourcis clavier ── */
+document.addEventListener('keydown', ev => {
+  if (ev.defaultPrevented || !etat.slug) return;
+  const action = raccourci(ev, decrireCible(document.activeElement));
+  if (!action) return;
+  let fait = true;
+  if (action.type === 'recherche') ouvrirRecherche();
+  else if (action.type === 'map') allerA(voisine(maps, etat.slug, action.delta));
+  else if (action.type === 'camp') fait = actions.camp?.(action.camp) ?? false;
+  else if (action.type === 'site') fait = actions.site?.(action.index) ?? false;
+  if (fait) ev.preventDefault();
+});
+
+/* ── Historique : Retour / Avancer ── */
+addEventListener('popstate', () => {
+  const url = lireUrl(location.search, maps);
+  appliquer(resoudreEtat({ maps, url, derniere: etat.slug, memoire: parMap, stack: etat.stack, courant: etat }));
+  afficher({ annoncer: true });
+});
 
 try {
   [maps, operators, season] = await Promise.all([
     loadJson('data/maps.json'), loadJson('data/operators.json'), loadJson('data/season.json')]);
-  const demande = new URLSearchParams(location.search).get('m');
-  const { slug, inconnue } = choisirMap(maps, demande, memoire.lire());
-  pickerRoot.innerHTML = renderMapPicker(maps, slug);
+  const url = lireUrl(location.search, maps);
+  const depart = resoudreEtat({ maps, url, derniere: memoire.lire(), memoire: parMap, stack: memoireStack.lire() });
+  const { inconnue } = depart;
+  appliquer(depart);
+  pickerRoot.innerHTML = renderMapPicker(maps, etat.slug);
   pickerRoot.addEventListener('click', ev => {
     const a = ev.target.closest('.map-chip');
     if (!a || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault();
-    afficher(a.dataset.slug, { annoncer: true });
+    if (champ.value) fermerRecherche();
+    allerA(a.dataset.slug);
   });
-  const nom = maps.find(m => m.slug === slug)?.nom ?? slug;
-  afficher(slug, { notice: inconnue ? `Map inconnue : « ${demande} ». ${nom} affichée.` : '' });
-} catch {
+  for (const type of ['pointerenter', 'focusin', 'touchstart']) {
+    pickerRoot.addEventListener(type, ev => {
+      const a = ev.target.closest?.('.map-chip');
+      if (a) prechargerHero(a.dataset.slug);
+    }, { capture: type === 'pointerenter', passive: true });
+  }
+  const nom = mapDe(etat.slug)?.nom ?? etat.slug;
+  afficher({ notice: inconnue ? `Map inconnue : « ${inconnue} ». ${nom} affichée.` : '' });
+} catch (e) {
+  console.error(e);
   toolRoot.innerHTML = '<p class="a-venir">Les données n’ont pas pu être chargées. Recharge la page.</p>';
 }

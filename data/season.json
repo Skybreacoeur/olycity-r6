@@ -3,20 +3,20 @@
   "nom": "Operation Vital Signal",
   "sortie": "2026-12-01",
   "nouvelAgent": false,
-  "source": "Ubisoft, page officielle Operation Vital Signal",
+  "source": "Ubisoft, Vital Signal",
   "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
   "lu": "2026-12-08",
   "changements": [
     { "id": "doc", "titre": "Doc remasterisé", "texte": "Le Stim Pistol est remplacé par l'E-Heal Monitor : soin dans la durée ou relève à distance d'un allié, un seul actif à la fois ; Doc peut aussi s'en servir sur lui. Armes : MP5, P90, SG-CQB / P9, LFP586, Bailiff 410 ; gadgets : caméra pare-balles, barbelés." },
     { "id": "mbz-19", "titre": "Nouveau SMG MBZ-19", "texte": "750 coups/min, chargeur de 64, 33 dégâts. Ajouté à Warden, Thunderbird et Jäger." },
-    { "id": "thunderbird", "titre": "Thunderbird, Kóna Station", "texte": "4 stations (au lieu de 3), recharge de 10 s (au lieu de 15). Cible les alliés touchés par un statut, retire étourdissement et commotion, protège 1,5 s des statuts, retire l'étourdissement avant de soigner." },
+    { "id": "thunderbird", "titre": "Thunderbird, Kóna Station", "texte": "4 stations (au lieu de 3), recharge de 10 s (au lieu de 15). Retire étourdissement et commotion, puis protège 1,5 s des statuts." },
     { "id": "shotguns", "titre": "Fusils à pompe", "texte": "ACS12 : 45 dégâts (au lieu de 69), chargeur de 20 (au lieu de 30), 6 chargeurs (au lieu de 4). TCSG12 : 50 dégâts (au lieu de 75)." },
     { "id": "bank", "titre": "Banque", "texte": "Nouvelle entrée attaquants avec du couvert près du spawn Alley Access. Yacht, Favela et Tour modernisées (visuel, destructibilité)." },
     { "id": "classe", "titre": "Classé", "texte": "Deux files, Solo/Duo et Flex, avec rangs séparés. Groupes de 4 interdits en classé. Niveau requis 30 (au lieu de 50)." }
   ],
   "bans": {
     "atk": {
-      "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
+      "source": "Ubisoft, Designer's Notes",
       "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
       "periode": "Y11S3.1 · classé PC Platine+",
       "taux": [
@@ -33,7 +33,7 @@
       ]
     },
     "def": {
-      "source": "Ubisoft, Designer's Notes Y11S3 mi-saison",
+      "source": "Ubisoft, Designer's Notes",
       "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
       "periode": "Y11S3.1 · classé PC Platine+",
       "taux": [

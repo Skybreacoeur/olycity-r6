@@ -11,7 +11,7 @@
 .filtre[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
 .filtre[data-camp="def"][aria-pressed="true"] { background: var(--def); border-color: var(--def); }
 .filtre[data-camp="atk"][aria-pressed="true"] { background: var(--atk); border-color: var(--atk); color: var(--on-color); }
-.outil-aide { margin: 0; font-size: 0.75rem; color: var(--ink-faint); }
+
 
 .table-zone { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
 .outil-table { width: 100%; border-collapse: collapse; }
@@ -52,7 +52,7 @@ th[aria-sort] .tri { color: var(--red); }
   .col-ban { width: auto; }
 }
 @media (max-width: 40rem) {
-  .outil-aide { display: none; }
+
   .filtres { width: 100%; }
   .filtre { flex: 1; padding: 0 var(--space-3); }
   .outil-table thead th { top: 0; }

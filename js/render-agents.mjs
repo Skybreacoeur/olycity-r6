@@ -93,13 +93,12 @@ export function renderAgents(operators, season, maps, { tri = 'ban', camp = 'tou
       <td class="col-maps">${mapsTxt || '<span class="vide">—</span>'}</td></tr>`;
   }).join('');
   const filtres = FILTRES.map(c => `<button type="button" class="filtre" data-camp="${c}" aria-pressed="${c === f}">${c === 'tous' ? 'Tous' : CAMP_LABEL[c]}</button>`).join('');
-  return `<header class="page-tete"><h1>Agents</h1><p class="page-sous">${esc(season?.saison ?? '')} · ${rows.length} agents cités par les bans officiels ou nos compos</p></header>
-    <div class="outil-barre"><div class="filtres" role="group" aria-label="Camp">${filtres}</div>
-      <p class="outil-aide">Trier : clique sur un en-tête de colonne.</p></div>
+  return `<header class="page-tete"><h1>Agents</h1><p class="page-sous">${esc(season?.saison ?? '')} · ${rows.length} agents</p></header>
+    <div class="outil-barre"><div class="filtres" role="group" aria-label="Camp">${filtres}</div></div>
     <div class="table-zone"><table class="outil-table">
       <caption class="sr-only">Agents : taux de ban officiel, nombre de compos OLYCITY où l'agent est titulaire, maps concernées</caption>
       <thead><tr>${th('nom', 'Agent', 'col-agent')}${th('ban', 'Ban %', 'col-ban')}${th('compos', 'Compos', 'col-compos')}<th scope="col" class="col-maps">Maps</th></tr></thead>
       <tbody>${corps}</tbody></table></div>
     <div class="sources"><p class="prov"><strong>Ban %</strong> : ${provBans(season)} (saison précédente).</p>
-      <p class="prov"><strong>Compos</strong> : nombre de nos compos où l'agent est titulaire. <span class="tag-olycity">Choix OLYCITY d'après nos compos</span></p></div>`;
+      <p class="prov"><strong>Compos</strong> : nos compos où l'agent est titulaire. <span class="tag-olycity">Choix OLYCITY</span></p></div>`;
 }

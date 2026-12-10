@@ -49,6 +49,7 @@ const agent = (id, alt) => ({ id, poste: 'p', alt: [alt] });
 const goodDef = () => ({
   site: 'S', origine: 'OLYCITY',
   agents: [agent('d1', 'd6'), agent('d2', 'd6'), agent('d3', 'd6'), agent('d4', 'd6'), agent('d5', 'd1')],
+  priorite: ['d3', 'd1', 'd2', 'd5', 'd4'], randoms: 'Si un random a déjà d3, prends d6.',
 });
 const mini = compo => [{
   slug: 'x', nom: 'X', nomEn: 'X', pro: false, etages: [], equilibre: null, sites: [],
@@ -65,6 +66,38 @@ test('chaque compo a 5 agents distincts du bon camp, chacun avec une alternative
   assert.ok(validateMaps(mini(noAlt), ops).length > 0, 'sans alternative');
   const noSrc = goodDef(); delete noSrc.origine;
   assert.ok(validateMaps(mini(noSrc), ops).length > 0, 'sans origine ni source');
+});
+
+test('priorite : permutation exacte des 5 titulaires ; randoms non vide ; choix OLYCITY', () => {
+  assert.deepEqual(validateMaps(mini(goodDef()), ops), []);
+  const cas = {
+    'sans priorite': c => { delete c.priorite; },
+    '4 ids': c => { c.priorite.pop(); },
+    '6 ids': c => { c.priorite.push('d6'); },
+    'doublon': c => { c.priorite[1] = 'd3'; },
+    'remplaçant au lieu d’un titulaire': c => { c.priorite[4] = 'd6'; },
+    'randoms vide': c => { c.randoms = '  '; },
+    'sans randoms': c => { delete c.randoms; },
+    'origine non OLYCITY': c => { c.origine = 'Gemi'; },
+  };
+  for (const [nom, casser] of Object.entries(cas)) {
+    const c = goodDef(); casser(c);
+    assert.ok(validateMaps(mini(c), ops).some(e => /priorite|randoms/.test(e)), nom);
+  }
+});
+
+test('données : chaque compo a sa priorite et sa phrase randoms ; défense = anti-brèche d’abord, attaque = ouverture d’abord', () => {
+  let n = 0;
+  for (const m of maps) for (const camp of ['def', 'atk']) for (const c of m.compos[camp]) {
+    n++;
+    const poste = id => c.agents.find(a => a.id === id).poste;
+    const premier = camp === 'def' ? 'Anti-brèche' : 'Ouverture';
+    if (c.agents.some(a => a.poste === premier)) assert.equal(poste(c.priorite[0]), premier, `${m.slug} ${camp} ${c.site}`);
+    if (camp === 'atk' && c.agents.some(a => a.poste === 'Soutien brèche')) assert.equal(poste(c.priorite[1]), 'Soutien brèche', `${m.slug} ${c.site}`);
+    assert.match(c.randoms, /^Si un random a déjà /, `${m.slug} ${camp} ${c.site}`);
+    assert.ok(!/—/.test(c.randoms));
+  }
+  assert.equal(n, 96);
 });
 
 test('tout chiffre a sa source, son url et sa période', () => {
@@ -122,7 +155,8 @@ test('les maps avec données Gemi ont équilibre et compos dans les deux camps',
     for (const c of [...m.compos.def, ...m.compos.atk]) assert.ok(noms.has(c.site), `${slug} : site ${c.site}`);
     assert.ok(m.bans.atk.length === 3 && m.bans.def.length === 3, `${slug} : 3 bans par camp`);
     assert.equal(m.bans.origine, 'OLYCITY', `${slug} : bans choisis par OLYCITY`);
-    assert.ok(m.notes.length >= 2 && m.notes.length <= 4, `${slug} : notes`);
+    assert.ok(m.notes.length >= 1 && m.notes.length <= 3, `${slug} : notes courtes (1 à 3)`);
+    assert.ok(m.notes.some(n => /R6S Gemi Tactics/.test(n.texte)), `${slug} : source des compos dite`);
   }
   // Canal, Outback, Casino Calypso : pas de Gemi (« Coming Soon ») → compos d'autres sources ou choix
   // OLYCITY (passe maps3, 2026-12-09), une compo par bombsite et par camp, confiance dite dans les notes.
@@ -153,8 +187,8 @@ test('une note avec un pourcentage porte source, url et période', () => {
   for (const map of maps) for (const n of map.notes) {
     if (/\d\s*%/.test(n.texte)) assert.ok(n.source && n.url && n.periode, `${map.slug} : ${n.texte}`);
   }
-  const mira = maps.flatMap(x => x.notes).filter(n => n.texte.includes('89 %'));
-  assert.ok(mira.length && mira.every(n => n.texte.includes('Y11S3.1')), 'Mira 89 % daté Y11S3.1');
+  // Les taux de ban sont affichés dans le bloc BANS (sourcés) : plus de note qui les répète.
+  assert.ok(!maps.flatMap(x => x.notes).some(n => /89 %|50 %/.test(n.texte)), 'pas de taux de ban répété en note');
 });
 
 test('les remplaçants de Mira sont des ancres (Maestro, Doc, Warden)', () => {
@@ -188,7 +222,8 @@ test('bans Siege X : on bannit le camp adverse, donc un ban peut viser un agent 
 test('agents très bannis (Mira, Solid Snake, Kaid, Ace) : 2 remplaçants ; remplaçants distincts', () => {
   assert.deepEqual([...TRES_BANNIS].sort(), ['ace', 'kaid', 'mira', 'solidsnake']);
   const tres = { site: 'S', origine: 'OLYCITY', agents: [
-    { id: 'mira', poste: 'Ancre', alt: ['maestro'] }, agent('d2', 'd6'), agent('d3', 'd6'), agent('d4', 'd6'), agent('d5', 'd1')] };
+    { id: 'mira', poste: 'Ancre', alt: ['maestro'] }, agent('d2', 'd6'), agent('d3', 'd6'), agent('d4', 'd6'), agent('d5', 'd1')],
+    priorite: ['mira', 'd2', 'd3', 'd4', 'd5'], randoms: 'Si un random a déjà Mira, prends Maestro.' };
   const opsMira = [...ops, { id: 'mira', nom: 'Mira', camp: 'def', role: 'r' }, { id: 'maestro', nom: 'Maestro', camp: 'def', role: 'r' }, { id: 'doc', nom: 'Doc', camp: 'def', role: 'r' }];
   assert.ok(validateMaps(mini(tres), opsMira).some(e => e.includes('2 remplaçants')), 'Mira avec 1 seul remplaçant');
   tres.agents[0].alt = ['maestro', 'doc'];
@@ -207,21 +242,22 @@ test('notes : plus aucune trace de l’ancienne règle « on ne bannit pas nos t
   }
 });
 
-test('étages des bombsites conformes à R6S Gemi Tactics (1F = rdc, 2F = 1, 3F = 2, Basement = ss)', () => {
-  // Étage relevé chez Gemi (gemi-maps.jsonl, 2026-12-09), converti avec la table du registre.
+test('étages des bombsites conformes à R6S Gemi Tactics recoupé avec Fandom et SiegeGG (1F = rdc, 2F = 1, 3F = 2, Basement = ss)', () => {
+  // Étage relevé chez Gemi (gemi-maps.jsonl, 2026-12-09), converti avec la table du registre ;
+  // noms et étage de Border Ventilation corrigés d'après le recoupement Fandom / SiegeGG (sites-check.md, 2026-12-10).
   const ATTENDU = {
-    bank: { 'Bureau du PDG / Salon de direction': '1', 'Salle du personnel / Guichets': 'rdc', 'Casiers / Vidéosurveillance': 'ss' },
-    border: { 'Armurerie / Casiers': '1', 'Ventilation / Atelier': '1', 'Toilettes / Guichets': 'rdc' },
-    chalet: { 'Chambre principale / Piano': '1', 'Bar / Salle de jeux': 'rdc', 'Motoneiges / Cave à vin': 'ss' },
+    bank: { 'Bureau du PDG / Salon de direction': '1', 'Espace ouvert / Salle du personnel': 'rdc', 'Casiers / Vidéosurveillance': 'ss' },
+    border: { "Casiers de l'armurerie / Archives": '1', 'Ventilation / Atelier': 'rdc', 'Toilettes / Guichets': 'rdc' },
+    chalet: { 'Chambre principale / Bureau': '1', 'Bar / Salle de jeux': 'rdc', 'Motoneiges / Cave à vin': 'ss' },
     clubhouse: { 'Chambre / Salle de sport': '1', "Vidéosurveillance / Salle de l'argent": '1', 'Armurerie / Église': 'ss' },
     coastline: { 'Narguilé / Billard': '1', 'Penthouse / Cinéma': '1', 'Cuisine / Service': 'rdc' },
     consulate: { 'Salle de réunion / Bureau du consul': '1', 'Hall / Piano': 'rdc', 'Garage / Cafétéria': 'ss' },
-    fortress: { 'Commandant / Hammam': '1', 'Dortoir / Briefing': '1', 'Cuisine / Cafétéria': 'rdc' },
+    fortress: { 'Bureau du commandant / Salle de bains': '1', 'Dortoir / Briefing': '1', 'Cuisine / Cafétéria': 'rdc' },
     kafe: { 'Bar / Salon cocktail': '2', 'Cheminée / Salle de lecture': '1', 'Service / Cuisine': 'rdc' },
     lair: { 'Contrôle principal / Salle R6': '1', 'Dortoir / Briefing': 'rdc', 'Décontamination / Sécurité': 'ss' },
-    nighthavenlabs: { 'Commandement / Serveurs': '1', 'Cuisine / Cafétéria': 'rdc', 'Assembly / Tank': 'ss' },
+    nighthavenlabs: { 'Commandement / Serveurs': '1', 'Cuisine / Cafétéria': 'rdc', 'Assemblage / Cuve': 'ss' },
     oregon: { 'Dortoirs / Chambre des enfants': '1', 'Cuisine / Salle à manger': 'rdc', 'Buanderie / Réserve': 'ss' },
-    villa: { 'Aviateur / Salle de jeux': '1', 'Trophées / Statues': '1', "Atelier d'art / Ancien bureau": 'ss' },
+    villa: { 'Aviateur / Salle de jeux': '1', 'Trophées / Statues': '1', "Réserve d'art / Ancien bureau": 'ss' },
   };
   for (const [slug, sites] of Object.entries(ATTENDU)) {
     const m = maps.find(x => x.slug === slug);

@@ -3,7 +3,7 @@ import { escapeHtml as esc, safeUrl } from './html.mjs';
 import { badge, findOp } from './badge.mjs';
 
 /** Période des chiffres de changements de saison. */
-export const PERIODE_CHANGES = 'Y11S4, page officielle du 1er décembre 2026';
+export const PERIODE_CHANGES = 'Y11S4';
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 /** Type affiché pour les changements qui ne sont ni un agent ni une map. */
 const TYPES = { 'mbz-19': 'Arme', shotguns: 'Armes', classe: 'Classé' };
@@ -37,5 +37,5 @@ export function renderPatch(season, operators = [], maps = []) {
   return `<header class="page-tete"><h1>Patch ${esc(season?.saison)}</h1>
       <p class="page-sous">${esc(season?.nom)} · sortie le <time datetime="${esc(season?.sortie)}">${dateFr(season?.sortie)}</time>${season?.nouvelAgent ? '' : ' · pas de nouvel agent'}</p></header>
     <ul class="changes-liste">${lignes}</ul>
-    <p class="prov patch-prov">Source : <span class="src">${src}</span> <span class="periode">· ${esc(PERIODE_CHANGES)}</span>. Taux de ban : <a href="agents.html">page Agents</a>.</p>`;
+    <p class="prov patch-prov"><span class="src">${src}</span> <span class="periode">· ${esc(PERIODE_CHANGES)}</span></p>`;
 }
