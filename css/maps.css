@@ -227,7 +227,9 @@ kbd {
 .conseil-label { flex: none; font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
 .conseil-liste { flex: 1 1 100%; display: grid; gap: var(--space-1); margin: 0; padding: 0 0 0 1.1em; }
 .conseil-liste li::marker { color: var(--red); }
-.compo[data-stack="2"] > .conseil, .compo[data-stack="3"] > .conseil { grid-column: 1 / -1; grid-row: 4; }
+.conseils { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+.conseils > .conseil { margin: 0; }
+.compo[data-stack="2"] > .conseils, .compo[data-stack="3"] > .conseils { grid-column: 1 / -1; grid-row: 4; }
 .reste-label { display: block; margin-bottom: var(--space-2); font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); }
 .reste-liste { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
 .reste-op { display: inline-flex; align-items: center; gap: 6px; font: 600 0.8125rem var(--font-title); color: var(--ink-dim); }

@@ -478,3 +478,12 @@ test('défense : ligne Mute/Ace seulement quand Mute est dans nos picks', async 
   assert.doesNotMatch(renderCompo({ ...compo, agents: [{ id: 'kaid' }], priorite: ['kaid'] }, 'def', ops, '', { stack: 5 }), /bannissez Ace/);
   assert.doesNotMatch(renderCompo(compo, 'atk', ops, '', { stack: 5 }), /bannissez Ace/);
 });
+
+test('défense : ligne Mute et « Le round » dans un seul bloc .conseils (pas de superposition)', async () => {
+  const { renderCompo } = await import('../js/render-map.mjs');
+  const ops = [{ id: 'mute', nom: 'Mute', camp: 'def' }, { id: 'kaid', nom: 'Kaid', camp: 'def' }];
+  const compo = { site: 'X', agents: [{ id: 'mute' }, { id: 'kaid' }], priorite: ['mute', 'kaid'], conseils: { '2': 'Mute tient la trappe.' } };
+  const html = renderCompo(compo, 'def', ops, '', { stack: 2 });
+  assert.equal((html.match(/class="conseils"/g) || []).length, 1);
+  assert.match(html, /class="conseils"><p class="conseil conseil-mute">.*<div class="conseil">/s);
+});

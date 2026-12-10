@@ -125,11 +125,13 @@ export function renderCompo(compo, camp, operators, etage, { hidden = false, sit
     suite = `<div class="reste"><span class="reste-label">Les randoms complètent</span><ul class="reste-liste">${reste}</ul></div>`;
   }
   // Mute ne bloque pas la SELMA d'Ace (Designer's Notes Y10S4) : si on le joue, Ace doit être banni.
+  let notes = '';
   if (camp === 'def' && nos.some(a => a?.id === 'mute')) {
-    suite += `<p class="conseil conseil-mute"><strong class="conseil-label">Mute</strong> Il ne bloque pas Ace : bannissez Ace au 1er round, le ban tient jusqu'au changement de côté. Sinon, Bandit ou Kaid.</p>`;
+    notes += `<p class="conseil conseil-mute"><strong class="conseil-label">Mute</strong> Il ne bloque pas Ace : bannissez Ace au 1er round, le ban tient jusqu'au changement de côté. Sinon, Bandit ou Kaid.</p>`;
   }
   const lignes = conseilsCumules(compo.conseils, reduit ? n : 5);
-  if (lignes.length) suite += `<div class="conseil"><strong class="conseil-label">Le round</strong><ul class="conseil-liste">${lignes.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
+  if (lignes.length) notes += `<div class="conseil"><strong class="conseil-label">Le round</strong><ul class="conseil-liste">${lignes.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
+  if (notes) suite += `<div class="conseils">${notes}</div>`;
   const prov = provenance(compo, { olycity: false });
   return `<article class="compo" data-camp="${esc(camp)}" data-stack="${reduit ? n : 5}"${site !== undefined ? ` data-site="${esc(site)}"` : ''}${hidden ? ' hidden' : ''}>
     <p class="compo-titre"><span class="compo-camp">${CAMP_LABEL[camp] ?? esc(camp)}</span> <span class="compo-lieu">${etage ? `<span class="compo-etage">${esc(etage)}</span> ` : ''}${esc(compo.site)}</span>${prov ? ` ${prov}` : ''}</p>
