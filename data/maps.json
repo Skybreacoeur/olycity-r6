@@ -250,11 +250,11 @@
               ]
             },
             {
-              "id": "glaz",
-              "poste": "Flex",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "nomad",
-                "gridlock"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -284,15 +284,15 @@
           ],
           "priorite": [
             "ace",
-            "hibana",
+            "thatcher",
             "zofia",
-            "osa",
-            "glaz"
+            "hibana",
+            "osa"
           ],
           "conseils": {
-            "2": "Ace ouvre le mur de CEO depuis l'escalier Skylight 2F, plant dans CEO contre ce mur. Hibana prend le contrôle du Lobby.",
+            "2": "Ace ouvre le mur de CEO depuis l'escalier Skylight 2F, plant dans CEO contre ce mur. Thatcher coupe Bandit/Kaid sur ce mur juste avant.",
             "3": "Zofia entre par la salle sud du 2F et pousse le couloir pendant l'ouverture d'Ace.",
-            "5": "Osa pousse Skylight 2F puis CEO. Glaz arrive par l'escalier Skylight et tient CEO."
+            "5": "Hibana prend le contrôle du Lobby. Osa pousse Skylight 2F puis CEO."
           },
           "origine": "OLYCITY"
         },
