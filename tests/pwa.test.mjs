@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync, mkdtempSync, cpSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { empreinte, versionActuelle, fichiersPrecache } from '../scripts/sw-version.mjs';
 
 const root = new URL('../', import.meta.url);
 const lire = f => readFileSync(new URL(f, root), 'utf8');
@@ -23,7 +27,7 @@ test('manifeste : OLYCITY R6, noir, chemins relatifs (GitHub Pages /olycity-r6/)
 
 test('service worker : cache versionné, pré-cache de fichiers existants (coquille + données), anciens caches supprimés', () => {
   const sw = lire('sw.js');
-  assert.match(sw, /const VERSION = '[\w.-]+';/);
+  assert.match(sw, /const VERSION = '[0-9a-f]{12}';/);
   assert.match(sw, /const CACHE = PREFIXE \+ VERSION;/);
   assert.match(sw, /k\.startsWith\(PREFIXE\) && k !== CACHE/);
   assert.match(sw, /skipWaiting\(\)/);
@@ -71,4 +75,43 @@ test('vignettes du sélecteur à la taille affichée : ~100 Ko au plus pour les 
   assert.equal(tailles.length, 15);
   assert.ok(tailles.reduce((a, b) => a + b, 0) <= 100 * 1024, `${tailles.reduce((a, b) => a + b, 0)} octets`);
   assert.ok(Math.max(...tailles) <= 8 * 1024);
+});
+
+test('VERSION du service worker = empreinte des fichiers pré-cachés (sinon : npm run sw-version)', () => {
+  assert.equal(versionActuelle(), empreinte(), 'sw.js pas à jour : lancer « npm run sw-version »');
+  assert.ok(fichiersPrecache(lire('sw.js')).includes('data/maps.json'));
+  assert.ok(!fichiersPrecache(lire('sw.js')).includes('./'));
+});
+
+test('empreinte : change quand un fichier pré-caché change, pas pour des fins de ligne CRLF', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'olycity-sw-'));
+  try {
+    const sw = lire('sw.js');
+    writeFileSync(join(tmp, 'sw.js'), sw);
+    for (const f of fichiersPrecache(sw)) cpSync(new URL(f, root), join(tmp, f));
+    const base = pathToFileURL(tmp + '/');
+    const v = empreinte(base);
+    assert.equal(v, empreinte(), 'même contenu, même empreinte');
+    const json = join(tmp, 'data/season.json');
+    const lf = readFileSync(json, 'utf8').replace(/\r\n/g, '\n');
+    writeFileSync(json, lf);
+    assert.equal(empreinte(base), v, 'LF');
+    writeFileSync(json, lf.replace(/\n/g, '\r\n'));
+    assert.equal(empreinte(base), v, 'CRLF');
+    writeFileSync(json, readFileSync(json, 'utf8') + ' ');
+    assert.notEqual(empreinte(base), v, 'contenu modifié');
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('service worker : réseau d’abord pour les pages et data/*.json (cache en secours), stale-while-revalidate pour le reste', () => {
+  const sw = lire('sw.js');
+  const reseauDabord = new Function(`${sw.match(/const reseauDabord = [^;]+;/)[0]} return reseauDabord;`)();
+  const u = p => new URL(p, 'https://x.github.io/olycity-r6/');
+  assert.equal(reseauDabord(u('index.html'), true), true);
+  assert.equal(reseauDabord(u('data/maps.json'), false), true);
+  assert.equal(reseauDabord(u('data/season.json?v=2'), false), true);
+  for (const f of ['js/render-map.mjs', 'css/maps.css', 'assets/maps/bank.webp', 'manifest.webmanifest']) assert.equal(reseauDabord(u(f), false), false, f);
+  assert.match(sw, /cache: 'no-cache'/);
+  assert.match(sw, /const enCache = await cache\.match\(cle\);\s*if \(enCache\) return enCache;/, 'hors ligne : cache en secours');
+  assert.match(sw, /if \(enCache\) \{ ev\.waitUntil\(reseau\); return enCache; \}/, 'assets : cache immédiat + mise à jour');
 });

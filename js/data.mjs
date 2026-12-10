@@ -30,6 +30,9 @@ function checkSourced(obj, where, errors, { needUrl }) {
 export const TRES_BANNIS = ['mira', 'solidsnake', 'kaid', 'ace'];
 /** Nombre maximal de bans conseillés par camp et par map (ordre de priorité). */
 export const MAX_BANS = 3;
+/** Conseils de round par taille de groupe : clés autorisées et longueur maximale. */
+export const CONSEIL_CLES = ['2', '3', '5'];
+export const CONSEIL_MAX = 160;
 
 function checkCompo(compo, camp, where, byId, errors) {
   if (!filled(compo.site)) errors.push(`${where} : site manquant`);
@@ -55,15 +58,49 @@ function checkCompo(compo, camp, where, byId, errors) {
       if (TRES_BANNIS.includes(a.id) && a.alt.length < 2) errors.push(`${where} : « ${a.id} » très banni, 2 remplaçants attendus`);
     }
   }
-  // À 2 ou 3 joueurs : ordre de pick des 5 titulaires (jugement OLYCITY) et consigne sur les randoms.
+  // À 2 ou 3 joueurs : ordre de pick des 5 titulaires (jugement OLYCITY).
   const prio = compo.priorite;
   const ids = agents.map(a => a.id);
   if (!Array.isArray(prio) || prio.length !== ids.length || new Set(prio).size !== prio.length
     || !prio.every(id => ids.includes(id))) {
     errors.push(`${where} : « priorite » doit être une permutation exacte des 5 titulaires`);
+  } else if (compo.origine !== 'OLYCITY') errors.push(`${where} : « priorite » est un choix OLYCITY (origine attendue)`);
+  // Conseils de round (facultatifs), affichés cumulés : ligne 2 (nos 2 premiers picks), ligne 3 (+ le 3e),
+  // ligne 5 (+ les 4e et 5e). Clés 2 / 3 / 5 seulement, une ligne courte chacune.
+  if (compo.conseils !== undefined) {
+    const cs = compo.conseils;
+    if (!cs || typeof cs !== 'object' || Array.isArray(cs)) errors.push(`${where} : « conseils » doit être un objet { 2, 3, 5 }`);
+    else for (const [k, v] of Object.entries(cs)) {
+      if (!CONSEIL_CLES.includes(k)) errors.push(`${where} : clé de conseil « ${k} » invalide (2, 3 ou 5)`);
+      if (typeof v !== 'string') errors.push(`${where} : conseil « ${k} » doit être une chaîne`);
+      else {
+        if (v.length > CONSEIL_MAX) errors.push(`${where} : conseil « ${k} » trop long (${v.length} > ${CONSEIL_MAX})`);
+        // Un conseil ne nomme que des agents de notre camp joués à cette taille de groupe (priorite[0..N-1]).
+        if (CONSEIL_CLES.includes(k) && Array.isArray(prio)) {
+          const permis = prio.slice(0, Number(k));
+          for (const op of byId.values()) {
+            if (op.camp === camp && !permis.includes(op.id) && nommeDans(v, op.nom)) {
+              errors.push(`${where} : conseil « ${k} » nomme ${op.nom}, hors de nos ${k} premiers picks`);
+            }
+          }
+        }
+      }
+    }
   }
-  if (!filled(compo.randoms)) errors.push(`${where} : « randoms » manquant`);
-  else if (compo.origine !== 'OLYCITY') errors.push(`${where} : « priorite » et « randoms » sont un choix OLYCITY (origine attendue)`);
+}
+
+/** Le texte nomme-t-il l'agent ? Nom complet ou dernier mot (« Snake » pour Solid Snake), mot entier, casse exacte. */
+function nommeDans(texte, nom) {
+  if (!filled(nom)) return false;
+  const formes = new Set([nom, nom.split(' ').at(-1)]);
+  return [...formes].some(f => new RegExp(`(^|[^\\p{L}\\p{N}])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(texte));
+}
+
+/** Bombsites des compos absents de la liste des bombsites de la map (sites[].nom), si elle est renseignée. */
+function sitesInconnus(m) {
+  const noms = new Set((m.sites ?? []).map(s => s.nom));
+  if (!noms.size) return [];
+  return ['atk', 'def'].flatMap(c => (m.compos?.[c] ?? []).map(co => co.site)).filter(s => filled(s) && !noms.has(s));
 }
 
 /** Renvoie la liste des erreurs (vide si les maps sont valides). */
@@ -105,6 +142,7 @@ export function validateMaps(maps, operators) {
       }
       (m.compos?.[camp] ?? []).forEach((c, i) => checkCompo(c, camp, `${where} compo ${camp} #${i + 1}`, byId, errors));
     }
+    for (const s of new Set(sitesInconnus(m))) errors.push(`${where} : compo sur « ${s} », absent des bombsites de la map`);
     (m.notes ?? []).forEach((n, i) => {
       if (!filled(n.texte)) errors.push(`${where} note #${i + 1} : texte manquant`);
       if (!filled(n.origine) && !filled(n.source)) errors.push(`${where} note #${i + 1} : ni « origine » ni « source »`);

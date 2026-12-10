@@ -41,3 +41,13 @@ test('index.html est l’outil Maps (sélecteur + outil), sans grille d’accuei
   assert.match(html, /src="js\/maps-page\.mjs"/);
   assert.doesNotMatch(html, /Choisis la map|map-grid/);
 });
+
+test('styles : raccourcis lisibles (12 px au moins), bombsites jamais tronqués sur mobile', () => {
+  const css = page('css/maps.css');
+  for (const sel of ['.raccourcis', '.raccourcis kbd']) {
+    const bloc = css.match(new RegExp(`^${sel.replace('.', '\.')} \{([^}]*)\}`, 'm'))[1];
+    const rem = Number(bloc.match(/font-size: ([\d.]+)rem/)[1]);
+    assert.ok(rem * 16 >= 12, `${sel} : ${rem * 16}px`);
+  }
+  assert.doesNotMatch(css.match(/\.site-tab \.site-nom \{[^}]*\}/g).join(''), /text-overflow: ellipsis|white-space: nowrap/);
+});

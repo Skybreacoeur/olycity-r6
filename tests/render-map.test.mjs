@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadJson } from '../js/data.mjs';
 import {
   renderMapTool, renderCompo, renderMapPicker, renderHero, renderPlan, renderCompos,
-  heroTags, stratsUrl, choisirMap, legendeEtage, STRATS_HOME, stackValide,
+  heroTags, stratsUrl, choisirMap, legendeEtage, STRATS_HOME, stackValide, conseilsCumules,
 } from '../js/render-map.mjs';
 
 const dir = fileURLToPath(new URL('../data/', import.meta.url));
@@ -191,7 +191,9 @@ test('carte de compo : titre court + « Choix OLYCITY » + sélecteur, BANS du c
 
 /* ── On est 2 · 3 · 5 ── */
 
-const bankDef1 = bank.compos.def.find(c => c.site === 'Bureau du PDG / Salon de direction');
+const bankDef1Reel = bank.compos.def.find(c => c.site === 'Bureau du PDG / Salon de direction');
+/** Même compo sans ses conseils (les tests de picks ne dépendent pas des données de conseils). */
+const { conseils: _c, ...bankDef1 } = bankDef1Reel;
 const ordreAffiche = html => [...section(html, /<ol class="picks[\s\S]*?<\/ol>/).matchAll(/class="badge badge-agent" src="assets\/agents\/(\w+)\.webp"/g)].map(x => x[1]);
 
 test('sélecteur « On est 2 · 3 · 5 » : groupe étiqueté, boutons aria-pressed, défaut 2, valeur invalide → 2', () => {
@@ -211,7 +213,7 @@ test('sélecteur « On est 2 · 3 · 5 » : groupe étiqueté, boutons aria-pres
   assert.equal((renderMapTool(bank, operators, { season, stack: 3 }).match(/data-stack="3" aria-pressed="true"/g) ?? []).length, 1);
 });
 
-test('à 2 et 3 : nos N premiers picks dans l’ordre de priorite (rang, remplaçants), ligne randoms, les autres en petit', () => {
+test('à 2 et 3 : nos N premiers picks dans l’ordre de priorite (rang, remplaçants), les autres en petit', () => {
   assert.deepEqual(bankDef1.priorite, ['bandit', 'mira', 'wamai', 'castle', 'mozzie']);
   for (const n of [2, 3]) {
     const html = renderCompo(bankDef1, 'def', operators, '1er', { stack: n });
@@ -220,20 +222,56 @@ test('à 2 et 3 : nos N premiers picks dans l’ordre de priorite (rang, rempla�
     assert.deepEqual(ordreAffiche(html), bankDef1.priorite.slice(0, n));
     assert.equal((html.match(/class="alt-label">Si banni</g) ?? []).length, n, 'remplaçants gardés');
     for (let i = 1; i <= n; i++) assert.match(html, new RegExp(`<span class="pick-rang num">${i}</span>`));
-    assert.ok(html.includes(`<p class="randoms"><strong class="randoms-label">Randoms</strong> ${bankDef1.randoms.replace(/'/g, '&#39;')}</p>`));
     const reste = section(html, /<div class="reste">[\s\S]*?<\/div>/);
     assert.match(reste, /<span class="reste-label">Les randoms complètent<\/span>/);
     assert.deepEqual([...reste.matchAll(/assets\/agents\/(\w+)\.webp" alt="([^"]+)"/g)].map(x => x[1]), bankDef1.priorite.slice(n));
-    assert.ok(html.indexOf('class="picks') < html.indexOf('class="randoms"') && html.indexOf('class="randoms"') < html.indexOf('class="reste"'));
+    assert.ok(html.indexOf('class="picks') < html.indexOf('class="reste"'));
+    assert.doesNotMatch(html, /class="randoms"|class="conseil"/, 'sans conseils : rien');
   }
 });
 
-test('à 5 : la compo complète, dans l’ordre des données, sans rang, sans ligne randoms', () => {
+test('à 5 : la compo complète, dans l’ordre des données, sans rang, sans liste des randoms', () => {
   const html = renderCompo(bankDef1, 'def', operators, '1er', { stack: 5 });
   assert.match(html, /data-stack="5"/);
   assert.deepEqual(ordreAffiche(html), bankDef1.agents.map(a => a.id));
-  assert.doesNotMatch(html, /pick-rang|class="randoms"|class="reste"|aria-label="Nos/);
+  assert.doesNotMatch(html, /pick-rang|class="conseil"|class="reste"|aria-label="Nos/);
   assert.equal(renderCompo(bankDef1, 'def', operators, '1er'), html, 'défaut de renderCompo = 5');
+});
+
+test('« Le round » : liste cumulée sous les picks (2 → ligne 2 ; 3 → 2 + 3 ; 5 → 2 + 3 + 5), échappée ; rien si tout est vide', () => {
+  const conseils = { 2: 'Duo : <Bandit> tient le mur.', 3: 'Wamai joue le couloir.', 5: 'Castle au Lounge.' };
+  const c = { ...bankDef1, conseils };
+  const liste = html => [...section(html, /<div class="conseil">[\s\S]*?<\/div>/).matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => x[1]);
+  const h2 = renderCompo(c, 'def', operators, '1er', { stack: 2 });
+  assert.ok(h2.includes('<div class="conseil"><strong class="conseil-label">Le round</strong><ul class="conseil-liste"><li>Duo : &lt;Bandit&gt; tient le mur.</li></ul></div>'));
+  assert.ok(h2.indexOf('class="picks') < h2.indexOf('class="conseil"'));
+  assert.equal((h2.match(/class="conseil"/g) ?? []).length, 1);
+  assert.match(h2, /Les randoms complètent/);
+  assert.deepEqual(liste(renderCompo(c, 'def', operators, '1er', { stack: 3 })), ['Duo : &lt;Bandit&gt; tient le mur.', 'Wamai joue le couloir.']);
+  assert.deepEqual(liste(renderCompo(c, 'def', operators, '1er', { stack: 5 })), ['Duo : &lt;Bandit&gt; tient le mur.', 'Wamai joue le couloir.', 'Castle au Lounge.']);
+  // Une ligne vide est sautée, les autres restent dans l'ordre.
+  const trou = { ...bankDef1, conseils: { 2: '', 3: 'Seulement le 3e.', 5: '  ' } };
+  assert.doesNotMatch(renderCompo(trou, 'def', operators, '1er', { stack: 2 }), /class="conseil"|Le round/, 'vide à 2 : ni boîte ni texte');
+  assert.deepEqual(liste(renderCompo(trou, 'def', operators, '1er', { stack: 5 })), ['Seulement le 3e.']);
+  assert.doesNotMatch(renderCompo({ ...bankDef1, conseils: { 2: '   ' } }, 'def', operators, '1er', { stack: 2 }), /conseil/);
+  assert.doesNotMatch(renderCompo(bankDef1, 'def', operators, '1er', { stack: 2 }), /conseil/);
+});
+
+test('conseilsCumules : lignes 2..N remplies, dans l’ordre, nettoyées', () => {
+  const cs = { 2: ' a ', 3: 'b', 5: 'c' };
+  assert.deepEqual(conseilsCumules(cs, 2), ['a']);
+  assert.deepEqual(conseilsCumules(cs, 3), ['a', 'b']);
+  assert.deepEqual(conseilsCumules(cs, 5), ['a', 'b', 'c']);
+  assert.deepEqual(conseilsCumules({ 5: 'c' }, 3), []);
+  assert.deepEqual(conseilsCumules(undefined, 5), []);
+});
+
+test('Bank Casiers attaque : les vrais conseils s’empilent à 2, 3 et 5', () => {
+  const c = bank.compos.atk.find(x => x.site === 'Casiers / Vidéosurveillance');
+  for (const [k, attendu] of [[2, 1], [3, 2], [5, 3]]) {
+    const html = renderCompo(c, 'atk', operators, 'SS', { stack: k });
+    assert.equal((section(html, /<ul class="conseil-liste">[\s\S]*?<\/ul>/).match(/<li>/g) ?? []).length, attendu, `stack ${k}`);
+  }
 });
 
 test('compo sans priorite valide : repli sur la compo complète même à 2', () => {
@@ -244,11 +282,14 @@ test('compo sans priorite valide : repli sur la compo complète même à 2', () 
   }
 });
 
-test('à 2 / 3 / 5 sur les 15 maps : chaque compo rend ses N premiers picks, toujours avec sa ligne randoms', () => {
+test('à 2 / 3 / 5 sur les 15 maps : chaque compo rend ses N premiers picks, la liste des randoms à 2 / 3, plus de ligne randoms', () => {
   for (const m of real) for (const camp of ['def', 'atk']) for (const c of m.compos[camp]) for (const n of [2, 3, 5]) {
     const html = renderCompo(c, camp, operators, undefined, { stack: n });
     assert.deepEqual(ordreAffiche(html), n === 5 ? c.agents.map(a => a.id) : c.priorite.slice(0, n), `${m.slug} ${camp} ${c.site} ${n}`);
-    assert.equal(/class="randoms"/.test(html), n < 5);
+    assert.equal(/class="reste"/.test(html), n < 5);
+    assert.doesNotMatch(html, /class="randoms"/);
+    assert.equal(/class="conseil"/.test(html), conseilsCumules(c.conseils, n).length > 0);
+    assert.equal((section(html, /<ul class="conseil-liste">[\s\S]*?<\/ul>/).match(/<li>/g) ?? []).length, conseilsCumules(c.conseils, n).length);
   }
 });
 
@@ -376,7 +417,8 @@ test('legendeEtage : bombsites de l’étage, « pas à cet étage », ou map sa
   assert.match(legendeEtage(real.find(x => x.slug === 'outback'), { id: 'toit', label: 'Toit' }), /Pas de bombsite à cet étage/);
   assert.doesNotMatch(legendeEtage({ sites: [{ etage: 'rdc', nom: '<b>x</b>' }] }, { id: 'rdc', label: '<i>' }), /<b>|<i>/);
   const fort = real.find(x => x.slug === 'fortress');
-  assert.match(legendeEtage(fort, { id: '1', label: '1er' }), /Bureau du commandant \/ Salle de bains · Dortoir \/ Briefing/);
+  assert.match(legendeEtage(fort, { id: '1', label: '1er' }), /Bureau du commandant \/ Salle de bains · Dortoir \/ Salle de jeux/);
+  assert.match(legendeEtage(fort, { id: 'rdc', label: 'RDC' }), /Salle d&#39;attente \/ Cafétéria/);
 });
 
 test('outil : rendu des 15 maps sans erreur, un seul h1, ids uniques', () => {
@@ -426,4 +468,13 @@ test('plan différé : onglet Plan caché → aucune image chargée (data-src), 
   const plan = renderMapTool(bank, operators, { season, vue: 'plan' });
   assert.equal((plan.match(/<img class="plan-img" src="assets\/plans\//g) ?? []).length, 4);
   assert.doesNotMatch(plan, /data-src/);
+});
+
+test('défense : ligne Mute/Ace seulement quand Mute est dans nos picks', async () => {
+  const { renderCompo } = await import('../js/render-map.mjs');
+  const ops = [{ id: 'mute', nom: 'Mute', camp: 'def' }, { id: 'kaid', nom: 'Kaid', camp: 'def' }];
+  const compo = { site: 'X', agents: [{ id: 'mute' }, { id: 'kaid' }], priorite: ['kaid', 'mute'] };
+  assert.match(renderCompo(compo, 'def', ops, '', { stack: 5 }), /bannissez Ace/);
+  assert.doesNotMatch(renderCompo({ ...compo, agents: [{ id: 'kaid' }], priorite: ['kaid'] }, 'def', ops, '', { stack: 5 }), /bannissez Ace/);
+  assert.doesNotMatch(renderCompo(compo, 'atk', ops, '', { stack: 5 }), /bannissez Ace/);
 });

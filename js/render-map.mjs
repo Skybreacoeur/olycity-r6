@@ -110,7 +110,8 @@ function ordreValide(compo) {
 }
 
 /** Une compo. À 5 : les 5 picks. À 2 ou 3 (on ne choisit pas pour les randoms) : nos N picks
- *  dans l'ordre de `priorite`, la consigne « randoms », puis les autres titulaires en petit. */
+ *  dans l'ordre de `priorite`, puis les autres titulaires en petit. Sous les picks, « Le round » :
+ *  liste cumulée des conseils remplis jusqu'à la taille affichée (2 ; 2+3 ; 2+3+5). */
 export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5 } = {}) {
   const ordre = ordreValide(compo);
   const n = stack === 2 || stack === 3 ? stack : 5;
@@ -121,9 +122,14 @@ export function renderCompo(compo, camp, operators, etage, { hidden = false, sit
   let suite = '';
   if (reduit) {
     const reste = ordre.slice(n).map(id => `<li class="reste-op">${badge(operators, id, { size: 32, cls: 'badge-reste' })}<span aria-hidden="true">${esc(opName(operators, id))}</span></li>`).join('');
-    suite = `${filledTxt(compo.randoms) ? `<p class="randoms"><strong class="randoms-label">Randoms</strong> ${esc(compo.randoms)}</p>` : ''}
-    <div class="reste"><span class="reste-label">Les randoms complètent</span><ul class="reste-liste">${reste}</ul></div>`;
+    suite = `<div class="reste"><span class="reste-label">Les randoms complètent</span><ul class="reste-liste">${reste}</ul></div>`;
   }
+  // Mute ne bloque pas la SELMA d'Ace (Designer's Notes Y10S4) : si on le joue, Ace doit être banni.
+  if (camp === 'def' && nos.some(a => a?.id === 'mute')) {
+    suite += `<p class="conseil conseil-mute"><strong class="conseil-label">Mute</strong> Il ne bloque pas Ace : bannissez Ace au 1er round, le ban tient jusqu'au changement de côté. Sinon, Bandit ou Kaid.</p>`;
+  }
+  const lignes = conseilsCumules(compo.conseils, reduit ? n : 5);
+  if (lignes.length) suite += `<div class="conseil"><strong class="conseil-label">Le round</strong><ul class="conseil-liste">${lignes.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
   const prov = provenance(compo, { olycity: false });
   return `<article class="compo" data-camp="${esc(camp)}" data-stack="${reduit ? n : 5}"${site !== undefined ? ` data-site="${esc(site)}"` : ''}${hidden ? ' hidden' : ''}>
     <p class="compo-titre"><span class="compo-camp">${CAMP_LABEL[camp] ?? esc(camp)}</span> <span class="compo-lieu">${etage ? `<span class="compo-etage">${esc(etage)}</span> ` : ''}${esc(compo.site)}</span>${prov ? ` ${prov}` : ''}</p>
@@ -131,6 +137,12 @@ export function renderCompo(compo, camp, operators, etage, { hidden = false, sit
 }
 
 const filledTxt = v => typeof v === 'string' && v.trim() !== '';
+
+/** Lignes « Le round » cumulées : la ligne 3 complète la 2 (3e agent), la 5 ajoute les 4e et 5e.
+ *  À N joueurs : les lignes 2..N remplies, dans l'ordre. */
+export function conseilsCumules(conseils, n) {
+  return ['2', '3', '5'].filter(k => Number(k) <= n).map(k => conseils?.[k]).filter(filledTxt).map(v => v.trim());
+}
 
 /** Sélecteur « On est 2 · 3 · 5 » (boutons aria-pressed). */
 export function renderStack(stack) {

@@ -88,3 +88,10 @@ test('échappement des données', () => {
   assert.doesNotMatch(html, /<b>X|<i>M/);
   assert.doesNotMatch(html, /href="index\.html\?m=m"1/);
 });
+
+test('en-tête : « N agents avec données », N calculé (lignes affichées, filtre compris)', () => {
+  const n = agentRows(operators, season, maps).length;
+  assert.match(renderAgents(operators, season, maps), new RegExp(`<p class="page-sous">[^<]*· ${n} agents avec données</p>`));
+  const nDef = agentRows(operators, season, maps).filter(r => r.camp === 'def').length;
+  assert.match(renderAgents(operators, season, maps, { camp: 'def' }), new RegExp(`· ${nDef} agents avec données</p>`));
+});

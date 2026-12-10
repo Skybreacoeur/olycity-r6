@@ -93,7 +93,7 @@ export function renderAgents(operators, season, maps, { tri = 'ban', camp = 'tou
       <td class="col-maps">${mapsTxt || '<span class="vide">—</span>'}</td></tr>`;
   }).join('');
   const filtres = FILTRES.map(c => `<button type="button" class="filtre" data-camp="${c}" aria-pressed="${c === f}">${c === 'tous' ? 'Tous' : CAMP_LABEL[c]}</button>`).join('');
-  return `<header class="page-tete"><h1>Agents</h1><p class="page-sous">${esc(season?.saison ?? '')} · ${rows.length} agents</p></header>
+  return `<header class="page-tete"><h1>Agents</h1><p class="page-sous">${esc(season?.saison ?? '')} · ${rows.length} agent${rows.length > 1 ? 's' : ''} avec données</p></header>
     <div class="outil-barre"><div class="filtres" role="group" aria-label="Camp">${filtres}</div></div>
     <div class="table-zone"><table class="outil-table">
       <caption class="sr-only">Agents : taux de ban officiel, nombre de compos OLYCITY où l'agent est titulaire, maps concernées</caption>

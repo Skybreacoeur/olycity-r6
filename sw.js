@@ -1,10 +1,12 @@
-// Service worker OLYCITY R6 : coquille + données pré-cachées, puis « stale-while-revalidate »
-// (réponse immédiate depuis le cache, mise à jour du cache en arrière-plan).
+// Service worker OLYCITY R6 : coquille + données pré-cachées (hors ligne), puis
+//  - pages HTML (navigations) et data/*.json : réseau d'abord, cache en secours (hors ligne) ;
+//  - images, CSS, JS : « stale-while-revalidate » (cache immédiat, mise à jour en arrière-plan).
 // Chemins relatifs : marche à la racine comme sous GitHub Pages (/olycity-r6/).
-// À chaque déploiement, changer VERSION : le nouveau service worker pré-cache les fichiers frais,
-// supprime les anciens caches et prend la main ; la page ouverte se recharge alors une fois
-// (js/pwa.mjs). Sans changement de VERSION, une modification apparaît au 2e rechargement.
-const VERSION = '2026-12-10.1';
+// VERSION = empreinte du contenu des fichiers pré-cachés, écrite par `npm run sw-version`
+// (scripts/sw-version.mjs) ; `npm test` échoue si elle n'est pas à jour. Nouvelle VERSION :
+// le nouveau service worker pré-cache les fichiers frais, supprime les anciens caches et prend
+// la main ; la page ouverte se recharge alors une fois (js/pwa.mjs).
+const VERSION = '1085bcbcb76f';
 const PREFIXE = 'olycity-r6-';
 const CACHE = PREFIXE + VERSION;
 
@@ -30,6 +32,9 @@ self.addEventListener('activate', ev => {
     .then(() => self.clients.claim()));
 });
 
+/** Pages et données : toujours la version du réseau quand il répond (revalidée, pas le cache HTTP). */
+const reseauDabord = (url, page) => page || /\/data\/[^/]+\.json$/.test(url.pathname);
+
 self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET') return;
@@ -40,15 +45,28 @@ self.addEventListener('fetch', ev => {
   const cle = page ? url.origin + url.pathname : req;
   ev.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const enCache = await cache.match(cle);
-    const reseau = fetch(req).then(res => {
-      if (res.ok && res.type === 'basic') cache.put(cle, res.clone());
+    const garder = res => {
+      if (res.ok && (res.type === 'basic' || res.type === 'default')) cache.put(cle, res.clone());
       return res;
-    }).catch(() => null);
+    };
+    if (reseauDabord(url, page)) {
+      // Navigation : requête simple sur l'URL (un Request « navigate » ne peut pas être recopié).
+      // Une réponse redirigée ne peut pas servir une navigation : on la recopie sans le drapeau.
+      const frais = page
+        ? fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' })
+          .then(r => (r.redirected ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers }) : r))
+        : fetch(req, { cache: 'no-cache' });
+      const res = await frais.then(garder).catch(() => null);
+      if (res) return res;
+      const enCache = await cache.match(cle);
+      if (enCache) return enCache;
+      if (page) return (await cache.match('index.html')) ?? Response.error();
+      return Response.error();
+    }
+    const enCache = await cache.match(cle);
+    const reseau = fetch(req).then(garder).catch(() => null);
     if (enCache) { ev.waitUntil(reseau); return enCache; }
     const res = await reseau;
-    if (res) return res;
-    if (page) return (await cache.match('index.html')) ?? Response.error();
-    return Response.error();
+    return res ?? Response.error();
   })());
 });

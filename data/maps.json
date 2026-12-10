@@ -93,8 +93,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -113,7 +113,11 @@
             "castle",
             "mozzie"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Mira ancre dans la petite salle sous CEO : murs renforcés vers CEO et la salle ouest, trous de rotation. Bandit tient Ascenseur 2F.",
+            "3": "Wamai tient le couloir sud du 2F : murs de la salle sud renforcés, trou au pied.",
+            "5": "Castle tient le Lounge. Mozzie renforce le mur CEO côté Skylight 2F puis roam côté Lobby."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -167,7 +171,11 @@
             "goyo",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Bandit, pars sur Mute (ses brouilleurs empêchent Thermite de déclencher ses charges). En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Bandit renforce et tient les murs nord de Staff Room (côté Skylight 1F). Smoke ancre au nord d'Open Area, trou de rotation à l'est.",
+            "3": "Wamai au sud-est d'Open Area, renforce le mur est.",
+            "5": "Goyo renforce le mur Archives/Open Area. Vigil renforce 2 trappes au 2F (sous CEO et salle sud) puis roam au 2F."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -221,7 +229,11 @@
             "tachanka",
             "wamai"
           ],
-          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Maestro ou Doc ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Kaid renforce les trappes Garage et Vault. Smoke tient Server Stairs, trappe au-dessus de CCTV renforcée.",
+            "3": "Maestro côté Ascenseur/porte du Vault, mur de Lockers renforcé avec trou de visée.",
+            "5": "Tachanka au coin de Lockers, trous de rotation CCTV/couloir/Lockers. Wamai dans Server, trappe de Server renforcée."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -277,7 +289,11 @@
             "osa",
             "glaz"
           ],
-          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, si aucun random ne prend Zofia ou Ash, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Ace ouvre le mur de CEO depuis l'escalier Skylight 2F, plant dans CEO contre ce mur. Hibana prend le contrôle du Lobby.",
+            "3": "Zofia entre par la salle sud du 2F et pousse le couloir pendant l'ouverture d'Ace.",
+            "5": "Osa pousse Skylight 2F puis CEO. Glaz arrive par l'escalier Skylight et tient CEO."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -331,7 +347,11 @@
             "ram",
             "solidsnake"
           ],
-          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 2F et ouvrez les trappes. Hibana plante au sud-ouest d'Open Area. Twitch entre par Electrical.",
+            "3": "Zofia prend CEO puis surveille la trappe de la petite salle d'Open Area pendant le plant.",
+            "5": "Ram nettoie le 2F puis joue les verticales sur Open Area. Snake contrôle le Lobby puis pousse Open Area par le couloir."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -385,7 +405,11 @@
             "solidsnake",
             "fuze"
           ],
-          "randoms": "Si un random a déjà Thermite, pars sur Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, personne sur Solid Snake ou Iana ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez 2F puis 1F, descendez par Skylight. Thermite ouvre le mur Server/CCTV, Thatcher en soutien depuis Server. Plant CCTV contre ce mur.",
+            "3": "Zofia met la pression par Garage ou une trappe pendant la brèche.",
+            "5": "Fuze joue la trappe au-dessus de CCTV, Snake garde Server Stairs contre les flancs."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -459,8 +483,8 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake",
         "ace",
+        "solidsnake",
         "ram"
       ],
       "def": [
@@ -522,7 +546,11 @@
             "wamai",
             "goyo"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Azami ou Castle, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
+          "conseils": {
+            "2": "Tachanka ancre dans Archives (trou de visée côté ouest). Mute tient East Stairs, murs est d'Offices renforcés avec trou au pied.",
+            "3": "Azami côté Security, renforce les murs du couloir en L et de Break Room.",
+            "5": "Wamai près de Fountain, renfos East Balcony/Offices. Goyo tient Armory, mur sud avec trou de visée."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -576,7 +604,11 @@
             "azami",
             "pulse"
           ],
-          "randoms": "Si un random a déjà Bandit, joue Kaid (il électrifie murs renforcés et trappes). En duo, s'il n'y a ni Mute ni Kaid chez les randoms, demande à l'un d'eux de le prendre. Les brouilleurs de Mute empêchent Thermite de déclencher ses charges.",
+          "conseils": {
+            "2": "Bandit (Archives) et Mute (Armory) jouent le 2F au-dessus du site, murs de l'Armory renforcés.",
+            "3": "Tachanka ancre côté Server/Ventilation, trous au pied et trou de rotation.",
+            "5": "Azami au 2F côté Armory. Pulse dans Workshop, mur Workshop/Bathroom renforcé."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -630,7 +662,11 @@
             "pulse",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Goyo ou Azami ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Tachanka ancre dans Bathroom, trous de rotation vers Workshop et Tellers. Mute renforce les trappes Workshop/Bathroom, tient East Stairs.",
+            "3": "Goyo au carrefour 5 voies, murs Tellers/Main Lobby et Passport renforcés.",
+            "5": "Pulse tient Server (renfos Server/Ventilation). Vigil roam Customs, renfos de Detention."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -686,7 +722,11 @@
             "solidsnake",
             "blackbeard"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Ace entre par East Balcony et ouvre le mur est d'Archives depuis Offices, plant côté est. Kali fait le tour par Security vers Armory.",
+            "3": "Zofia pousse par East Stairs puis East Balcony.",
+            "5": "Snake pique East Stairs depuis le 1F puis tient le couloir en L. Blackbeard ouvre Offices et tient Fountain."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -740,7 +780,11 @@
             "ram",
             "solidsnake"
           ],
-          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, s'il n'y a ni Zero ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 2F (Archives/Armory) d'abord. Hibana plante dans Ventilation, Zero descend par Middle Stairs.",
+            "3": "Zofia joue la verticale au-dessus de Server depuis le 2F.",
+            "5": "Ram ouvre aussi la verticale au-dessus de Server. Snake entre par la porte ouest de Ventilation."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -794,7 +838,11 @@
             "solidsnake",
             "nomad"
           ],
-          "randoms": "Si un random a déjà Hibana, joue Ace. En duo, personne sur Ram ou Ash ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 2F côté Offices/East Stairs. Hibana plante dans Bathroom côté est, Zofia entre par l'est dans Tellers.",
+            "3": "Ram joue la verticale au-dessus de Bathroom depuis le 2F.",
+            "5": "Snake joue la verticale au-dessus du carrefour 5 voies, Nomad au-dessus de Workshop."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -864,9 +912,9 @@
     ],
     "bans": {
       "atk": [
+        "ace",
         "ram",
-        "solidsnake",
-        "ace"
+        "solidsnake"
       ],
       "def": [
         "mira",
@@ -928,7 +976,6 @@
             "melusi",
             "aruni"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Azami ou Castle, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -985,7 +1032,6 @@
             "goyo",
             "aruni"
           ],
-          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Jäger ni Wamai chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -1042,7 +1088,6 @@
             "aruni",
             "valkyrie"
           ],
-          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Melusi ou Smoke ? Demande à l'un d'eux de le prendre.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -1098,7 +1143,6 @@
             "goyo",
             "denari"
           ],
-          "randoms": "Si un random a déjà Kaid, joue Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Castle ou Azami, demande à l'un d'eux de le prendre.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -1157,7 +1201,6 @@
             "nomad",
             "rauora"
           ],
-          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, s'il n'y a ni Dokkaebi ni Solid Snake chez les randoms, demande à l'un d'eux de le prendre.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -1214,7 +1257,6 @@
             "nomad",
             "rauora"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, personne sur Sens ou Osa ? Demande à l'un d'eux de le prendre.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -1270,7 +1312,6 @@
             "gridlock",
             "capitao"
           ],
-          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, si aucun random ne prend Ram ou Sledge, demande à l'un d'eux de le prendre.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -1326,7 +1367,6 @@
             "gridlock",
             "rauora"
           ],
-          "randoms": "Si un random a déjà Thermite, joue Hibana. En duo, s'il n'y a ni Ram ni Sledge chez les randoms, demande à l'un d'eux de le prendre.",
           "source": "GameRant",
           "url": "https://gamerant.com/rainbow-six-siege-calypso-casino-best-meta-strategy/",
           "periode": "juin 2026 (Y11S2)",
@@ -1407,8 +1447,8 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake",
         "ace",
+        "solidsnake",
         "thatcher"
       ],
       "def": [
@@ -1471,7 +1511,11 @@
             "valkyrie",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, personne sur Jäger ou Wamai ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Mira ancre dans Office, mur ouest renforcé avec trou de visée ; mur Office/Master ouvert et trous de rotation. Azami tient U1 côté Library.",
+            "3": "Jäger tient l'escalier nord à côté de Library.",
+            "5": "Valkyrie côté Solar (mur Solar/Salle de bains renforcé, trou au pied). Vigil renforce côté U2 puis roam."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -1525,7 +1569,11 @@
             "wamai",
             "melusi"
           ],
-          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Doc ou Warden, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Mira ancre côté Gaming (mur ouest renforcé, trou de visée), trou de rotation Gaming/Bar. Mute roam au 2F côté U1, au-dessus du site.",
+            "3": "Doc tient Library au 2F, au-dessus du site.",
+            "5": "Wamai tient l'escalier vers le 2F. Melusi côté Closet, renfort au carrefour près du Bar."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -1543,8 +1591,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -1579,7 +1627,11 @@
             "jager",
             "thorn"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, s'il n'y a ni Azami ni Castle chez les randoms, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
+          "conseils": {
+            "2": "Bandit dans Snowmobile, murs ouest renforcés. Mira ancre dans Wine côté nord, trou de rotation vers Snowmobile.",
+            "3": "Azami tient la salle Blue et renforce le mur sud de Wine.",
+            "5": "Jäger tient Blue Stairs (renfos Wine/Fridge). Thorn renforce les trappes Connector et Wine puis tient l'escalier du petit lobby."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -1635,7 +1687,11 @@
             "blackbeard",
             "nomad"
           ],
-          "randoms": "Si un random a déjà Ace, joue Hibana. En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez Library et U1. Ace ouvre le mur ouest d'Office depuis U1, plant dans Office côté ouest. Zofia entre par le balcon BBQ.",
+            "3": "Snake monte par le balcon de Master Bedroom et coupe la rotation côté Salle de bains.",
+            "5": "Blackbeard pousse Piano depuis U2, Nomad couvre Piano et l'escalier."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -1689,7 +1745,11 @@
             "sledge",
             "gridlock"
           ],
-          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, si aucun random ne prend Blackbeard ou Osa, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 2F (Library/U2). Hibana descend sur Gaming, plant côté escalier. Thatcher joue la verticale au-dessus du Bar.",
+            "3": "Blackbeard tient la trappe au-dessus de Gaming depuis le 2F.",
+            "5": "Sledge ouvre les verticales au-dessus du Bar. Gridlock descend par l'escalier vers Gaming."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -1743,7 +1803,11 @@
             "ram",
             "gridlock"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 1F, puis Ace ouvre le mur ouest de Snowmobile depuis l'extérieur avec l'EMP de Thatcher. Plant dans Snowmobile.",
+            "3": "Snake descend par l'escalier du Lobby et entre dans Snowmobile côté Cabinet.",
+            "5": "Ram joue la verticale sur Wine, trappe Connector ouverte. Gridlock descend par Blue Stairs."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -1879,7 +1943,11 @@
             "denari",
             "ela"
           ],
-          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Mira ancre côté Salle de bains, trous de rotation Salle de bains/Gym/Chambre. Azami renforce et tient les murs extérieurs de la Gym.",
+            "3": "Wamai tient l'est du 2F côté CCTV, murs extérieurs de CCTV renforcés.",
+            "5": "Denari tient Construction (renfos côté Logistique, trou de visée). Ela tient Cash et renforce le mur Cash/CCTV."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -1933,7 +2001,11 @@
             "jager",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Bandit, joue Tubarão (il gèle les gadgets dans sa zone). En duo, si aucun random ne prend Azami ou Castle, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
+          "conseils": {
+            "2": "Bandit dans Cash, renfos sur les murs est de CCTV et CCTV/Garage (trou de visée). Mute à l'est de Cash, trou de rotation vers Cash.",
+            "3": "Azami renforce et tient le mur ouest côté Garage.",
+            "5": "Jäger joue aussi côté Garage. Vigil dans Construction ouvre le mur Construction/Cash pour la rotation."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -1987,7 +2059,11 @@
             "thorn",
             "ela"
           ],
-          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Mira dans l'Église, mur ouest renforcé avec trou de visée et trous au pied. Azami renforce les murs de l'accès Tunnel.",
+            "3": "Wamai côté Générateur, trappe au-dessus renforcée.",
+            "5": "Thorn renforce les trappes Armurerie et salle Moto puis roam Chambre 2F. Ela roam le 2F ouest."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -2043,7 +2119,11 @@
             "blackbeard",
             "nomad"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez CCTV/Cash d'abord (Ace ouvre CCTV par l'est). Ensuite Thermite ouvre Salle de bains par l'extérieur ouest, plant dans la Gym.",
+            "3": "Zofia part du toit sud et pousse Chambre puis Construction.",
+            "5": "Blackbeard pousse Construction vers Logistique. Nomad tient Cash et l'est contre les flancs."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2097,7 +2177,11 @@
             "nomad",
             "capitao"
           ],
-          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Montagne ou Blackbeard, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Ace ouvre le mur est de CCTV depuis le toit est, Thatcher EMP depuis ce toit. Plant au centre de CCTV.",
+            "3": "Montagne prend le Garage au 1F puis couvre le plant depuis le Garage.",
+            "5": "Capitão prend le Garage avec Montagne et surveille le Lounge. Nomad tient le Lounge 1F (gros flanc)."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2151,7 +2235,11 @@
             "blackbeard",
             "nomad"
           ],
-          "randoms": "Si un random a déjà Hibana, joue Ace. En duo, s'il n'y a ni Ram ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Hibana ouvre l'accès Tunnel (extérieur côté Cuisine), plant dans l'Armurerie. Grim pousse par le Générateur.",
+            "3": "Ram ouvre les verticales depuis la Cuisine 1F et joue la trappe au-dessus de l'Armurerie.",
+            "5": "Blackbeard descend par le Tunnel. Nomad couvre le couloir de l'Église contre les flancs."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -2254,8 +2342,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -2282,7 +2370,11 @@
             "mozzie",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Smoke ancre côté Pottery/Blue Stairs, trous de rotation vers Hookah. Bandit dans le couloir VIP, murs de VIP renforcés.",
+            "3": "Wamai dans Billiards côté Aquarium, trou au pied vers Aquarium.",
+            "5": "Mozzie tient Theater. Vigil roam White Stairs."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2335,7 +2427,11 @@
             "valkyrie",
             "mozzie"
           ],
-          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Mute ancre dans Penthouse côté ouest, mur Penthouse/VIP renforcé, trous de rotation. Azami dans le couloir VIP, mur sud de VIP renforcé.",
+            "3": "Wamai tient le couloir en L entre Penthouse et Theater.",
+            "5": "Valkyrie tient White Stairs (renfos White Sofa). Mozzie renforce Theater puis joue Aquarium."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2388,7 +2484,11 @@
             "mozzie",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Valkyrie ni Solis chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Smoke ancre côté Service (entrée du personnel), trous de rotation vers Kitchen. Mute côté Toilettes, murs vers le hall renforcés.",
+            "3": "Valkyrie tient Sunrise Bar, renfos côté Blue Stairs.",
+            "5": "Mozzie joue White Stairs au 2F, Vigil roam VIP au 2F."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -2444,7 +2544,11 @@
             "zofia",
             "ash"
           ],
-          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, personne sur Grim ou Lion ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez VIP/Penthouse d'abord. Ace plante dans Billiards côté Aquarium. Dokkaebi pousse par le toit, Aquarium ou la grande fenêtre.",
+            "3": "Grim entre par l'extérieur ouest dans Hookah/Billiards.",
+            "5": "Zofia pousse par Pottery et le couloir VIP. Ash entre par Aquarium."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2498,7 +2602,11 @@
             "ash",
             "solidsnake"
           ],
-          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Dokkaebi ou Lion, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez VIP par le nord. Ace plante dans Penthouse coin sud-ouest. Dokkaebi fait le tour par l'est (White Sofa) vers Penthouse.",
+            "3": "Zofia ouvre le couloir VIP et tient le couloir en L.",
+            "5": "Ash entre dans Penthouse par le nord. Snake prend l'autre côté par White Stairs."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2552,7 +2660,11 @@
             "buck",
             "gridlock"
           ],
-          "randoms": "Si un random a déjà Thermite, pars sur Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, s'il n'y a ni Zofia ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez VIP/Penthouse au 2F. Thermite plante dans Kitchen côté Blue Stairs. Zofia entre par l'entrée du personnel (est).",
+            "3": "Ram joue la verticale au-dessus de Kitchen depuis le 2F.",
+            "5": "Buck joue aussi la verticale. Gridlock nettoie le Courtyard s'il y a un défenseur."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -2653,8 +2765,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -2681,7 +2793,11 @@
             "denari",
             "mozzie"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, personne sur Goyo ou Azami ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Bandit dans Break Room, mur ouest de Consul renforcé, trou de rotation vers Consul. Smoke tient l'ouest côté Bathroom (trou au pied).",
+            "3": "Goyo dans Secretary, mur Meeting/Admin renforcé avec trous de visée.",
+            "5": "Denari dans le couloir est (Vending), murs du couloir Meeting renforcés. Mozzie tient Consul."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2734,7 +2850,11 @@
             "vigil",
             "skopos"
           ],
-          "randoms": "Si un random a déjà Mira, joue Maestro. En duo, si aucun random ne prend Ela ou Melusi, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Mira ancre dans Exhibition, mur Lobby/Exhibition renforcé avec trou de visée, trou de rotation vers Piano. Wamai tient West Corridor.",
+            "3": "Ela dans Lounge, mur ouest de Lounge renforcé.",
+            "5": "Vigil et Skopós roam au 2F (Secretary, Back Stairs)."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2787,7 +2907,11 @@
             "vigil",
             "skopos"
           ],
-          "randoms": "Si un random a déjà Smoke, prends Warden. En duo, s'il n'y a ni Tachanka ni Warden chez les randoms, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit, un Mute ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Smoke tient Pillar près du Garage, murs du Garage renforcés. Maestro côté Server, couloir Server et Electric renforcés.",
+            "3": "Tachanka ancre dans Cafeteria.",
+            "5": "Vigil et Skopós roam au 1F (Statue, Exhibition)."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -2843,7 +2967,11 @@
             "gridlock",
             "flores"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, personne sur Blackbeard ou Osa ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Ace ouvre Break Room depuis Consul (est), puis plant au sud de Meeting (petite salle côté terrasse). Zofia pousse par la terrasse sud.",
+            "3": "Blackbeard tient Straight Stairs côté Meeting.",
+            "5": "Gridlock ouvre le couloir de Meeting depuis Vending. Flores passe par le Skylight du toit vers Reception."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2896,7 +3024,11 @@
             "nomad",
             "fuze"
           ],
-          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, si aucun random ne prend Blackbeard ou Osa, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 2F ouest (Meeting, Admin). Hibana plante dans Piano côté ouest. Zofia joue la verticale au-dessus d'Exhibition.",
+            "3": "Blackbeard joue la verticale au-dessus de Piano.",
+            "5": "Nomad descend par Back Stairs vers West Corridor. Fuze joue aussi la verticale, côté Exhibition."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -2949,7 +3081,11 @@
             "nomad",
             "fuze"
           ],
-          "randoms": "Si un random a déjà Thermite, joue Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, s'il n'y a ni Sledge ni Buck chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 1F. Thermite ouvre le mur extérieur ouest du Garage, plant dans Garage. Blackbeard entre aussi par l'ouest.",
+            "3": "Sledge joue la verticale au-dessus de Cafeteria depuis le 1F.",
+            "5": "Nomad descend par Main Stairs vers le couloir en L. Fuze joue la verticale au-dessus de Security."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -3000,17 +3136,17 @@
       },
       {
         "etage": "1",
-        "nom": "Dortoir / Briefing"
+        "nom": "Dortoir / Salle de jeux"
       },
       {
         "etage": "rdc",
-        "nom": "Cuisine / Cafétéria"
+        "nom": "Salle d'attente / Cafétéria"
       }
     ],
     "bans": {
       "atk": [
-        "solidsnake",
         "ace",
+        "solidsnake",
         "thatcher"
       ],
       "def": [
@@ -3073,11 +3209,15 @@
             "goyo",
             "mozzie"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Mute tient Lobby Stairs côté Commander. Trous de rotation Bathroom/Commander/Bedroom. Smoke tient Games Room.",
+            "3": "Wamai au nord, murs Commander/salle nord renforcés avec trou de visée.",
+            "5": "Goyo renforce Dormitory. Mozzie côté Bathroom/Briefing (trous de visée), mur Bedroom/Tower renforcé."
+          },
           "origine": "OLYCITY"
         },
         {
-          "site": "Dortoir / Briefing",
+          "site": "Dortoir / Salle de jeux",
           "agents": [
             {
               "id": "tachanka",
@@ -3099,8 +3239,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -3127,11 +3267,15 @@
             "goyo",
             "thunderbird"
           ],
-          "randoms": "Si un random a déjà Bandit, pars sur Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, si aucun random ne prend Tachanka ou Warden, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Bandit tient Middle Stairs, murs de Dormitory côté Vending renforcés. Smoke joue White Stairs.",
+            "3": "Tachanka ancre dans Games Room côté Vending, trous de rotation vers Dormitory.",
+            "5": "Goyo au nord, mur nord de Briefing renforcé."
+          },
           "origine": "OLYCITY"
         },
         {
-          "site": "Cuisine / Cafétéria",
+          "site": "Salle d'attente / Cafétéria",
           "agents": [
             {
               "id": "tachanka",
@@ -3181,7 +3325,11 @@
             "goyo",
             "mozzie"
           ],
-          "randoms": "Si un random a déjà Smoke, prends Maestro. En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Tachanka ancre dans Cafeteria, trou de rotation vers Waiting Room. Smoke joue au 2F (Games Room) au-dessus, trappe de Briefing ouverte.",
+            "3": "Wamai dans Infirmary, trous de visée vers Waiting/Cafeteria, mur ouest de Cafeteria renforcé.",
+            "5": "Goyo au 2F (Dormitory). Mozzie dans Kitchen, murs Kitchen/Piano renforcés."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -3237,11 +3385,15 @@
             "blackbeard",
             "gridlock"
           ],
-          "randoms": "Si un random a déjà Thermite, joue Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez l'ouest du 2F puis Briefing. Thermite ouvre le mur Briefing/Bathroom avec l'EMP de Thatcher, plant dans Bathroom.",
+            "3": "Zofia entre dans Bathroom par la salle au nord.",
+            "5": "Blackbeard tient le Courtyard 2F côté Bedroom. Gridlock pousse Commander par le nord."
+          },
           "origine": "OLYCITY"
         },
         {
-          "site": "Dortoir / Briefing",
+          "site": "Dortoir / Salle de jeux",
           "agents": [
             {
               "id": "ace",
@@ -3291,11 +3443,15 @@
             "solidsnake",
             "blackbeard"
           ],
-          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Ace ouvre le mur nord-ouest de Dormitory, plant dans Games Room côté Dormitory. Thatcher passe par Vending vers Dormitory.",
+            "3": "Zofia monte par White Stairs et pousse Games Room.",
+            "5": "Snake vient de Briefing vers Games Room. Blackbeard passe par Old Tower."
+          },
           "origine": "OLYCITY"
         },
         {
-          "site": "Cuisine / Cafétéria",
+          "site": "Salle d'attente / Cafétéria",
           "agents": [
             {
               "id": "ace",
@@ -3345,7 +3501,11 @@
             "blackbeard",
             "nomad"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, s'il n'y a ni Zofia ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Trappe au-dessus ouverte : prenez le 2F d'abord. Zofia ouvre le mur Infirmary/Cafeteria, Ace plante dans Waiting Room ou Cafeteria.",
+            "3": "Snake passe par le couloir ouest (Laundry) vers Cafeteria.",
+            "5": "Blackbeard pousse Waiting Room par l'est. Nomad tient Infirmary contre les flancs."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -3356,7 +3516,7 @@
         "origine": "OLYCITY"
       },
       {
-        "texte": "Dortoir / Briefing : la source ne donne que 4 défenseurs, Thunderbird ajouté par OLYCITY.",
+        "texte": "Dortoir / Salle de jeux : la source ne donne que 4 défenseurs, Thunderbird ajouté par OLYCITY.",
         "origine": "OLYCITY"
       },
       {
@@ -3485,7 +3645,11 @@
             "jager",
             "solis"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Azami ou Castle ? Demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
+          "conseils": {
+            "2": "Mute tient Cigare. Maestro dans Cocktail, mur Cocktail/Bar renforcé ; mur du Bar ouvert et trous de rotation vers Cocktail.",
+            "3": "Azami côté Piano, renforce le mur Piano/Toilettes avec trou de visée.",
+            "5": "Jäger tient White Stairs (renfos Réserve/Cigare, trou au pied). Solis tient Red Stairs, mur ouest de Cigare renforcé."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -3538,7 +3702,11 @@
             "vigil",
             "skopos"
           ],
-          "randoms": "Si un random a déjà Tachanka, joue Smoke. En duo, si aucun random ne prend Valkyrie ou Mozzie, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Tachanka ancre dans Reading, trous au pied vers Fireplace et le couloir. Wamai joue le 3F côté Cocktail.",
+            "3": "Valkyrie dans Train, renforce le mur nord de Reading.",
+            "5": "Vigil et Skopós jouent le 3F (Réserve, Piano) : gagner du temps puis se replier."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -3592,7 +3760,11 @@
             "valkyrie",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Castle ni Azami chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Mute ancre côté Coffee, Wamai dans Bakery (murs renforcés). Trous de rotation Bakery/Kitchen/Bar.",
+            "3": "Castle barricade Coat Check et la petite Bakery puis joue Red Stairs.",
+            "5": "Valkyrie côté salle principale, renfos du Frigo. Vigil roam White Stairs."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -3646,7 +3818,11 @@
             "kali",
             "gridlock"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, personne sur Twitch ou Thatcher ? Demande à l'un d'eux de le prendre. Le drone de Twitch détruit les gadgets défensifs.",
+          "conseils": {
+            "2": "Ace ouvre le mur ouest de Cigare depuis Red Stairs, plant au Bar côté Cigare. Twitch met la pression sur le Bar par le Skylight.",
+            "3": "Zofia entre par Piano et pousse vers Cigare.",
+            "5": "Kali ouvre Réserve et Toilettes depuis Piano. Gridlock met la pression depuis la nouvelle trappe."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -3700,7 +3876,11 @@
             "buck",
             "gridlock"
           ],
-          "randoms": "Si un random a déjà Ace, prends Thermite. En duo, si aucun random ne prend Zofia ou Ash, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 3F d'abord. Plant dans Reading coin nord-est : Ace entre côté Pillar, Twitch nettoie par le couloir nord.",
+            "3": "Zofia ouvre des verticales dans Cocktail (3F) et presse Reading/Laundry d'en haut.",
+            "5": "Buck joue les verticales du 3F au-dessus de Reading. Gridlock met la pression depuis le 3F."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -3754,7 +3934,11 @@
             "ram",
             "blitz"
           ],
-          "randoms": "Si un random a déjà Hibana, joue Ace. En duo, s'il n'y a ni Ram ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Hibana entre par Bakery (ouest) et ouvre le mur Bakery/Kitchen, plant côté ouest de Kitchen. Dokkaebi passe par la petite Bakery.",
+            "3": "Zofia met la pression au 2F côté Red Stairs puis redescend par le couloir de Red Stairs.",
+            "5": "Ram joue la verticale au-dessus de Kitchen depuis le 2F. Blitz pousse par Prep Room."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -3829,9 +4013,9 @@
     ],
     "bans": {
       "atk": [
+        "ace",
         "thatcher",
-        "solidsnake",
-        "ace"
+        "solidsnake"
       ],
       "def": [
         "mira",
@@ -3893,7 +4077,6 @@
             "wamai",
             "melusi"
           ],
-          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, personne sur Smoke ou Warden ? Demande à l'un d'eux de le prendre.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
           "periode": "« Ranked Y11S3 »",
@@ -3949,7 +4132,6 @@
             "melusi",
             "pulse"
           ],
-          "randoms": "Si un random a déjà Bandit, pars sur Kaid (il électrifie murs renforcés et trappes). En duo, si aucun random ne prend Mute ou Kaid, demande à l'un d'eux de le prendre. Les brouilleurs de Mute empêchent Thermite de déclencher ses charges.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
           "periode": "« Ranked Y11S3 »",
@@ -4006,7 +4188,6 @@
             "frost",
             "caveira"
           ],
-          "randoms": "Si un random a déjà Wamai, prends Jäger (il détruit les projectiles adverses). En duo, s'il n'y a ni Aruni ni Ela chez les randoms, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit, un Mute ou un Kaid aux randoms.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
           "periode": "« Ranked Y11S3 »",
@@ -4063,7 +4244,6 @@
             "valkyrie",
             "caveira"
           ],
-          "randoms": "Si un random a déjà Mute, joue Bandit (il électrifie les murs renforcés). En duo, personne sur Frost ou Melusi ? Demande à l'un d'eux de le prendre.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
           "periode": "« Ranked Y11S3 »",
@@ -4122,7 +4302,6 @@
             "buck",
             "glaz"
           ],
-          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4176,7 +4355,6 @@
             "solidsnake",
             "glaz"
           ],
-          "randoms": "Si un random a déjà Hibana, pars sur Thermite. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4229,7 +4407,6 @@
             "solidsnake",
             "glaz"
           ],
-          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, personne sur Solid Snake ou Iana ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -4283,7 +4460,6 @@
             "ram",
             "nomad"
           ],
-          "randoms": "Si un random a déjà Thermite, joue Hibana. En duo, si aucun random ne prend Solid Snake ou Iana, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
@@ -4371,8 +4547,8 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake",
         "ace",
+        "solidsnake",
         "blackbeard"
       ],
       "def": [
@@ -4407,8 +4583,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -4435,7 +4611,11 @@
             "thorn",
             "valkyrie"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, s'il n'y a ni Wamai ni Jäger chez les randoms, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Bandit renforce le mur ouest de Master Control côté U1 (trou de visée). Mira ancre à l'est de Server, rotation Master Control/Server.",
+            "3": "Wamai tient U2.",
+            "5": "Thorn renforce les murs R6/Storage (trous de visée et au pied) puis tient Green Stairs. Valkyrie renforce Server/Toilettes."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -4461,8 +4641,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -4489,7 +4669,11 @@
             "wamai",
             "mozzie"
           ],
-          "randoms": "Si un random a déjà Bandit, pars sur Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, personne sur Warden ou Smoke ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Mira ancre côté Security/couloir jaune, mur Briefing/Security renforcé. Bandit dans Bunk, mur sud renforcé ; trou de rotation Briefing/Bunk.",
+            "3": "Warden joue au 2F (R6 Room) : verticale et contrôle de l'extérieur.",
+            "5": "Wamai tient Green Stairs, mur nord de Briefing renforcé. Mozzie tient R6 au 2F puis descend par la trappe."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -4543,7 +4727,11 @@
             "goyo",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Mute ancre dans Storage au sud-ouest, trou de rotation Lab/Archives. Smoke tient Filtration, mur Connector renforcé.",
+            "3": "Wamai à l'est, murs d'Electrical et de la grande salle est renforcés.",
+            "5": "Goyo à l'est, renfos Lab/Missile. Vigil renforce les trappes Archives et Pharmacy puis tient Yellow Stairs."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -4599,7 +4787,11 @@
             "solidsnake",
             "blackbeard"
           ],
-          "randoms": "Si un random a déjà Ace, joue Hibana. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Ace ouvre le mur ouest de Master Control, plant dans Master Control coin sud-ouest. Maverick ouvre aussi côté ouest et entre.",
+            "3": "Zofia passe par Storage et pousse R6 Room.",
+            "5": "Snake contrôle le 1F puis monte par Lobby Stairs vers Server. Blackbeard ouvre U1 et pousse U2."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -4653,7 +4845,11 @@
             "solidsnake",
             "blackbeard"
           ],
-          "randoms": "Si un random a déjà Ace, prends Hibana. En duo, personne sur Ram ou Sledge ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 2F. Ace ouvre le mur est de Bunk, plant dans Bunk. Ash joue la verticale au-dessus de Briefing.",
+            "3": "Ram joue la verticale au-dessus de Bunk.",
+            "5": "Snake pousse par le couloir jaune vers Security. Blackbeard tient l'est avec Ace."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -4707,7 +4903,11 @@
             "solidsnake",
             "blackbeard"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, si aucun random ne prend Lion ou Dokkaebi, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Plant dans Lab coin nord-est. Ace et Lion entrent dans Lab par l'est (Locker Room).",
+            "3": "Zofia ouvre Missile et pousse Pharmacy.",
+            "5": "Snake passe par Electrical vers Filtration puis Archives. Blackbeard tient l'axe Lab/Pharmacy."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -4772,8 +4972,8 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake",
         "ace",
+        "solidsnake",
         "maverick"
       ],
       "def": [
@@ -4808,8 +5008,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -4836,7 +5036,11 @@
             "azami",
             "thorn"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, s'il n'y a ni Tubarão ni Mute chez les randoms, demande à l'un d'eux de le prendre. Tubarão gèle les gadgets dans sa zone.",
+          "conseils": {
+            "2": "Bandit tient IT, mur est d'IT renforcé. Mira ancre côté Electric, à l'est de Server.",
+            "3": "Tubarão côté Aqua, renfos Command/Aqua et Server/Command (trous de visée et au pied).",
+            "5": "Azami côté Garage, mur Command/Garage renforcé avec trou de rotation. Thorn dans Plant, renfos côté Server."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -4890,7 +5094,11 @@
             "thorn",
             "ela"
           ],
-          "randoms": "Si un random a déjà Mute, joue Bandit (il électrifie les murs renforcés). En duo, personne sur Wamai ou Jäger ? Demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent.",
+          "conseils": {
+            "2": "Mira ancre dans Kitchen côté nord-est, renfort avec trou de visée. Mute joue Electric au 2F, au-dessus du site.",
+            "3": "Wamai côté Game Room, mur Lobby/Cafeteria renforcé avec trou au pied.",
+            "5": "Thorn tient Vending, mur Cafeteria/Game Room renforcé. Ela roam Plant au 2F."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -4916,8 +5124,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "mute",
-                "kaid"
+                "kaid",
+                "mute"
               ]
             },
             {
@@ -4944,7 +5152,11 @@
             "wamai",
             "skopos"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Kaid (il électrifie murs renforcés et trappes ; Mute ne bloque pas la SELMA d'Ace). En duo, si aucun random ne prend Tubarão ou Mute, demande à l'un d'eux de le prendre. Tubarão gèle les gadgets dans sa zone.",
+          "conseils": {
+            "2": "Mira ancre dans Assembly, mur vers Nano renforcé avec trou de visée. Bandit sur les murs sud d'Assembly (renforcés).",
+            "3": "Tubarão tient Cargo Stairs, trappe de Cargo renforcée.",
+            "5": "Wamai entre Nano et Exo, trou de rotation. Skopós renforce les trappes Exo et Animus puis tient l'escalier est."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -4999,7 +5211,11 @@
             "blackbeard",
             "montagne"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Hibana. En duo, s'il n'y a ni Solid Snake ni Iana chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez Garage et IT. Ace plant dans Command coin sud-est (côté IT). Maverick ouvre et tient IT.",
+            "3": "Snake passe par Aqua et pousse Command par le nord.",
+            "5": "Blackbeard pousse Server depuis IT. Montagne entre dans Command par le Garage."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -5053,7 +5269,11 @@
             "ram",
             "blackbeard"
           ],
-          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, personne sur Lion ou Dokkaebi ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez le 2F (Plant/Server). Hibana plant dans Kitchen côté est. Snake descend vers Lobby et coupe le couloir en L.",
+            "3": "Lion joue la verticale depuis le 2F au-dessus de Cafeteria.",
+            "5": "Ram tient la trappe au-dessus de Kitchen. Blackbeard joue la verticale au-dessus de Cafeteria."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -5107,7 +5327,11 @@
             "buck",
             "fuze"
           ],
-          "randoms": "Si un random a déjà Ace, joue Hibana. En duo, si aucun random ne prend Maverick ou Hibana, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez Vending au 1F. Ace descend par Exo, plant dans Assembly coin nord-est. Thatcher EMP depuis Exo.",
+            "3": "Maverick ouvre le mur sud d'Assembly et pousse par là.",
+            "5": "Buck pousse d'Exo vers le couloir Nano. Fuze joue la trappe au-dessus d'Exo."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -5241,7 +5465,11 @@
             "wamai",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mute, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Azami ni Castle chez les randoms, demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
+          "conseils": {
+            "2": "Mute tient Kids (trou de rotation vers Attic, trou au pied). Smoke ancre dans Dorms, trou de visée vers Game Room.",
+            "3": "Azami dans Attic, renforce le 2F de Big Tower.",
+            "5": "Wamai dans Game Room, Walk-in renforcé. Vigil renforce Trophy/Armory puis roam Armory."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -5295,7 +5523,11 @@
             "wamai",
             "mozzie"
           ],
-          "randoms": "Si un random a déjà Mute, pars sur Bandit (il électrifie les murs renforcés). En duo, personne sur Azami ou Castle ? Demande à l'un d'eux de le prendre. Azami bouche les ouvertures avec une barrière pare-balles.",
+          "conseils": {
+            "2": "Mute ancre dans Kitchen, murs est (Meeting Hall) renforcés avec trou de visée. Smoke joue Kids au 2F, au-dessus du site.",
+            "3": "Azami dans Showers, mur ouest renforcé ; trous de rotation Showers/Dining/Kitchen.",
+            "5": "Wamai tient le 2F de Small Tower. Mozzie roam Attic."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -5349,7 +5581,11 @@
             "mozzie",
             "skopos"
           ],
-          "randoms": "Si un random a déjà Smoke, prends Tachanka. En duo, si aucun random ne prend Denari ou Thorn, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Smoke ancre dans Supply côté est (mur Bunker renforcé), trous de rotation Supply/Laundry. Jäger côté ouest de Laundry, trous de visée.",
+            "3": "Denari côté Electric, murs d'Electric renforcés avec trou de visée.",
+            "5": "Mozzie renforce la trappe de Laundry Storage, tient Lobby Stairs. Skopós renforce les trappes Supply/Freezer, tient Big Tower Stairs."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -5405,7 +5641,11 @@
             "ash",
             "gridlock"
           ],
-          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, s'il n'y a ni Zofia ni Buck chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez dans l'ordre Armory, Big Tower, Trophy, Game Room. Ace ouvre par le Walk-in, plant dans Game Room. Maverick ouvre Big Tower 2F.",
+            "3": "Zofia entre par l'ouest dans Dorms pendant le plant.",
+            "5": "Ash ouvre Armory puis Trophy. Gridlock tient Attic."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -5459,7 +5699,11 @@
             "ying",
             "capitao"
           ],
-          "randoms": "Si un random a déjà Thermite, prends Ace (sa SELMA n'est pas bloquée par les brouilleurs de Mute). En duo, personne sur Zofia ou Ash ? Demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Thermite ouvre le mur ouest de Dining depuis Small Tower, plant dans Dining coin sud-ouest. Dokkaebi entre côté Kitchen par Big Tower.",
+            "3": "Zofia ouvre le mur ouest de Showers depuis Small Tower.",
+            "5": "Ying pousse Showers par le couloir. Capitão entre par la fenêtre nord de Dining."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -5512,7 +5756,11 @@
             "gridlock",
             "capitao"
           ],
-          "randoms": "Si un random a déjà Hibana, pars sur Ace. En duo, si aucun random ne prend Ying ou Blitz, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez Meeting Hall et Security au 1F et ouvrez-y. Hibana plant dans Supply côté Electric, Zofia pousse par le couloir de Supply.",
+            "3": "Ying descend côté Pillar, exécution synchronisée avec l'équipe.",
+            "5": "Gridlock entre par Bunker (est). Capitão descend par Freezer Stairs vers Laundry."
+          },
           "origine": "OLYCITY"
         }
       ]
@@ -5577,8 +5825,8 @@
     ],
     "bans": {
       "atk": [
-        "solidsnake",
         "ace",
+        "solidsnake",
         "thatcher"
       ],
       "def": [
@@ -5640,7 +5888,6 @@
             "valkyrie",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Kaid, prends Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Frost ni Ela chez les randoms, demande à l'un d'eux de le prendre.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
           "periode": "« Ranked Y11S3 »",
@@ -5697,7 +5944,6 @@
             "fenrir",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Tubarão, joue Mute (ses brouilleurs empêchent Thermite de déclencher ses charges). En duo, personne sur Aruni ou Wamai ? Demande à l'un d'eux de le prendre.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
           "periode": "« Ranked Y11S3 »",
@@ -5754,7 +6000,6 @@
             "melusi",
             "pulse"
           ],
-          "randoms": "Si un random a déjà Bandit, prends Mute (ses brouilleurs empêchent Thermite de déclencher ses charges). En duo, si aucun random ne prend Castle ou Goyo, demande à l'un d'eux de le prendre.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
           "periode": "« Ranked Y11S3 »",
@@ -5811,7 +6056,6 @@
             "noor",
             "pulse"
           ],
-          "randoms": "Si un random a déjà Kaid, pars sur Bandit (il électrifie les murs renforcés). En duo, s'il n'y a ni Goyo ni Castle chez les randoms, demande à l'un d'eux de le prendre.",
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/outback",
           "periode": "« Ranked Y11S3 »",
@@ -5870,7 +6114,6 @@
             "zofia",
             "ying"
           ],
-          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, personne sur Iana ou Solid Snake ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -5924,7 +6167,6 @@
             "ying",
             "glaz"
           ],
-          "randoms": "Si un random a déjà Thermite, joue Hibana. En duo, si aucun random ne prend Buck ou Sledge, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -5977,7 +6219,6 @@
             "zofia",
             "ying"
           ],
-          "randoms": "Si un random a déjà Thermite, prends Hibana. En duo, s'il n'y a ni Iana ni Solid Snake chez les randoms, demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         },
         {
@@ -6030,7 +6271,6 @@
             "ying",
             "glaz"
           ],
-          "randoms": "Si un random a déjà Thermite, pars sur Hibana. En duo, personne sur Zofia ou Buck ? Demande à l'un d'eux de le prendre.",
           "origine": "OLYCITY"
         }
       ]
@@ -6181,7 +6421,11 @@
             "mozzie",
             "solis"
           ],
-          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, si aucun random ne prend Wamai ou Jäger, demande à l'un d'eux de le prendre. Jäger détruit les projectiles adverses ; Wamai les attire sur son Mag-NET, où ils explosent. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Mira ancre dans Aviator, mur ouest renforcé avec trou de visée. Azami tient la salle ouest du site et renforce ses murs.",
+            "3": "Wamai tient le couloir en L au nord, murs nord renforcés avec trous au pied.",
+            "5": "Mozzie côté Statuary (double porte renforcée). Solis tient Astronomy."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -6233,7 +6477,11 @@
             "solis",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mira, joue Maestro. En duo, s'il n'y a ni Mozzie ni Valkyrie chez les randoms, demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Mira ancre dans Astronomy, mur Trophy/Astronomy renforcé (trou de visée, trous de rotation). Wamai côté Master, mur de Statuary renforcé.",
+            "3": "Mozzie tient Aviator, à l'ouest.",
+            "5": "Solis renforce la double porte côté palier. Vigil renforce le Walk-in puis roam côté Bar."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -6287,7 +6535,11 @@
             "mozzie",
             "vigil"
           ],
-          "randoms": "Si un random a déjà Mira, prends Maestro. En duo, personne sur Thorn ou Melusi ? Demande à l'un d'eux de le prendre. Pas d'anti-brèche dans la compo : réclame un Bandit ou un Kaid aux randoms.",
+          "conseils": {
+            "2": "Mira ancre dans Old Office, mur Garage renforcé (trou de visée), rotation vers Art Storage. Wamai joue Boiler, murs du Garage renforcés.",
+            "3": "Thorn dans Wine, murs Wine/Art Storage renforcés avec trous de rotation.",
+            "5": "Mozzie renforce les trappes d'Art Storage et tient l'Arch hallway. Vigil renforce la trappe au nord d'Old Office puis tient Back Stairs."
+          },
           "origine": "OLYCITY"
         }
       ],
@@ -6343,7 +6595,11 @@
             "blackbeard",
             "nomad"
           ],
-          "randoms": "Si un random a déjà Ace, pars sur Thermite. En duo, si aucun random ne prend Zofia ou Ash, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Prenez l'est (Trophy/Statuary) puis le palier de Red Stairs. Ace entre dans Aviator, plant côté escalier. Zofia entre par la fenêtre ouest.",
+            "3": "Snake tient Red Stairs et le palier, attention aux défenseurs en dessous.",
+            "5": "Blackbeard ouvre le mur depuis le couloir en L. Nomad tient le palier contre les flancs."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -6397,7 +6653,11 @@
             "blackbeard",
             "flores"
           ],
-          "randoms": "Si un random a déjà Hibana, prends Ace. En duo, s'il n'y a ni Zofia ni Ash chez les randoms, demande à l'un d'eux de le prendre.",
+          "conseils": {
+            "2": "Hibana entre par Master Bedroom et ouvre le mur de Statuary, plant dans Statuary. Zofia prend Astronomy par l'extérieur est.",
+            "3": "Snake entre aussi par Astronomy puis couvre le côté Salle de bains.",
+            "5": "Blackbeard passe par le Walk-in et ouvre vers Salle de bains. Flores prend Trophy ou Master Bedroom puis tient le palier."
+          },
           "origine": "OLYCITY"
         },
         {
@@ -6449,7 +6709,11 @@
             "zofia",
             "buck"
           ],
-          "randoms": "Si un random a déjà Ace, joue Thermite. En duo, personne sur Twitch ou Kali ? Demande à l'un d'eux de le prendre. Le drone de Twitch détruit les gadgets défensifs.",
+          "conseils": {
+            "2": "Clear le 1F ensemble d'abord. Ace ouvre Old Office depuis le Garage avec l'EMP de Thatcher, plant dans Old Office côté sud-est.",
+            "3": "Twitch descend par l'escalier près du Boiler vers Old Office.",
+            "5": "Zofia descend par Back Stairs et presse Art Storage par l'Arch hallway. Buck pousse par Wine vers Art Storage."
+          },
           "origine": "OLYCITY"
         }
       ]

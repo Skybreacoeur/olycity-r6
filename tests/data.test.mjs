@@ -49,7 +49,7 @@ const agent = (id, alt) => ({ id, poste: 'p', alt: [alt] });
 const goodDef = () => ({
   site: 'S', origine: 'OLYCITY',
   agents: [agent('d1', 'd6'), agent('d2', 'd6'), agent('d3', 'd6'), agent('d4', 'd6'), agent('d5', 'd1')],
-  priorite: ['d3', 'd1', 'd2', 'd5', 'd4'], randoms: 'Si un random a déjà d3, prends d6.',
+  priorite: ['d3', 'd1', 'd2', 'd5', 'd4'],
 });
 const mini = compo => [{
   slug: 'x', nom: 'X', nomEn: 'X', pro: false, etages: [], equilibre: null, sites: [],
@@ -68,7 +68,7 @@ test('chaque compo a 5 agents distincts du bon camp, chacun avec une alternative
   assert.ok(validateMaps(mini(noSrc), ops).length > 0, 'sans origine ni source');
 });
 
-test('priorite : permutation exacte des 5 titulaires ; randoms non vide ; choix OLYCITY', () => {
+test('priorite : permutation exacte des 5 titulaires ; choix OLYCITY', () => {
   assert.deepEqual(validateMaps(mini(goodDef()), ops), []);
   const cas = {
     'sans priorite': c => { delete c.priorite; },
@@ -76,17 +76,51 @@ test('priorite : permutation exacte des 5 titulaires ; randoms non vide ; choix 
     '6 ids': c => { c.priorite.push('d6'); },
     'doublon': c => { c.priorite[1] = 'd3'; },
     'remplaçant au lieu d’un titulaire': c => { c.priorite[4] = 'd6'; },
-    'randoms vide': c => { c.randoms = '  '; },
-    'sans randoms': c => { delete c.randoms; },
     'origine non OLYCITY': c => { c.origine = 'Gemi'; },
   };
   for (const [nom, casser] of Object.entries(cas)) {
     const c = goodDef(); casser(c);
-    assert.ok(validateMaps(mini(c), ops).some(e => /priorite|randoms/.test(e)), nom);
+    assert.ok(validateMaps(mini(c), ops).some(e => /priorite/.test(e)), nom);
   }
 });
 
-test('données : chaque compo a sa priorite et sa phrase randoms ; défense = anti-brèche d’abord, attaque = ouverture d’abord', () => {
+test('conseils : facultatifs, clés 2 / 3 / 5 seulement, chaînes (vides permises) de 160 caractères au plus', () => {
+  const avec = conseils => ({ ...goodDef(), conseils });
+  assert.deepEqual(validateMaps(mini(goodDef()), ops), [], 'sans conseils');
+  assert.deepEqual(validateMaps(mini(avec({ 2: 'Bandit au coffre.', 3: '', 5: 'x'.repeat(160) })), ops), []);
+  assert.deepEqual(validateMaps(mini(avec({ 3: 'Seulement à 3.' })), ops), [], 'clés partielles');
+  const cas = {
+    'clé 4': { 4: 'non' },
+    'clé texte': { duo: 'non' },
+    'nombre': { 2: 12 },
+    'null': { 2: null },
+    '161 caractères': { 5: 'x'.repeat(161) },
+  };
+  for (const [nom, cs] of Object.entries(cas)) assert.ok(validateMaps(mini(avec(cs)), ops).some(e => /conseil/.test(e)), nom);
+  for (const cs of [null, 'texte', ['a']]) assert.ok(validateMaps(mini(avec(cs)), ops).some(e => /conseils/.test(e)), String(cs));
+});
+
+test('conseils : chaque ligne ne nomme que nos N premiers picks (2 → priorite[0..1], 3 → [0..2], 5 → les 5)', () => {
+  const avec = conseils => ({ ...goodDef(), conseils }); // priorite d3, d1, d2, d5, d4
+  assert.deepEqual(validateMaps(mini(avec({ 2: 'd3 ancre, d1 tient.', 3: 'd2 roam.', 5: 'd5 et d4 tiennent.' })), ops), []);
+  const hors = (cs, nom) => validateMaps(mini(avec(cs)), ops).filter(e => new RegExp(`nomme ${nom}, hors`).test(e));
+  assert.equal(hors({ 2: 'd2 ancre.' }, 'd2').length, 1, '3e pick dans la ligne 2');
+  assert.equal(hors({ 3: 'd5 roam.' }, 'd5').length, 1, '4e pick dans la ligne 3');
+  assert.deepEqual(hors({ 5: 'd6 roam.' }, 'd6').length, 1, 'remplaçant hors titulaires');
+  assert.deepEqual(validateMaps(mini(avec({ 2: 'a1 entre par là.' })), ops), [], 'un agent adverse peut être cité');
+  assert.deepEqual(validateMaps(mini(avec({ 2: 'xd2, d2x : pas des noms.' })), ops), [], 'mot entier seulement');
+  const snake = [...ops, { id: 'solidsnake', nom: 'Solid Snake', camp: 'def', role: 'r', icone: '' }];
+  assert.ok(validateMaps(mini(avec({ 2: 'Snake tient.' })), snake).some(e => /nomme Solid Snake/.test(e)), 'forme courte « Snake »');
+});
+
+test('compos : chaque bombsite de compo existe dans sites[].nom quand la map liste ses bombsites', () => {
+  const avecSites = (noms, compo = goodDef()) => mini(compo).map(m => ({ ...m, sites: noms.map(nom => ({ nom, etage: 'rdc' })) }));
+  assert.deepEqual(validateMaps(avecSites(['S']), ops), []);
+  assert.deepEqual(validateMaps(mini(goodDef()), ops), [], 'sites non renseignés : pas de contrôle');
+  assert.ok(validateMaps(avecSites(['Autre']), ops).some(e => /compo sur « S », absent des bombsites/.test(e)));
+});
+
+test('données : chaque compo a sa priorite, plus de phrase randoms ; défense = anti-brèche d’abord, attaque = ouverture d’abord', () => {
   let n = 0;
   for (const m of maps) for (const camp of ['def', 'atk']) for (const c of m.compos[camp]) {
     n++;
@@ -94,8 +128,7 @@ test('données : chaque compo a sa priorite et sa phrase randoms ; défense = an
     const premier = camp === 'def' ? 'Anti-brèche' : 'Ouverture';
     if (c.agents.some(a => a.poste === premier)) assert.equal(poste(c.priorite[0]), premier, `${m.slug} ${camp} ${c.site}`);
     if (camp === 'atk' && c.agents.some(a => a.poste === 'Soutien brèche')) assert.equal(poste(c.priorite[1]), 'Soutien brèche', `${m.slug} ${c.site}`);
-    assert.match(c.randoms, /^Si un random a déjà /, `${m.slug} ${camp} ${c.site}`);
-    assert.ok(!/—/.test(c.randoms));
+    assert.ok(!('randoms' in c), `${m.slug} ${camp} ${c.site} : champ « randoms » retiré`);
   }
   assert.equal(n, 96);
 });
@@ -223,7 +256,7 @@ test('agents très bannis (Mira, Solid Snake, Kaid, Ace) : 2 remplaçants ; remp
   assert.deepEqual([...TRES_BANNIS].sort(), ['ace', 'kaid', 'mira', 'solidsnake']);
   const tres = { site: 'S', origine: 'OLYCITY', agents: [
     { id: 'mira', poste: 'Ancre', alt: ['maestro'] }, agent('d2', 'd6'), agent('d3', 'd6'), agent('d4', 'd6'), agent('d5', 'd1')],
-    priorite: ['mira', 'd2', 'd3', 'd4', 'd5'], randoms: 'Si un random a déjà Mira, prends Maestro.' };
+    priorite: ['mira', 'd2', 'd3', 'd4', 'd5'] };
   const opsMira = [...ops, { id: 'mira', nom: 'Mira', camp: 'def', role: 'r' }, { id: 'maestro', nom: 'Maestro', camp: 'def', role: 'r' }, { id: 'doc', nom: 'Doc', camp: 'def', role: 'r' }];
   assert.ok(validateMaps(mini(tres), opsMira).some(e => e.includes('2 remplaçants')), 'Mira avec 1 seul remplaçant');
   tres.agents[0].alt = ['maestro', 'doc'];
@@ -252,7 +285,7 @@ test('étages des bombsites conformes à R6S Gemi Tactics recoupé avec Fandom e
     clubhouse: { 'Chambre / Salle de sport': '1', "Vidéosurveillance / Salle de l'argent": '1', 'Armurerie / Église': 'ss' },
     coastline: { 'Narguilé / Billard': '1', 'Penthouse / Cinéma': '1', 'Cuisine / Service': 'rdc' },
     consulate: { 'Salle de réunion / Bureau du consul': '1', 'Hall / Piano': 'rdc', 'Garage / Cafétéria': 'ss' },
-    fortress: { 'Bureau du commandant / Salle de bains': '1', 'Dortoir / Briefing': '1', 'Cuisine / Cafétéria': 'rdc' },
+    fortress: { 'Bureau du commandant / Salle de bains': '1', 'Dortoir / Salle de jeux': '1', "Salle d'attente / Cafétéria": 'rdc' },
     kafe: { 'Bar / Salon cocktail': '2', 'Cheminée / Salle de lecture': '1', 'Service / Cuisine': 'rdc' },
     lair: { 'Contrôle principal / Salle R6': '1', 'Dortoir / Briefing': 'rdc', 'Décontamination / Sécurité': 'ss' },
     nighthavenlabs: { 'Commandement / Serveurs': '1', 'Cuisine / Cafétéria': 'rdc', 'Assemblage / Cuve': 'ss' },
@@ -278,4 +311,19 @@ test('visuels Ubisoft : badge WebP pour chaque agent, visuel ≤ 300 Ko et vigne
     assert.ok(statSync(new URL(m.visuel, root)).size <= 300 * 1024, m.visuel);
     assert.ok(statSync(new URL(m.vignette, root)).size > 0, m.vignette);
   }
+});
+
+test('« Si banni » face à Ace : en défense, l’anti-brèche (Bandit, Mute, Kaid) n’a pas Mute en 1er remplaçant si l’attaque du même site ouvre avec Ace', () => {
+  // Ubisoft, notes des designers Y10S4 : les brouilleurs de Mute n’arrêtent pas la SELMA d’Ace ; Kaid ou Bandit d’abord.
+  const ANTI_BRECHE = ['bandit', 'mute', 'kaid'];
+  let vus = 0;
+  for (const m of maps) for (const c of m.compos.def) {
+    if (!m.compos.atk.some(a => a.site === c.site && a.priorite[0] === 'ace')) continue;
+    for (const a of c.agents) {
+      if (!ANTI_BRECHE.includes(a.id)) continue;
+      vus++;
+      assert.notEqual(a.alt[0], 'mute', `${m.slug} ${c.site} : ${a.id} a Mute en 1er remplaçant face à Ace`);
+    }
+  }
+  assert.ok(vus > 0, 'aucun site défense face à une attaque Ace');
 });
