@@ -27,7 +27,8 @@ export function topOperators(operators, maps, camp, limit = TOP) {
     .slice(0, limit);
 }
 
-/** Lignes du tableau : agents ayant un taux de ban officiel ou une place de titulaire dans nos compos. */
+/** Lignes du tableau : agents ayant un taux de ban officiel (top 10 Ubisoft) ou une place de titulaire dans nos compos.
+ *  Hors top 10 : pas de taux (null), jamais de valeur d'une saison plus ancienne. */
 export function agentRows(operators, season, maps) {
   const rows = new Map();
   const ligne = (id, camp) => {
@@ -87,7 +88,7 @@ export function renderAgents(operators, season, maps, { tri = 'ban', camp = 'tou
     const mapsTxt = r.maps.map(m => /^[\w-]+$/.test(m.slug) ? `<a href="index.html?m=${esc(m.slug)}">${esc(m.nom)}</a>` : esc(m.nom)).join(', ');
     return `<tr data-camp="${esc(r.camp)}">
       <th scope="row" class="col-agent">${badge(operators, r.id, { size: 40 })}<span class="agent-txt"><span class="agent-nom">${esc(r.nom)}</span><span class="camp-label" data-camp="${esc(r.camp)}">${CAMP_LABEL[r.camp] ?? esc(r.camp)}</span></span></th>
-      <td class="col-ban">${pct === null ? '<span class="vide" aria-label="Pas de taux relevé">—</span>'
+      <td class="col-ban">${pct === null ? '<span class="vide" title="Hors du top 10 publié par Ubisoft" aria-label="Hors top 10">—</span>'
         : `<span class="ban-cell"><span class="ban-piste" aria-hidden="true"><span class="ban-barre" style="width:${pct}%"></span></span><span class="ban-pct num">${esc(r.ban)} %</span></span>`}</td>
       <td class="col-compos num">${r.compos ? esc(r.compos) : '<span class="vide">0</span>'}${r.bannisPar ? `<span class="ban-olycity">banni sur ${esc(r.bannisPar)} map${r.bannisPar > 1 ? 's' : ''}</span>` : ''}</td>
       <td class="col-maps">${mapsTxt || '<span class="vide">—</span>'}</td></tr>`;
@@ -99,6 +100,6 @@ export function renderAgents(operators, season, maps, { tri = 'ban', camp = 'tou
       <caption class="sr-only">Agents : taux de ban officiel, nombre de compos OLYCITY où l'agent est titulaire, maps concernées</caption>
       <thead><tr>${th('nom', 'Agent', 'col-agent')}${th('ban', 'Ban %', 'col-ban')}${th('compos', 'Compos', 'col-compos')}<th scope="col" class="col-maps">Maps</th></tr></thead>
       <tbody>${corps}</tbody></table></div>
-    <div class="sources"><p class="prov"><strong>Ban %</strong> : ${provBans(season)} (saison précédente).</p>
+    <div class="sources"><p class="prov"><strong>Ban %</strong> : ${provBans(season)} (saison précédente). Ubisoft ne publie que le top 10 par camp : « — » = hors top 10.</p>
       <p class="prov"><strong>Compos</strong> : nos compos où l'agent est titulaire. <span class="tag-olycity">Choix OLYCITY</span></p></div>`;
 }

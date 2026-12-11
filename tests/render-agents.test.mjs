@@ -16,10 +16,11 @@ test('tableau : taux de ban officiels en barres (badge alt = nom), période et s
   for (const camp of ['atk', 'def']) for (const t of season.bans[camp].taux) {
     assert.ok(html.includes(`src="assets/agents/${t.id}.webp" alt="${t.nom}"`), t.id);
   }
-  assert.match(html, /Solid Snake[\s\S]*?58 %/);
-  assert.match(html, /Mira[\s\S]*?89 %/);
-  assert.match(html, /class="ban-barre" style="width:89%"/);
-  assert.match(html, /Y11S3\.1 · classé PC Platine\+/);
+  assert.match(html, /Solid Snake[\s\S]*?53 %/);
+  assert.match(html, /Mira[\s\S]*?87 %/);
+  assert.match(html, /class="ban-barre" style="width:87%"/);
+  assert.match(html, /Y11S3\.3 · classé PC Platine\+/);
+  assert.doesNotMatch(html, /Y11S3\.1|designers-notes-y11s3-midseason/, 'plus aucun taux Y11S3.1');
   assert.match(html, /href="https:\/\/www\.ubisoft\.com[^"]*designers-notes[^"]*"/);
   assert.match(html, /<table class="outil-table">[\s\S]*<caption class="sr-only">/);
 });
@@ -29,8 +30,8 @@ test('tri par défaut : ban % décroissant (aria-sort), agents sans taux en fin'
   assert.match(html, /<th scope="col" class="col-ban" aria-sort="descending"><button type="button" class="tri" data-tri="ban">/);
   const noms = lignes(html).map(nomLigne);
   assert.deepEqual(noms.slice(0, 3), ['Mira', 'Solid Snake', 'Kaid']);
-  const sansTaux = lignes(html).findIndex(tr => tr.includes('Pas de taux relevé'));
-  assert.ok(sansTaux > 0 && lignes(html).slice(sansTaux).every(tr => tr.includes('Pas de taux relevé')));
+  const sansTaux = lignes(html).findIndex(tr => tr.includes('Hors top 10'));
+  assert.ok(sansTaux > 0 && lignes(html).slice(sansTaux).every(tr => tr.includes('Hors top 10')));
 });
 
 test('tri par compos et par nom, filtre de camp (aria-pressed)', () => {

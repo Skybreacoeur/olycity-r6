@@ -25,8 +25,8 @@ function checkSourced(obj, where, errors, { needUrl }) {
   }
 }
 
-/** Agents les plus bannis en classé (Ubisoft, Y11S3.1 · classé PC Platine+ : Mira 89 %, Solid Snake 58 %,
- *  Kaid 50 %, Ace 44 %) : titulaires, ils doivent avoir au moins 2 remplaçants. */
+/** Agents les plus bannis en classé (Ubisoft, Designer's Notes Y11S4, données Y11S3.3 · classé PC Platine+ :
+ *  Mira 87 %, Solid Snake 53 %, Kaid 52 %, Ace 43 %) : titulaires, ils doivent avoir au moins 2 remplaçants. */
 export const TRES_BANNIS = ['mira', 'solidsnake', 'kaid', 'ace'];
 /** Nombre maximal de bans conseillés par camp et par map (ordre de priorité). */
 export const MAX_BANS = 3;

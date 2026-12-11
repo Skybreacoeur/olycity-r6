@@ -178,9 +178,9 @@ test('carte de compo : titre court + « Choix OLYCITY » + sélecteur, BANS du c
   // En attaque, on bannit des défenseurs.
   assert.equal((atk.match(/<li class="ban" data-camp="def">/g) ?? []).length, 3);
   assert.deepEqual(ordre(atk), ['mira', 'kaid', 'bandit'], 'Banque en attaque : Mira avant tout');
-  assert.match(atk, /les plus bannis : Solid Snake \(<span class="num">58 %<\/span>\) et Ace/);
+  assert.match(atk, /les plus bannis : Solid Snake \(<span class="num">53 %<\/span>\) et Ace/);
   // Source des taux affichés une seule fois (même page Ubisoft pour les deux camps).
-  assert.equal((atk.match(/designers-notes-y11s3-midseason-update/g) ?? []).length, 1);
+  assert.equal((atk.match(/y11s4-designers-notes/g) ?? []).length, 1);
   assert.doesNotMatch(card, /aux deux équipes/);
   assert.ok(card.indexOf('comp-bans') < card.indexOf('<h3 class="comp-label">Picks</h3>'), 'BANS avant PICKS');
   assert.match(html, /<details class="notes"><summary>/);
@@ -214,7 +214,7 @@ test('sélecteur « On est 2 · 3 · 5 » : groupe étiqueté, boutons aria-pres
 });
 
 test('à 2 et 3 : nos N premiers picks dans l’ordre de priorite (rang, remplaçants), les autres en petit', () => {
-  assert.deepEqual(bankDef1.priorite, ['bandit', 'mira', 'wamai', 'castle', 'mozzie']);
+  assert.deepEqual(bankDef1.priorite, ['bandit', 'wamai', 'castle', 'mira', 'mozzie']);
   for (const n of [2, 3]) {
     const html = renderCompo(bankDef1, 'def', operators, '1er', { stack: n });
     assert.match(html, new RegExp(`<article class="compo" data-camp="def" data-stack="${n}">`));
@@ -350,7 +350,7 @@ test('bans : liste de la map incomplète → complément par les taux Ubisoft (a
   const ordre = [...def.matchAll(/assets\/agents\/(\w+)\.webp/g)].map(x => x[1]);
   assert.deepEqual(ordre, ['thermite', 'solidsnake', 'ace']);
   assert.equal((def.match(/Choix OLYCITY/g) ?? []).length, 1);
-  assert.match(def, /alt="Solid Snake"[\s\S]*?58 %<\/span> des parties/);
+  assert.match(def, /alt="Solid Snake"[\s\S]*?53 %<\/span> des parties/);
   const trop = { ...full, bans: { atk: ['ace', 'ace', 'ram', 'thermite', 'fuze'], def: ['mira'], origine: 'OLYCITY' } };
   const t = section(renderCompos(trop, operators, { season }), /<div class="ban-bloc" data-camp="def"[\s\S]*?<\/p><\/div>/);
   assert.deepEqual([...t.matchAll(/assets\/agents\/(\w+)\.webp/g)].map(x => x[1]), ['ace', 'ram', 'thermite']);

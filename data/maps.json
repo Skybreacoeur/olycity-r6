@@ -70,12 +70,12 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -93,8 +93,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -108,15 +108,15 @@
           ],
           "priorite": [
             "bandit",
-            "mira",
             "wamai",
             "castle",
+            "mira",
             "mozzie"
           ],
           "conseils": {
-            "2": "Mira ancre dans la petite salle sous CEO : murs renforcés vers CEO et la salle ouest, trous de rotation. Bandit tient Ascenseur 2F.",
-            "3": "Wamai tient le couloir sud du 2F : murs de la salle sud renforcés, trou au pied.",
-            "5": "Castle tient le Lounge. Mozzie renforce le mur CEO côté Skylight 2F puis roam côté Lobby."
+            "2": "Bandit tient Ascenseur 2F. Wamai tient le couloir sud du 2F : murs de la salle sud renforcés, trou au pied.",
+            "3": "Castle tient le Lounge.",
+            "5": "Mira ancre dans la petite salle sous CEO : murs renforcés vers CEO et la salle ouest. Mozzie renforce le mur CEO côté Skylight 2F puis roam côté Lobby."
           },
           "origine": "OLYCITY"
         },
@@ -141,7 +141,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -191,7 +191,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -214,23 +214,23 @@
               ]
             },
             {
-              "id": "kaid",
+              "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "bandit",
-                "mute"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
-            "kaid",
+            "bandit",
             "smoke",
             "maestro",
             "tachanka",
             "wamai"
           ],
           "conseils": {
-            "2": "Kaid renforce les trappes Garage et Vault. Smoke tient Server Stairs, trappe au-dessus de CCTV renforcée.",
+            "2": "Bandit renforce les trappes Garage et Vault. Smoke tient Server Stairs, trappe au-dessus de CCTV renforcée.",
             "3": "Maestro côté Ascenseur/porte du Vault, mur de Lockers renforcé avec trou de visée.",
             "5": "Tachanka au coin de Lockers, trous de rotation CCTV/couloir/Lockers. Wamai dans Server, trappe de Server renforcée."
           },
@@ -303,8 +303,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -361,8 +361,8 @@
               "id": "thermite",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "hibana"
+                "hibana",
+                "ace"
               ]
             },
             {
@@ -500,11 +500,11 @@
           "site": "Casiers de l'armurerie / Archives",
           "agents": [
             {
-              "id": "tachanka",
+              "id": "thorn",
               "poste": "Ancre",
               "alt": [
-                "smoke",
-                "warden"
+                "melusi",
+                "smoke"
               ]
             },
             {
@@ -532,7 +532,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -541,13 +541,13 @@
           ],
           "priorite": [
             "mute",
-            "tachanka",
+            "thorn",
             "azami",
             "wamai",
             "goyo"
           ],
           "conseils": {
-            "2": "Tachanka ancre dans Archives (trou de visée côté ouest). Mute tient East Stairs, murs est d'Offices renforcés avec trou au pied.",
+            "2": "Mute tient East Stairs, murs est d'Offices renforcés avec trou au pied.",
             "3": "Azami côté Security, renforce les murs du couloir en L et de Break Room.",
             "5": "Wamai près de Fountain, renfos East Balcony/Offices. Goyo tient Armory, mur sud avec trou de visée."
           },
@@ -557,11 +557,11 @@
           "site": "Ventilation / Atelier",
           "agents": [
             {
-              "id": "tachanka",
+              "id": "thorn",
               "poste": "Ancre",
               "alt": [
-                "smoke",
-                "warden"
+                "melusi",
+                "smoke"
               ]
             },
             {
@@ -584,29 +584,29 @@
               "id": "mute",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "tubarao"
+                "tubarao",
+                "kaid"
               ]
             },
             {
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "tubarao"
+                "tubarao",
+                "kaid"
               ]
             }
           ],
           "priorite": [
             "bandit",
             "mute",
-            "tachanka",
+            "thorn",
             "azami",
             "pulse"
           ],
           "conseils": {
             "2": "Bandit (Archives) et Mute (Armory) jouent le 2F au-dessus du site, murs de l'Armory renforcés.",
-            "3": "Tachanka ancre côté Server/Ventilation, trous au pied et trou de rotation.",
+            "3": "",
             "5": "Azami au 2F côté Armory. Pulse dans Workshop, mur Workshop/Bathroom renforcé."
           },
           "origine": "OLYCITY"
@@ -615,11 +615,11 @@
           "site": "Toilettes / Guichets",
           "agents": [
             {
-              "id": "tachanka",
+              "id": "thorn",
               "poste": "Ancre",
               "alt": [
-                "smoke",
-                "warden"
+                "melusi",
+                "smoke"
               ]
             },
             {
@@ -657,13 +657,13 @@
           ],
           "priorite": [
             "mute",
-            "tachanka",
+            "thorn",
             "goyo",
             "pulse",
             "vigil"
           ],
           "conseils": {
-            "2": "Tachanka ancre dans Bathroom, trous de rotation vers Workshop et Tellers. Mute renforce les trappes Workshop/Bathroom, tient East Stairs.",
+            "2": "Mute renforce les trappes Workshop/Bathroom, tient East Stairs.",
             "3": "Goyo au carrefour 5 voies, murs Tellers/Main Lobby et Passport renforcés.",
             "5": "Pulse tient Server (renfos Server/Ventilation). Vigil roam Customs, renfos de Detention."
           },
@@ -736,8 +736,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -794,8 +794,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -954,7 +954,7 @@
             },
             {
               "id": "melusi",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "ela",
                 "frost"
@@ -1010,7 +1010,7 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "thunderbird"
@@ -1041,11 +1041,11 @@
           "site": "Bar / Salle des paris",
           "agents": [
             {
-              "id": "kaid",
+              "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "bandit",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -1074,7 +1074,7 @@
             },
             {
               "id": "melusi",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "smoke",
                 "ela"
@@ -1082,7 +1082,7 @@
             }
           ],
           "priorite": [
-            "kaid",
+            "bandit",
             "azami",
             "melusi",
             "aruni",
@@ -1128,16 +1128,16 @@
               ]
             },
             {
-              "id": "kaid",
+              "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "bandit",
-                "mute"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
-            "kaid",
+            "bandit",
             "tubarao",
             "castle",
             "goyo",
@@ -1218,11 +1218,11 @@
               ]
             },
             {
-              "id": "sens",
-              "poste": "Entrée",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "osa",
-                "montagne"
+                "kali",
+                "flores"
               ]
             },
             {
@@ -1252,8 +1252,8 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "ram",
-            "sens",
             "nomad",
             "rauora"
           ],
@@ -1269,8 +1269,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -1468,7 +1468,7 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
@@ -1489,32 +1489,32 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "thunderbird"
               ]
             },
             {
-              "id": "vigil",
-              "poste": "Roamer",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "caveira",
-                "skopos"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
-            "mira",
-            "azami",
+            "bandit",
             "jager",
-            "valkyrie",
-            "vigil"
+            "azami",
+            "mira",
+            "valkyrie"
           ],
           "conseils": {
-            "2": "Mira ancre dans Office, mur ouest renforcé avec trou de visée ; mur Office/Master ouvert et trous de rotation. Azami tient U1 côté Library.",
-            "3": "Jäger tient l'escalier nord à côté de Library.",
-            "5": "Valkyrie côté Solar (mur Solar/Salle de bains renforcé, trou au pied). Vigil renforce côté U2 puis roam."
+            "2": "Jäger tient l'escalier nord à côté de Library.",
+            "3": "Azami tient U1 côté Library.",
+            "5": "Mira ancre dans Office, mur ouest renforcé avec trou de visée. Valkyrie côté Solar (mur Solar/Salle de bains renforcé, trou au pied)."
           },
           "origine": "OLYCITY"
         },
@@ -1531,7 +1531,7 @@
             },
             {
               "id": "melusi",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "ela",
                 "thorn"
@@ -1539,7 +1539,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -1564,15 +1564,15 @@
           ],
           "priorite": [
             "mute",
-            "mira",
-            "doc",
             "wamai",
-            "melusi"
+            "melusi",
+            "mira",
+            "doc"
           ],
           "conseils": {
-            "2": "Mira ancre côté Gaming (mur ouest renforcé, trou de visée), trou de rotation Gaming/Bar. Mute roam au 2F côté U1, au-dessus du site.",
-            "3": "Doc tient Library au 2F, au-dessus du site.",
-            "5": "Wamai tient l'escalier vers le 2F. Melusi côté Closet, renfort au carrefour près du Bar."
+            "2": "Mute roam au 2F côté U1, au-dessus du site. Wamai tient l'escalier vers le 2F.",
+            "3": "Melusi côté Closet, renfort au carrefour près du Bar.",
+            "5": "Mira ancre côté Gaming (mur ouest renforcé, trou de visée), trou de rotation Gaming/Bar. Doc tient Library au 2F, au-dessus du site."
           },
           "origine": "OLYCITY"
         },
@@ -1584,15 +1584,15 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -1605,7 +1605,7 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "thunderbird"
@@ -1613,7 +1613,7 @@
             },
             {
               "id": "thorn",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "melusi",
                 "ela"
@@ -1622,15 +1622,15 @@
           ],
           "priorite": [
             "bandit",
-            "mira",
-            "azami",
             "jager",
+            "azami",
+            "mira",
             "thorn"
           ],
           "conseils": {
-            "2": "Bandit dans Snowmobile, murs ouest renforcés. Mira ancre dans Wine côté nord, trou de rotation vers Snowmobile.",
+            "2": "Bandit dans Snowmobile, murs ouest renforcés. Jäger tient Blue Stairs (renfos Wine/Fridge).",
             "3": "Azami tient la salle Blue et renforce le mur sud de Wine.",
-            "5": "Jäger tient Blue Stairs (renfos Wine/Fridge). Thorn renforce les trappes Connector et Wine puis tient l'escalier du petit lobby."
+            "5": "Mira ancre dans Wine côté nord, trou de rotation vers Snowmobile. Thorn renforce les trappes Connector et Wine puis tient l'escalier du petit lobby."
           },
           "origine": "OLYCITY"
         }
@@ -1656,11 +1656,11 @@
               ]
             },
             {
-              "id": "nomad",
-              "poste": "Flex",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "gridlock",
-                "fuze"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -1682,15 +1682,15 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "zofia",
             "solidsnake",
-            "blackbeard",
-            "nomad"
+            "blackbeard"
           ],
           "conseils": {
-            "2": "Prenez Library et U1. Ace ouvre le mur ouest d'Office depuis U1, plant dans Office côté ouest. Zofia entre par le balcon BBQ.",
-            "3": "Snake monte par le balcon de Master Bedroom et coupe la rotation côté Salle de bains.",
-            "5": "Blackbeard pousse Piano depuis U2, Nomad couvre Piano et l'escalier."
+            "2": "Prenez Library et U1. Ace ouvre le mur ouest d'Office depuis U1, plant dans Office côté ouest.",
+            "3": "Zofia entre par le balcon BBQ.",
+            "5": "Snake monte par le balcon de Master Bedroom et coupe la rotation côté Salle de bains. Blackbeard pousse Piano depuis U2."
           },
           "origine": "OLYCITY"
         },
@@ -1701,8 +1701,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -1799,14 +1799,14 @@
           "priorite": [
             "ace",
             "thatcher",
-            "solidsnake",
             "ram",
+            "solidsnake",
             "gridlock"
           ],
           "conseils": {
             "2": "Prenez le 1F, puis Ace ouvre le mur ouest de Snowmobile depuis l'extérieur avec l'EMP de Thatcher. Plant dans Snowmobile.",
-            "3": "Snake descend par l'escalier du Lobby et entre dans Snowmobile côté Cabinet.",
-            "5": "Ram joue la verticale sur Wine, trappe Connector ouverte. Gridlock descend par Blue Stairs."
+            "3": "Ram joue la verticale sur Wine, trappe Connector ouverte.",
+            "5": "Snake descend par l'escalier du Lobby et entre dans Snowmobile côté Cabinet. Gridlock descend par Blue Stairs."
           },
           "origine": "OLYCITY"
         }
@@ -1900,7 +1900,7 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
@@ -1912,11 +1912,11 @@
               ]
             },
             {
-              "id": "denari",
-              "poste": "Soutien / gadgets",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "thorn",
-                "thunderbird"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -1929,7 +1929,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -1937,16 +1937,16 @@
             }
           ],
           "priorite": [
-            "mira",
-            "azami",
+            "bandit",
             "wamai",
-            "denari",
+            "azami",
+            "mira",
             "ela"
           ],
           "conseils": {
-            "2": "Mira ancre côté Salle de bains, trous de rotation Salle de bains/Gym/Chambre. Azami renforce et tient les murs extérieurs de la Gym.",
-            "3": "Wamai tient l'est du 2F côté CCTV, murs extérieurs de CCTV renforcés.",
-            "5": "Denari tient Construction (renfos côté Logistique, trou de visée). Ela tient Cash et renforce le mur Cash/CCTV."
+            "2": "Wamai tient l'est du 2F côté CCTV, murs extérieurs de CCTV renforcés.",
+            "3": "Azami renforce et tient les murs extérieurs de la Gym.",
+            "5": "Mira ancre côté Salle de bains, trous de rotation Salle de bains/Gym/Chambre. Ela tient Cash et renforce le mur Cash/CCTV."
           },
           "origine": "OLYCITY"
         },
@@ -1971,7 +1971,7 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "thunderbird"
@@ -2016,7 +2016,7 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
@@ -2029,23 +2029,23 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
               ]
             },
             {
-              "id": "ela",
-              "poste": "Soutien / gadgets",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "melusi",
-                "thunderbird"
+                "mute",
+                "kaid"
               ]
             },
             {
               "id": "thorn",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "melusi",
                 "thunderbird"
@@ -2053,16 +2053,16 @@
             }
           ],
           "priorite": [
-            "mira",
-            "azami",
+            "bandit",
             "wamai",
-            "thorn",
-            "ela"
+            "azami",
+            "mira",
+            "thorn"
           ],
           "conseils": {
-            "2": "Mira dans l'Église, mur ouest renforcé avec trou de visée et trous au pied. Azami renforce les murs de l'accès Tunnel.",
-            "3": "Wamai côté Générateur, trappe au-dessus renforcée.",
-            "5": "Thorn renforce les trappes Armurerie et salle Moto puis roam Chambre 2F. Ela roam le 2F ouest."
+            "2": "Wamai côté Générateur, trappe au-dessus renforcée.",
+            "3": "Azami renforce les murs de l'accès Tunnel.",
+            "5": "Mira dans l'Église, mur ouest renforcé avec trou de visée et trous au pied. Thorn renforce les trappes Armurerie et salle Moto puis roam Chambre 2F."
           },
           "origine": "OLYCITY"
         }
@@ -2191,8 +2191,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -2332,7 +2332,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -2342,8 +2342,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -2398,7 +2398,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -2513,11 +2513,11 @@
               ]
             },
             {
-              "id": "grim",
-              "poste": "Info / drone",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "lion",
-                "iana"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -2539,14 +2539,14 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "dokkaebi",
-            "grim",
             "zofia",
             "ash"
           ],
           "conseils": {
-            "2": "Prenez VIP/Penthouse d'abord. Ace plante dans Billiards côté Aquarium. Dokkaebi pousse par le toit, Aquarium ou la grande fenêtre.",
-            "3": "Grim entre par l'extérieur ouest dans Hookah/Billiards.",
+            "2": "Prenez VIP/Penthouse d'abord. Ace plante dans Billiards côté Aquarium.",
+            "3": "Dokkaebi pousse par le toit, Aquarium ou la grande fenêtre.",
             "5": "Zofia pousse par Pottery et le couloir VIP. Ash entre par Aquarium."
           },
           "origine": "OLYCITY"
@@ -2587,25 +2587,25 @@
               ]
             },
             {
-              "id": "solidsnake",
-              "poste": "Info / drone",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "iana",
-                "lion"
+                "kali",
+                "twitch"
               ]
             }
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "dokkaebi",
             "zofia",
-            "ash",
-            "solidsnake"
+            "ash"
           ],
           "conseils": {
-            "2": "Prenez VIP par le nord. Ace plante dans Penthouse coin sud-ouest. Dokkaebi fait le tour par l'est (White Sofa) vers Penthouse.",
-            "3": "Zofia ouvre le couloir VIP et tient le couloir en L.",
-            "5": "Ash entre dans Penthouse par le nord. Snake prend l'autre côté par White Stairs."
+            "2": "Prenez VIP par le nord. Ace plante dans Penthouse coin sud-ouest.",
+            "3": "Dokkaebi fait le tour par l'est (White Sofa) vers Penthouse.",
+            "5": "Zofia ouvre le couloir VIP et tient le couloir en L. Ash entre dans Penthouse par le nord."
           },
           "origine": "OLYCITY"
         },
@@ -2616,8 +2616,8 @@
               "id": "thermite",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "hibana"
+                "hibana",
+                "ace"
               ]
             },
             {
@@ -2765,8 +2765,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -2808,12 +2808,12 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -2836,24 +2836,25 @@
               ]
             },
             {
-              "id": "skopos",
-              "poste": "Roamer",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "caveira"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
-            "mira",
+            "bandit",
             "wamai",
             "ela",
-            "vigil",
-            "skopos"
+            "mira",
+            "vigil"
           ],
           "conseils": {
-            "2": "Mira ancre dans Exhibition, mur Lobby/Exhibition renforcé avec trou de visée, trou de rotation vers Piano. Wamai tient West Corridor.",
+            "2": "Wamai tient West Corridor.",
             "3": "Ela dans Lounge, mur ouest de Lounge renforcé.",
-            "5": "Vigil et Skopós roam au 2F (Secretary, Back Stairs)."
+            "5": "Mira ancre dans Exhibition, mur Lobby/Exhibition renforcé avec trou de visée, trou de rotation vers Piano."
           },
           "origine": "OLYCITY"
         },
@@ -2861,11 +2862,11 @@
           "site": "Garage / Cafétéria",
           "agents": [
             {
-              "id": "tachanka",
+              "id": "melusi",
               "poste": "Ancre",
               "alt": [
-                "warden",
-                "doc"
+                "thorn",
+                "ela"
               ]
             },
             {
@@ -2893,24 +2894,25 @@
               ]
             },
             {
-              "id": "skopos",
-              "poste": "Roamer",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "caveira"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
+            "bandit",
             "smoke",
             "maestro",
-            "tachanka",
-            "vigil",
-            "skopos"
+            "melusi",
+            "vigil"
           ],
           "conseils": {
-            "2": "Smoke tient Pillar près du Garage, murs du Garage renforcés. Maestro côté Server, couloir Server et Electric renforcés.",
-            "3": "Tachanka ancre dans Cafeteria.",
-            "5": "Vigil et Skopós roam au 1F (Statue, Exhibition)."
+            "2": "Smoke tient Pillar près du Garage, murs du Garage renforcés.",
+            "3": "Maestro côté Server, couloir Server et Electric renforcés.",
+            "5": ""
           },
           "origine": "OLYCITY"
         }
@@ -2936,11 +2938,11 @@
               ]
             },
             {
-              "id": "gridlock",
-              "poste": "Flex",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "nomad",
-                "fuze"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -2962,15 +2964,15 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "zofia",
             "blackbeard",
-            "gridlock",
             "flores"
           ],
           "conseils": {
-            "2": "Ace ouvre Break Room depuis Consul (est), puis plant au sud de Meeting (petite salle côté terrasse). Zofia pousse par la terrasse sud.",
-            "3": "Blackbeard tient Straight Stairs côté Meeting.",
-            "5": "Gridlock ouvre le couloir de Meeting depuis Vending. Flores passe par le Skylight du toit vers Reception."
+            "2": "Ace ouvre Break Room depuis Consul (est), puis plant au sud de Meeting (petite salle côté terrasse).",
+            "3": "Zofia pousse par la terrasse sud.",
+            "5": "Blackbeard tient Straight Stairs côté Meeting. Flores passe par le Skylight du toit vers Reception."
           },
           "origine": "OLYCITY"
         },
@@ -2981,8 +2983,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -3038,8 +3040,8 @@
               "id": "thermite",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "hibana"
+                "hibana",
+                "ace"
               ]
             },
             {
@@ -3171,7 +3173,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -3220,11 +3222,11 @@
           "site": "Dortoir / Salle de jeux",
           "agents": [
             {
-              "id": "tachanka",
+              "id": "thorn",
               "poste": "Ancre",
               "alt": [
-                "warden",
-                "doc"
+                "melusi",
+                "ela"
               ]
             },
             {
@@ -3239,8 +3241,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -3263,13 +3265,13 @@
           "priorite": [
             "bandit",
             "smoke",
-            "tachanka",
+            "thorn",
             "goyo",
             "thunderbird"
           ],
           "conseils": {
             "2": "Bandit tient Middle Stairs, murs de Dormitory côté Vending renforcés. Smoke joue White Stairs.",
-            "3": "Tachanka ancre dans Games Room côté Vending, trous de rotation vers Dormitory.",
+            "3": "",
             "5": "Goyo au nord, mur nord de Briefing renforcé."
           },
           "origine": "OLYCITY"
@@ -3278,16 +3280,16 @@
           "site": "Salle d'attente / Cafétéria",
           "agents": [
             {
-              "id": "tachanka",
+              "id": "thorn",
               "poste": "Ancre",
               "alt": [
-                "warden",
-                "doc"
+                "melusi",
+                "ela"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -3302,11 +3304,11 @@
               ]
             },
             {
-              "id": "goyo",
-              "poste": "Soutien / gadgets",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "azami",
-                "castle"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -3319,16 +3321,16 @@
             }
           ],
           "priorite": [
+            "bandit",
             "smoke",
-            "tachanka",
+            "thorn",
             "wamai",
-            "goyo",
             "mozzie"
           ],
           "conseils": {
-            "2": "Tachanka ancre dans Cafeteria, trou de rotation vers Waiting Room. Smoke joue au 2F (Games Room) au-dessus, trappe de Briefing ouverte.",
-            "3": "Wamai dans Infirmary, trous de visée vers Waiting/Cafeteria, mur ouest de Cafeteria renforcé.",
-            "5": "Goyo au 2F (Dormitory). Mozzie dans Kitchen, murs Kitchen/Piano renforcés."
+            "2": "Smoke joue au 2F (Games Room) au-dessus, trappe de Briefing ouverte.",
+            "3": "",
+            "5": "Wamai dans Infirmary, trous de visée vers Waiting/Cafeteria, mur ouest de Cafeteria renforcé. Mozzie dans Kitchen, murs Kitchen/Piano renforcés."
           },
           "origine": "OLYCITY"
         }
@@ -3341,8 +3343,8 @@
               "id": "thermite",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "hibana"
+                "hibana",
+                "ace"
               ]
             },
             {
@@ -3486,25 +3488,25 @@
               ]
             },
             {
-              "id": "nomad",
-              "poste": "Flex",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "gridlock",
-                "fuze"
+                "kali",
+                "twitch"
               ]
             }
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "zofia",
             "solidsnake",
-            "blackbeard",
-            "nomad"
+            "blackbeard"
           ],
           "conseils": {
-            "2": "Trappe au-dessus ouverte : prenez le 2F d'abord. Zofia ouvre le mur Infirmary/Cafeteria, Ace plante dans Waiting Room ou Cafeteria.",
-            "3": "Snake passe par le couloir ouest (Laundry) vers Cafeteria.",
-            "5": "Blackbeard pousse Waiting Room par l'est. Nomad tient Infirmary contre les flancs."
+            "2": "Trappe au-dessus ouverte : prenez le 2F d'abord. Ace plante dans Waiting Room ou Cafeteria.",
+            "3": "Zofia ouvre le mur Infirmary/Cafeteria.",
+            "5": "Snake passe par le couloir ouest (Laundry) vers Cafeteria. Blackbeard pousse Waiting Room par l'est."
           },
           "origine": "OLYCITY"
         }
@@ -3623,7 +3625,7 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "thunderbird"
@@ -3656,11 +3658,11 @@
           "site": "Cheminée / Salle de lecture",
           "agents": [
             {
-              "id": "tachanka",
+              "id": "thorn",
               "poste": "Ancre",
               "alt": [
-                "smoke",
-                "warden"
+                "melusi",
+                "smoke"
               ]
             },
             {
@@ -3673,17 +3675,18 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
               ]
             },
             {
-              "id": "skopos",
-              "poste": "Roamer",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "caveira"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -3696,16 +3699,16 @@
             }
           ],
           "priorite": [
-            "tachanka",
+            "bandit",
             "wamai",
             "valkyrie",
-            "vigil",
-            "skopos"
+            "thorn",
+            "vigil"
           ],
           "conseils": {
-            "2": "Tachanka ancre dans Reading, trous au pied vers Fireplace et le couloir. Wamai joue le 3F côté Cocktail.",
+            "2": "Wamai joue le 3F côté Cocktail.",
             "3": "Valkyrie dans Train, renforce le mur nord de Reading.",
-            "5": "Vigil et Skopós jouent le 3F (Réserve, Piano) : gagner du temps puis se replier."
+            "5": ""
           },
           "origine": "OLYCITY"
         },
@@ -3722,7 +3725,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -3890,8 +3893,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -4034,7 +4037,7 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
@@ -4046,16 +4049,16 @@
               ]
             },
             {
-              "id": "kaid",
+              "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "bandit",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -4063,7 +4066,7 @@
             },
             {
               "id": "melusi",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "ela",
                 "frost"
@@ -4071,10 +4074,10 @@
             }
           ],
           "priorite": [
-            "kaid",
-            "mira",
-            "smoke",
+            "bandit",
             "wamai",
+            "smoke",
+            "mira",
             "melusi"
           ],
           "source": "siegestrats.com",
@@ -4097,8 +4100,8 @@
               "id": "mute",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "tubarao"
+                "tubarao",
+                "kaid"
               ]
             },
             {
@@ -4118,7 +4121,7 @@
             },
             {
               "id": "melusi",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "ela",
                 "frost"
@@ -4150,7 +4153,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -4173,20 +4176,20 @@
               ]
             },
             {
-              "id": "caveira",
-              "poste": "Roamer",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "vigil",
-                "alibi"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
+            "bandit",
             "wamai",
             "castle",
             "aruni",
-            "frost",
-            "caveira"
+            "frost"
           ],
           "source": "siegestrats.com",
           "url": "https://siegestrats.com/maps/kanal",
@@ -4206,7 +4209,7 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "thunderbird"
@@ -4298,8 +4301,8 @@
           "priorite": [
             "thermite",
             "thatcher",
-            "solidsnake",
             "buck",
+            "solidsnake",
             "glaz"
           ],
           "origine": "OLYCITY"
@@ -4456,8 +4459,8 @@
           "priorite": [
             "thermite",
             "thatcher",
-            "solidsnake",
             "ram",
+            "solidsnake",
             "nomad"
           ],
           "origine": "OLYCITY"
@@ -4568,12 +4571,12 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -4583,13 +4586,13 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
               "id": "thorn",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "melusi",
                 "ela"
@@ -4606,15 +4609,15 @@
           ],
           "priorite": [
             "bandit",
-            "mira",
             "wamai",
             "thorn",
+            "mira",
             "valkyrie"
           ],
           "conseils": {
-            "2": "Bandit renforce le mur ouest de Master Control côté U1 (trou de visée). Mira ancre à l'est de Server, rotation Master Control/Server.",
-            "3": "Wamai tient U2.",
-            "5": "Thorn renforce les murs R6/Storage (trous de visée et au pied) puis tient Green Stairs. Valkyrie renforce Server/Toilettes."
+            "2": "Bandit renforce le mur ouest de Master Control côté U1 (trou de visée). Wamai tient U2.",
+            "3": "Thorn renforce les murs R6/Storage (trous de visée et au pied) puis tient Green Stairs.",
+            "5": "Mira ancre à l'est de Server, rotation Master Control/Server. Valkyrie renforce Server/Toilettes."
           },
           "origine": "OLYCITY"
         },
@@ -4626,12 +4629,12 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "smoke"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -4641,8 +4644,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -4664,15 +4667,15 @@
           ],
           "priorite": [
             "bandit",
-            "mira",
-            "warden",
             "wamai",
+            "warden",
+            "mira",
             "mozzie"
           ],
           "conseils": {
-            "2": "Mira ancre côté Security/couloir jaune, mur Briefing/Security renforcé. Bandit dans Bunk, mur sud renforcé ; trou de rotation Briefing/Bunk.",
+            "2": "Bandit dans Bunk, mur sud renforcé ; trou de rotation Briefing/Bunk. Wamai tient Green Stairs, mur nord de Briefing renforcé.",
             "3": "Warden joue au 2F (R6 Room) : verticale et contrôle de l'extérieur.",
-            "5": "Wamai tient Green Stairs, mur nord de Briefing renforcé. Mozzie tient R6 au 2F puis descend par la trappe."
+            "5": "Mira ancre côté Security/couloir jaune, mur Briefing/Security renforcé. Mozzie tient R6 au 2F puis descend par la trappe."
           },
           "origine": "OLYCITY"
         },
@@ -4705,7 +4708,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -4806,11 +4809,11 @@
               ]
             },
             {
-              "id": "blackbeard",
-              "poste": "Entrée",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "osa",
-                "montagne"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -4840,15 +4843,15 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "ash",
             "ram",
-            "solidsnake",
-            "blackbeard"
+            "solidsnake"
           ],
           "conseils": {
-            "2": "Prenez le 2F. Ace ouvre le mur est de Bunk, plant dans Bunk. Ash joue la verticale au-dessus de Briefing.",
-            "3": "Ram joue la verticale au-dessus de Bunk.",
-            "5": "Snake pousse par le couloir jaune vers Security. Blackbeard tient l'est avec Ace."
+            "2": "Prenez le 2F. Ace ouvre le mur est de Bunk, plant dans Bunk.",
+            "3": "Ash joue la verticale au-dessus de Briefing.",
+            "5": "Ram joue la verticale au-dessus de Bunk. Snake pousse par le couloir jaune vers Security."
           },
           "origine": "OLYCITY"
         },
@@ -4880,11 +4883,11 @@
               ]
             },
             {
-              "id": "blackbeard",
-              "poste": "Entrée",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "osa",
-                "montagne"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -4898,15 +4901,15 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "lion",
             "zofia",
-            "solidsnake",
-            "blackbeard"
+            "solidsnake"
           ],
           "conseils": {
-            "2": "Plant dans Lab coin nord-est. Ace et Lion entrent dans Lab par l'est (Locker Room).",
-            "3": "Zofia ouvre Missile et pousse Pharmacy.",
-            "5": "Snake passe par Electrical vers Filtration puis Archives. Blackbeard tient l'axe Lab/Pharmacy."
+            "2": "Plant dans Lab coin nord-est. Ace entre dans Lab par l'est (Locker Room).",
+            "3": "Lion entre aussi dans Lab par l'est (Locker Room).",
+            "5": "Zofia ouvre Missile et pousse Pharmacy. Snake passe par Electrical vers Filtration puis Archives."
           },
           "origine": "OLYCITY"
         }
@@ -4993,7 +4996,7 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
@@ -5008,8 +5011,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -5022,7 +5025,7 @@
             },
             {
               "id": "thorn",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "melusi",
                 "ela"
@@ -5031,15 +5034,15 @@
           ],
           "priorite": [
             "bandit",
-            "mira",
+            "thorn",
             "tubarao",
-            "azami",
-            "thorn"
+            "mira",
+            "azami"
           ],
           "conseils": {
-            "2": "Bandit tient IT, mur est d'IT renforcé. Mira ancre côté Electric, à l'est de Server.",
+            "2": "Bandit tient IT, mur est d'IT renforcé. Thorn dans Plant, renfos côté Server.",
             "3": "Tubarão côté Aqua, renfos Command/Aqua et Server/Command (trous de visée et au pied).",
-            "5": "Azami côté Garage, mur Command/Garage renforcé avec trou de rotation. Thorn dans Plant, renfos côté Server."
+            "5": "Mira ancre côté Electric, à l'est de Server. Azami côté Garage, mur Command/Garage renforcé avec trou de rotation."
           },
           "origine": "OLYCITY"
         },
@@ -5051,12 +5054,12 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -5064,7 +5067,7 @@
             },
             {
               "id": "thorn",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "melusi",
                 "thunderbird"
@@ -5089,15 +5092,15 @@
           ],
           "priorite": [
             "mute",
-            "mira",
             "wamai",
             "thorn",
+            "mira",
             "ela"
           ],
           "conseils": {
-            "2": "Mira ancre dans Kitchen côté nord-est, renfort avec trou de visée. Mute joue Electric au 2F, au-dessus du site.",
-            "3": "Wamai côté Game Room, mur Lobby/Cafeteria renforcé avec trou au pied.",
-            "5": "Thorn tient Vending, mur Cafeteria/Game Room renforcé. Ela roam Plant au 2F."
+            "2": "Mute joue Electric au 2F, au-dessus du site. Wamai côté Game Room, mur Lobby/Cafeteria renforcé avec trou au pied.",
+            "3": "Thorn tient Vending, mur Cafeteria/Game Room renforcé.",
+            "5": "Mira ancre dans Kitchen côté nord-est, renfort avec trou de visée. Ela roam Plant au 2F."
           },
           "origine": "OLYCITY"
         },
@@ -5109,12 +5112,12 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -5124,8 +5127,8 @@
               "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "kaid",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -5147,15 +5150,15 @@
           ],
           "priorite": [
             "bandit",
-            "mira",
-            "tubarao",
             "wamai",
+            "tubarao",
+            "mira",
             "skopos"
           ],
           "conseils": {
-            "2": "Mira ancre dans Assembly, mur vers Nano renforcé avec trou de visée. Bandit sur les murs sud d'Assembly (renforcés).",
+            "2": "Bandit sur les murs sud d'Assembly (renforcés). Wamai entre Nano et Exo, trou de rotation.",
             "3": "Tubarão tient Cargo Stairs, trappe de Cargo renforcée.",
-            "5": "Wamai entre Nano et Exo, trou de rotation. Skopós renforce les trappes Exo et Animus puis tient l'escalier est."
+            "5": "Mira ancre dans Assembly, mur vers Nano renforcé avec trou de visée. Skopós renforce les trappes Exo et Animus puis tient l'escalier est."
           },
           "origine": "OLYCITY"
         }
@@ -5207,14 +5210,14 @@
           "priorite": [
             "ace",
             "maverick",
-            "solidsnake",
             "blackbeard",
+            "solidsnake",
             "montagne"
           ],
           "conseils": {
             "2": "Prenez Garage et IT. Ace plant dans Command coin sud-est (côté IT). Maverick ouvre et tient IT.",
-            "3": "Snake passe par Aqua et pousse Command par le nord.",
-            "5": "Blackbeard pousse Server depuis IT. Montagne entre dans Command par le Garage."
+            "3": "Blackbeard pousse Server depuis IT.",
+            "5": "Snake passe par Aqua et pousse Command par le nord. Montagne entre dans Command par le Garage."
           },
           "origine": "OLYCITY"
         },
@@ -5225,8 +5228,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -5264,15 +5267,15 @@
           ],
           "priorite": [
             "hibana",
-            "solidsnake",
             "lion",
             "ram",
+            "solidsnake",
             "blackbeard"
           ],
           "conseils": {
-            "2": "Prenez le 2F (Plant/Server). Hibana plant dans Kitchen côté est. Snake descend vers Lobby et coupe le couloir en L.",
-            "3": "Lion joue la verticale depuis le 2F au-dessus de Cafeteria.",
-            "5": "Ram tient la trappe au-dessus de Kitchen. Blackbeard joue la verticale au-dessus de Cafeteria."
+            "2": "Prenez le 2F (Plant/Server). Hibana plant dans Kitchen côté est. Lion joue la verticale depuis le 2F au-dessus de Cafeteria.",
+            "3": "Ram tient la trappe au-dessus de Kitchen.",
+            "5": "Snake descend vers Lobby et coupe le couloir en L. Blackbeard joue la verticale au-dessus de Cafeteria."
           },
           "origine": "OLYCITY"
         },
@@ -5435,7 +5438,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -5485,7 +5488,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -5551,7 +5554,7 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "thunderbird"
@@ -5566,25 +5569,25 @@
               ]
             },
             {
-              "id": "skopos",
-              "poste": "Roamer",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "vigil",
-                "caveira"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
-            "smoke",
+            "bandit",
             "jager",
+            "smoke",
             "denari",
-            "mozzie",
-            "skopos"
+            "mozzie"
           ],
           "conseils": {
-            "2": "Smoke ancre dans Supply côté est (mur Bunker renforcé), trous de rotation Supply/Laundry. Jäger côté ouest de Laundry, trous de visée.",
-            "3": "Denari côté Electric, murs d'Electric renforcés avec trou de visée.",
-            "5": "Mozzie renforce la trappe de Laundry Storage, tient Lobby Stairs. Skopós renforce les trappes Supply/Freezer, tient Big Tower Stairs."
+            "2": "Jäger côté ouest de Laundry, trous de visée.",
+            "3": "Smoke ancre dans Supply côté est (mur Bunker renforcé), trous de rotation Supply/Laundry.",
+            "5": "Denari côté Electric, murs d'Electric renforcés avec trou de visée. Mozzie renforce la trappe de Laundry Storage, tient Lobby Stairs."
           },
           "origine": "OLYCITY"
         }
@@ -5655,8 +5658,8 @@
               "id": "thermite",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "hibana"
+                "hibana",
+                "ace"
               ]
             },
             {
@@ -5713,8 +5716,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -5842,18 +5845,18 @@
           "site": "Salle de fête / Bureau",
           "agents": [
             {
-              "id": "kaid",
+              "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "bandit",
-                "tubarao"
+                "tubarao",
+                "kaid"
               ]
             },
             {
               "id": "mute",
               "poste": "Anti-brèche",
               "alt": [
-                "bandit"
+                "kaid"
               ]
             },
             {
@@ -5882,7 +5885,7 @@
             }
           ],
           "priorite": [
-            "kaid",
+            "bandit",
             "mute",
             "frost",
             "valkyrie",
@@ -5986,7 +5989,7 @@
             },
             {
               "id": "melusi",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "jager",
                 "ela"
@@ -6017,11 +6020,11 @@
               ]
             },
             {
-              "id": "kaid",
+              "id": "bandit",
               "poste": "Anti-brèche",
               "alt": [
-                "bandit",
-                "mute"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -6034,7 +6037,7 @@
             },
             {
               "id": "jager",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "wamai",
                 "ela"
@@ -6050,7 +6053,7 @@
             }
           ],
           "priorite": [
-            "kaid",
+            "bandit",
             "jager",
             "goyo",
             "noor",
@@ -6380,7 +6383,7 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
@@ -6393,7 +6396,7 @@
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -6407,24 +6410,25 @@
               ]
             },
             {
-              "id": "solis",
-              "poste": "Info",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "valkyrie"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
-            "mira",
-            "azami",
+            "bandit",
             "wamai",
-            "mozzie",
-            "solis"
+            "azami",
+            "mira",
+            "mozzie"
           ],
           "conseils": {
-            "2": "Mira ancre dans Aviator, mur ouest renforcé avec trou de visée. Azami tient la salle ouest du site et renforce ses murs.",
-            "3": "Wamai tient le couloir en L au nord, murs nord renforcés avec trous au pied.",
-            "5": "Mozzie côté Statuary (double porte renforcée). Solis tient Astronomy."
+            "2": "Wamai tient le couloir en L au nord, murs nord renforcés avec trous au pied.",
+            "3": "Azami tient la salle ouest du site et renforce ses murs.",
+            "5": "Mira ancre dans Aviator, mur ouest renforcé avec trou de visée. Mozzie côté Statuary (double porte renforcée)."
           },
           "origine": "OLYCITY"
         },
@@ -6436,22 +6440,23 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
               ]
             },
             {
-              "id": "solis",
-              "poste": "Info",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "valkyrie"
+                "mute",
+                "kaid"
               ]
             },
             {
@@ -6471,16 +6476,16 @@
             }
           ],
           "priorite": [
-            "mira",
+            "bandit",
             "wamai",
             "mozzie",
-            "solis",
+            "mira",
             "vigil"
           ],
           "conseils": {
-            "2": "Mira ancre dans Astronomy, mur Trophy/Astronomy renforcé (trou de visée, trous de rotation). Wamai côté Master, mur de Statuary renforcé.",
+            "2": "Wamai côté Master, mur de Statuary renforcé.",
             "3": "Mozzie tient Aviator, à l'ouest.",
-            "5": "Solis renforce la double porte côté palier. Vigil renforce le Walk-in puis roam côté Bar."
+            "5": "Mira ancre dans Astronomy, mur Trophy/Astronomy renforcé (trou de visée, trous de rotation). Vigil renforce le Walk-in puis roam côté Bar."
           },
           "origine": "OLYCITY"
         },
@@ -6492,12 +6497,12 @@
               "poste": "Ancre",
               "alt": [
                 "maestro",
-                "doc"
+                "warden"
               ]
             },
             {
               "id": "wamai",
-              "poste": "Soutien / gadgets",
+              "poste": "Anti-projectiles",
               "alt": [
                 "jager",
                 "thunderbird"
@@ -6505,7 +6510,7 @@
             },
             {
               "id": "thorn",
-              "poste": "Soutien / gadgets",
+              "poste": "Ancre",
               "alt": [
                 "melusi",
                 "ela"
@@ -6520,25 +6525,25 @@
               ]
             },
             {
-              "id": "vigil",
-              "poste": "Roamer",
+              "id": "bandit",
+              "poste": "Anti-brèche",
               "alt": [
-                "caveira",
-                "skopos"
+                "mute",
+                "kaid"
               ]
             }
           ],
           "priorite": [
-            "mira",
+            "bandit",
             "wamai",
             "thorn",
-            "mozzie",
-            "vigil"
+            "mira",
+            "mozzie"
           ],
           "conseils": {
-            "2": "Mira ancre dans Old Office, mur Garage renforcé (trou de visée), rotation vers Art Storage. Wamai joue Boiler, murs du Garage renforcés.",
+            "2": "Wamai joue Boiler, murs du Garage renforcés.",
             "3": "Thorn dans Wine, murs Wine/Art Storage renforcés avec trous de rotation.",
-            "5": "Mozzie renforce les trappes d'Art Storage et tient l'Arch hallway. Vigil renforce la trappe au nord d'Old Office puis tient Back Stairs."
+            "5": "Mira ancre dans Old Office, mur Garage renforcé (trou de visée), rotation vers Art Storage. Mozzie renforce les trappes d'Art Storage et tient l'Arch hallway."
           },
           "origine": "OLYCITY"
         }
@@ -6580,25 +6585,25 @@
               ]
             },
             {
-              "id": "nomad",
-              "poste": "Flex",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "gridlock",
-                "fuze"
+                "kali",
+                "twitch"
               ]
             }
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "zofia",
             "solidsnake",
-            "blackbeard",
-            "nomad"
+            "blackbeard"
           ],
           "conseils": {
-            "2": "Prenez l'est (Trophy/Statuary) puis le palier de Red Stairs. Ace entre dans Aviator, plant côté escalier. Zofia entre par la fenêtre ouest.",
-            "3": "Snake tient Red Stairs et le palier, attention aux défenseurs en dessous.",
-            "5": "Blackbeard ouvre le mur depuis le couloir en L. Nomad tient le palier contre les flancs."
+            "2": "Prenez l'est (Trophy/Statuary) puis le palier de Red Stairs. Ace entre dans Aviator, plant côté escalier.",
+            "3": "Zofia entre par la fenêtre ouest.",
+            "5": "Snake tient Red Stairs et le palier, attention aux défenseurs en dessous. Blackbeard ouvre le mur depuis le couloir en L."
           },
           "origine": "OLYCITY"
         },
@@ -6609,8 +6614,8 @@
               "id": "hibana",
               "poste": "Ouverture",
               "alt": [
-                "ace",
-                "thermite"
+                "thermite",
+                "ace"
               ]
             },
             {
@@ -6649,14 +6654,14 @@
           "priorite": [
             "hibana",
             "zofia",
-            "solidsnake",
             "blackbeard",
+            "solidsnake",
             "flores"
           ],
           "conseils": {
             "2": "Hibana entre par Master Bedroom et ouvre le mur de Statuary, plant dans Statuary. Zofia prend Astronomy par l'extérieur est.",
-            "3": "Snake entre aussi par Astronomy puis couvre le côté Salle de bains.",
-            "5": "Blackbeard passe par le Walk-in et ouvre vers Salle de bains. Flores prend Trophy ou Master Bedroom puis tient le palier."
+            "3": "Blackbeard passe par le Walk-in et ouvre vers Salle de bains.",
+            "5": "Snake entre aussi par Astronomy puis couvre le côté Salle de bains. Flores prend Trophy ou Master Bedroom puis tient le palier."
           },
           "origine": "OLYCITY"
         },

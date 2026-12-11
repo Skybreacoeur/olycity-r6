@@ -16,37 +16,37 @@
   ],
   "bans": {
     "atk": {
-      "source": "Ubisoft, Designer's Notes",
-      "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-      "periode": "Y11S3.1 · classé PC Platine+",
+      "source": "Ubisoft, Designer's Notes Y11S4",
+      "url": "https://www.ubisoft.com/fr-fr/game/rainbow-six/siege/news-updates/2cTl5xJwzbwVnmhlz18dbd/y11s4-designers-notes",
+      "periode": "Y11S3.3 · classé PC Platine+ · top 10",
       "taux": [
-        { "id": "solidsnake", "nom": "Solid Snake", "pct": 58 },
-        { "id": "ace", "nom": "Ace", "pct": 44 },
-        { "id": "ram", "nom": "Ram", "pct": 22 },
-        { "id": "thermite", "nom": "Thermite", "pct": 16 },
+        { "id": "solidsnake", "nom": "Solid Snake", "pct": 53 },
+        { "id": "ace", "nom": "Ace", "pct": 43 },
+        { "id": "ram", "nom": "Ram", "pct": 21 },
+        { "id": "thermite", "nom": "Thermite", "pct": 15 },
         { "id": "dokkaebi", "nom": "Dokkaebi", "pct": 12 },
-        { "id": "thatcher", "nom": "Thatcher", "pct": 9 },
-        { "id": "maverick", "nom": "Maverick", "pct": 6 },
+        { "id": "thatcher", "nom": "Thatcher", "pct": 12 },
+        { "id": "maverick", "nom": "Maverick", "pct": 9 },
         { "id": "fuze", "nom": "Fuze", "pct": 3 },
-        { "id": "montagne", "nom": "Montagne", "pct": 3 },
-        { "id": "kali", "nom": "Kali", "pct": 3 }
+        { "id": "kali", "nom": "Kali", "pct": 3 },
+        { "id": "montagne", "nom": "Montagne", "pct": 2 }
       ]
     },
     "def": {
-      "source": "Ubisoft, Designer's Notes",
-      "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/280F3jL91f371i6YbH3mew/designers-notes-y11s3-midseason-update",
-      "periode": "Y11S3.1 · classé PC Platine+",
+      "source": "Ubisoft, Designer's Notes Y11S4",
+      "url": "https://www.ubisoft.com/fr-fr/game/rainbow-six/siege/news-updates/2cTl5xJwzbwVnmhlz18dbd/y11s4-designers-notes",
+      "periode": "Y11S3.3 · classé PC Platine+ · top 10",
       "taux": [
-        { "id": "mira", "nom": "Mira", "pct": 89 },
-        { "id": "kaid", "nom": "Kaid", "pct": 50 },
-        { "id": "azami", "nom": "Azami", "pct": 18 },
-        { "id": "bandit", "nom": "Bandit", "pct": 9 },
+        { "id": "mira", "nom": "Mira", "pct": 87 },
+        { "id": "kaid", "nom": "Kaid", "pct": 52 },
+        { "id": "azami", "nom": "Azami", "pct": 14 },
+        { "id": "mute", "nom": "Mute", "pct": 8 },
+        { "id": "bandit", "nom": "Bandit", "pct": 7 },
         { "id": "thorn", "nom": "Thorn", "pct": 7 },
-        { "id": "mute", "nom": "Mute", "pct": 6 },
         { "id": "valkyrie", "nom": "Valkyrie", "pct": 4 },
-        { "id": "clash", "nom": "Clash", "pct": 2 },
         { "id": "goyo", "nom": "Goyo", "pct": 2 },
-        { "id": "fenrir", "nom": "Fenrir", "pct": 1 }
+        { "id": "clash", "nom": "Clash", "pct": 2 },
+        { "id": "denari", "nom": "Denari", "pct": 1 }
       ]
     }
   }

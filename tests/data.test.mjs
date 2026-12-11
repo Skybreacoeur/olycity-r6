@@ -224,9 +224,9 @@ test('une note avec un pourcentage porte source, url et période', () => {
   assert.ok(!maps.flatMap(x => x.notes).some(n => /89 %|50 %/.test(n.texte)), 'pas de taux de ban répété en note');
 });
 
-test('les remplaçants de Mira sont des ancres (Maestro, Doc, Warden)', () => {
+test('les remplaçants de Mira sont des ancres (Maestro, Warden, Smoke) ; plus de Doc (refonte Y11S4 sans données)', () => {
   for (const map of maps) for (const c of map.compos.def) for (const a of c.agents) {
-    if (a.id === 'mira') for (const alt of a.alt) assert.ok(['maestro', 'doc', 'warden'].includes(alt), `${map.slug} : ${alt}`);
+    if (a.id === 'mira') for (const alt of a.alt) assert.ok(['maestro', 'warden', 'smoke'].includes(alt), `${map.slug} : ${alt}`);
   }
 });
 
@@ -313,8 +313,9 @@ test('visuels Ubisoft : badge WebP pour chaque agent, visuel ≤ 300 Ko et vigne
   }
 });
 
-test('« Si banni » face à Ace : en défense, l’anti-brèche (Bandit, Mute, Kaid) n’a pas Mute en 1er remplaçant si l’attaque du même site ouvre avec Ace', () => {
-  // Ubisoft, notes des designers Y10S4 : les brouilleurs de Mute n’arrêtent pas la SELMA d’Ace ; Kaid ou Bandit d’abord.
+test('« Si banni » face à Ace : en défense, l’anti-brèche garde une réponse électrique (Bandit ou Kaid) dans ses remplaçants si l’attaque du même site ouvre avec Ace', () => {
+  // Ubisoft, notes des designers Y10S4 : les brouilleurs de Mute n’arrêtent pas la SELMA d’Ace.
+  // Rework 2026-12-11 : Kaid (52 % de ban) passe en dernier remplaçant ; Mute peut donc être 1er, mais jamais seul.
   const ANTI_BRECHE = ['bandit', 'mute', 'kaid'];
   let vus = 0;
   for (const m of maps) for (const c of m.compos.def) {
@@ -322,8 +323,82 @@ test('« Si banni » face à Ace : en défense, l’anti-brèche (Bandit, Mute, 
     for (const a of c.agents) {
       if (!ANTI_BRECHE.includes(a.id)) continue;
       vus++;
-      assert.notEqual(a.alt[0], 'mute', `${m.slug} ${c.site} : ${a.id} a Mute en 1er remplaçant face à Ace`);
+      assert.ok(a.alt.some(x => x === 'bandit' || x === 'kaid'), `${m.slug} ${c.site} : ${a.id} sans remplaçant électrique face à Ace`);
     }
   }
   assert.ok(vus > 0, 'aucun site défense face à une attaque Ace');
+});
+
+/* ── Rework des compos, 2026-12-11 (bans Y11S3.3 : Mira 87 %, Snake 53 %, Kaid 52 %, Ace 43 %) ── */
+
+const HARD = ['ace', 'thermite', 'hibana', 'maverick'];
+const ANTI_BRECHE_DEF = ['bandit', 'kaid', 'mute', 'tubarao'];
+const toutes = camp => maps.flatMap(m => m.compos[camp].map(c => ({ m, c, ou: `${m.slug} ${camp} ${c.site}` })));
+
+test('bans Y11S3.3 (Designer’s Notes Y11S4) : top 10 exact par camp, aucune valeur Y11S3.1', () => {
+  const t = camp => season.bans[camp].taux.map(x => `${x.id} ${x.pct}`);
+  assert.deepEqual(t('def'), ['mira 87', 'kaid 52', 'azami 14', 'mute 8', 'bandit 7', 'thorn 7', 'valkyrie 4', 'goyo 2', 'clash 2', 'denari 1']);
+  assert.deepEqual(t('atk'), ['solidsnake 53', 'ace 43', 'ram 21', 'thermite 15', 'dokkaebi 12', 'thatcher 12', 'maverick 9', 'fuze 3', 'kali 3', 'montagne 2']);
+  for (const camp of ['atk', 'def']) {
+    assert.match(season.bans[camp].periode, /^Y11S3\.3 · classé PC Platine\+/);
+    assert.match(season.bans[camp].url, /2cTl5xJwzbwVnmhlz18dbd\/y11s4-designers-notes$/);
+  }
+});
+
+test('règle 2 : Mira jamais dans le duo DEF ; duo = anti-brèche + (Wamai, Jäger, Thorn ou Melusi) quand Mira est titulaire', () => {
+  let n = 0;
+  for (const { c, ou } of toutes('def')) {
+    if (!c.priorite.includes('mira')) continue;
+    n++;
+    assert.ok(c.priorite.indexOf('mira') >= 2, `${ou} : Mira dans le duo`);
+    assert.ok(ANTI_BRECHE_DEF.includes(c.priorite[0]), `${ou} : duo sans anti-brèche en 1er`);
+    assert.ok(['wamai', 'jager', 'thorn', 'melusi'].includes(c.priorite[1]), `${ou} : 2e pick ${c.priorite[1]}`);
+  }
+  assert.equal(n, 16);
+});
+
+test('règle 3 : Kaid jamais en priorite[0], toujours dernier de ses listes de remplaçants ; Bandit 1er des anti-brèche', () => {
+  for (const camp of ['def', 'atk']) for (const { c, ou } of toutes(camp)) {
+    assert.notEqual(c.priorite[0], 'kaid', ou);
+    for (const a of c.agents) if (a.alt.includes('kaid')) assert.equal(a.alt.at(-1), 'kaid', `${ou} : ${a.id} ${a.alt}`);
+    const ab = c.priorite.filter(id => ANTI_BRECHE_DEF.includes(id));
+    if (ab.includes('bandit')) assert.equal(ab[0], 'bandit', `${ou} : ${ab}`);
+  }
+});
+
+test('règle 4 : chaque compo DEF a un anti-brèche titulaire, en priorite[0]', () => {
+  for (const { c, ou } of toutes('def')) {
+    assert.ok(c.agents.some(a => ANTI_BRECHE_DEF.includes(a.id)), `${ou} : aucun anti-brèche`);
+    assert.ok(ANTI_BRECHE_DEF.includes(c.priorite[0]), `${ou} : ${c.priorite[0]} en 1er`);
+  }
+});
+
+test('règle 5 : Ace jamais 1er remplaçant, remplacé par Thermite/Hibana ; chaque compo ATK a un hard breacher de secours', () => {
+  const DOUBLE = { oregon: 'Dortoirs / Chambre des enfants', lair: 'Contrôle principal / Salle R6',
+    nighthavenlabs: 'Commandement / Serveurs', clubhouse: 'Chambre / Salle de sport' };
+  for (const { m, c, ou } of toutes('atk')) {
+    for (const a of c.agents) assert.notEqual(a.alt[0], 'ace', `${ou} : Ace 1er remplaçant de ${a.id}`);
+    const ace = c.agents.find(a => a.id === 'ace');
+    if (ace) assert.ok(['thermite', 'hibana'].includes(ace.alt[0]), `${ou} : remplaçant d'Ace ${ace.alt[0]}`);
+    const premier = c.agents.find(a => a.id === c.priorite[0]);
+    const secours = c.agents.filter(a => HARD.includes(a.id)).length >= 2 || HARD.includes(premier.alt[0]);
+    assert.ok(secours, `${ou} : pas de hard breacher de secours`);
+    if (c.priorite[0] === 'ace') {
+      const double = DOUBLE[m.slug] === c.site;
+      if (double) assert.ok(HARD.includes(c.priorite[1]), `${ou} : double brèche attendue`);
+      else assert.equal(c.agents.find(a => a.id === c.priorite[1]).poste, 'Soutien brèche', `${ou} : duo Ace + soutien de brèche`);
+    }
+  }
+});
+
+test('règle 6 : Solid Snake jamais dans le trio (priorite[0..2]) ; Tachanka hors des 7 compos signalées', () => {
+  for (const { c, ou } of toutes('atk')) assert.ok(!c.priorite.slice(0, 3).includes('solidsnake'), ou);
+  const avecTachanka = toutes('def').filter(({ c }) => c.priorite.includes('tachanka')).map(({ ou }) => ou);
+  assert.deepEqual(avecTachanka, ['bank def Casiers / Vidéosurveillance'], 'Tachanka seulement en 5-stack à Banque Casiers (non signalée)');
+});
+
+test('ban Ace en 1er là où une compo DEF joue Mute (Mute ne bloque pas la SELMA, Y10S4)', () => {
+  for (const m of maps) {
+    if (m.compos.def.some(c => c.agents.some(a => a.id === 'mute'))) assert.equal(m.bans.atk[0], 'ace', m.slug);
+  }
 });
