@@ -52,20 +52,20 @@ test('lireMemoire / memoriser : JSON abîmé → vide, valeurs invalides retiré
 test('resoudreEtat : l’URL l’emporte sur la mémoire, la mémoire sur les défauts', () => {
   const memoire = { bank: { c: 'atk', s: 2 }, villa: { c: 'def', s: 1 } };
   // Rien : Banque, Défense, 1er bombsite, Compos, duo.
-  assert.deepEqual(resoudreEtat({ maps }), { slug: 'bank', camp: 'def', site: 0, vue: 'compos', stack: 2, inconnue: null });
+  assert.deepEqual(resoudreEtat({ maps }), { slug: 'bank', camp: 'def', site: 0, vue: 'compos', stack: 2, bannis: [], inconnue: null });
   // Mémoire seule : dernière map + son camp et son bombsite + taille de groupe retenue.
-  assert.deepEqual(resoudreEtat({ maps, derniere: 'villa', memoire, stack: '3' }), { slug: 'villa', camp: 'def', site: 1, vue: 'compos', stack: 3, inconnue: null });
+  assert.deepEqual(resoudreEtat({ maps, derniere: 'villa', memoire, stack: '3' }), { slug: 'villa', camp: 'def', site: 1, vue: 'compos', stack: 3, bannis: [], inconnue: null });
   // Ancien lien ?m=bank : la map vient de l'URL, camp et bombsite de la mémoire de Banque.
-  assert.deepEqual(resoudreEtat({ maps, url: lireUrl('?m=bank', maps), derniere: 'villa', memoire }), { slug: 'bank', camp: 'atk', site: 2, vue: 'compos', stack: 2, inconnue: null });
+  assert.deepEqual(resoudreEtat({ maps, url: lireUrl('?m=bank', maps), derniere: 'villa', memoire }), { slug: 'bank', camp: 'atk', site: 2, vue: 'compos', stack: 2, bannis: [], inconnue: null });
   // Lien complet : tout vient de l'URL, même si la mémoire dit autre chose.
   assert.deepEqual(resoudreEtat({ maps, url: lireUrl('?m=bank&c=def&s=1&v=plan&n=5', maps), derniere: 'villa', memoire, stack: '2' }),
-    { slug: 'bank', camp: 'def', site: 0, vue: 'plan', stack: 5, inconnue: null });
+    { slug: 'bank', camp: 'def', site: 0, vue: 'plan', stack: 5, bannis: [], inconnue: null });
   // Map inconnue : repli sur la dernière map, signalée.
   const inc = resoudreEtat({ maps, url: lireUrl('?m=nope', maps), derniere: 'kafe' });
   assert.equal(inc.slug, 'kafe'); assert.equal(inc.inconnue, 'nope');
   // Map jamais ouverte : le camp affiché est gardé, bombsite remis au 1er.
   assert.deepEqual(resoudreEtat({ maps, url: { slug: 'oregon' }, memoire, courant: { camp: 'atk', vue: 'plan' } }),
-    { slug: 'oregon', camp: 'atk', site: 0, vue: 'plan', stack: 2, inconnue: null });
+    { slug: 'oregon', camp: 'atk', site: 0, vue: 'plan', stack: 2, bannis: [], inconnue: null });
 });
 
 test('voisine : précédente / suivante dans l’ordre du sélecteur, en boucle', () => {
@@ -122,4 +122,13 @@ test('decrireCible : champs de saisie, contenteditable, onglets', () => {
   assert.deepEqual(decrireCible(el('BUTTON')), { saisie: false, widget: false });
   assert.deepEqual(decrireCible(el('BODY')), { saisie: false, widget: false });
   assert.deepEqual(decrireCible(null), { saisie: false, widget: false });
+});
+
+test('bannis dans l’URL : ?b=mira,kaid lu, réécrit à l’identique ; valeurs invalides et doublons ignorés', () => {
+  const u = ecrireUrl({ slug: 'bank', camp: 'def', site: 0, stack: 2, bannis: ['mira', 'kaid'] });
+  assert.equal(u, '?m=bank&c=def&s=1&n=2&b=mira,kaid');
+  assert.deepEqual(lireUrl(u, maps).bannis, ['mira', 'kaid']);
+  assert.deepEqual(lireUrl('?b=Mira,,x;y,mira', maps), { bannis: ['mira'] });
+  assert.equal(ecrireUrl({ slug: 'bank', camp: 'def', stack: 2, bannis: [] }), '?m=bank&c=def&s=1&n=2');
+  assert.deepEqual(resoudreEtat({ maps, url: lireUrl(u, maps) }).bannis, ['mira', 'kaid']);
 });

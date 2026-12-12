@@ -93,12 +93,19 @@ export const stackValide = v => (STACKS.includes(Number(v)) ? Number(v) : STACK_
 
 /** Carte d'un pick : pastille de poste, badge, nom + rôle, remplaçants « Si banni ». */
 function renderPick(a, camp, operators, rang) {
+  if (!a.id) {
+    const ancien = esc(opName(operators, a.remplace));
+    return `<li class="pick pick-vide" data-camp="${esc(camp)}">
+      <span class="pick-poste">${rang ? `<span class="pick-rang num">${rang}</span> ` : ''}${esc(a.poste)}</span>
+      <span class="pick-pied"><strong class="pick-nom">Plus de remplaçant</strong><span class="pick-role">${ancien} et ses remplaçants sont bannis</span></span></li>`;
+  }
   const op = findOp(operators, a.id);
+  const nom = esc(opName(operators, a.id));
   const alts = (a.alt ?? []).map(id => `<li class="alt-op">${badge(operators, id, { size: 28, cls: 'badge-alt' })}<span class="alt-nom" aria-hidden="true">${esc(opName(operators, id))}</span></li>`);
   return `<li class="pick" data-camp="${esc(camp)}">
       <span class="pick-poste">${rang ? `<span class="pick-rang num">${rang}</span> ` : ''}${esc(a.poste)}</span>
-      <span class="pick-portrait">${badge(operators, a.id, { size: 112, cls: 'badge-agent' })}</span>
-      <span class="pick-pied"><strong class="pick-nom" aria-hidden="true">${esc(opName(operators, a.id))}</strong>${op?.role ? `<span class="pick-role">${esc(op.role)}</span>` : ''}</span>
+      <button type="button" class="pick-portrait pick-ban" data-ban="${esc(a.id)}" aria-pressed="false" aria-label="Marquer ${nom} comme banni" title="Banni ? Touchez pour le remplacer">${badge(operators, a.id, { size: 112, cls: 'badge-agent' })}<span class="pick-ban-indice" aria-hidden="true">Banni ?</span></button>
+      <span class="pick-pied"><strong class="pick-nom" aria-hidden="true">${nom}</strong>${a.remplace ? `<span class="pick-remplace">À la place de ${esc(opName(operators, a.remplace))}</span>` : op?.role ? `<span class="pick-role">${esc(op.role)}</span>` : ''}</span>
       ${alts.length ? `<div class="pick-alt"><span class="alt-label">Si banni</span><ul class="alt-liste">${alts.join('')}</ul></div>` : ''}</li>`;
 }
 
@@ -109,27 +116,66 @@ function ordreValide(compo) {
   return Array.isArray(p) && p.length === ids.length && new Set(p).size === p.length && p.every(id => ids.includes(id)) ? p : null;
 }
 
+/** Agents bannis valides (ids uniques, format slug), dans l'ordre reçu. */
+export const bannisValides = v => [...new Set((Array.isArray(v) ? v : []).filter(id => typeof id === 'string' && /^[a-z0-9]+$/.test(id)))];
+
+/**
+ * Titulaires réellement jouables quand l'adversaire a banni certains agents.
+ * Dans l'ordre de priorité (la compo complète sinon), un titulaire banni est remplacé par
+ * son premier remplaçant ni banni ni déjà pris : le pick garde son rang et son poste.
+ * Renvoie un objet par titulaire : { id, poste, alt, remplace? } ; id null si aucun remplaçant.
+ */
+export function compoEffective(compo, bannis = []) {
+  const ban = new Set(bannisValides(bannis));
+  const agents = compo?.agents ?? [];
+  const ordre = ordreValide(compo) ?? agents.map(a => a.id);
+  const pris = new Set(agents.map(a => a.id).filter(id => !ban.has(id)));
+  const out = new Map();
+  for (const id of ordre) {
+    const a = agents.find(x => x.id === id);
+    const libres = (a.alt ?? []).filter(x => !ban.has(x) && !pris.has(x));
+    if (!ban.has(id)) { out.set(id, { id, poste: a.poste, alt: libres }); continue; }
+    const rempl = libres[0] ?? null;
+    if (rempl) pris.add(rempl);
+    out.set(id, { id: rempl, poste: a.poste, alt: libres.slice(1), remplace: id });
+  }
+  return out;
+}
+
+/** Vrai si la phrase nomme l'agent (nom complet, ou dernier mot d'un nom composé : « Snake »). */
+export function nommeAgent(texte, nom) {
+  if (typeof texte !== 'string' || typeof nom !== 'string' || !nom) return false;
+  const formes = [nom, ...(nom.includes(' ') ? [nom.split(' ').pop()] : [])];
+  const echap = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return formes.some(x => new RegExp(`(^|[^\\p{L}])${echap(x)}(?![\\p{L}])`, 'iu').test(texte));
+}
+
 /** Une compo. À 5 : les 5 picks. À 2 ou 3 (on ne choisit pas pour les randoms) : nos N picks
  *  dans l'ordre de `priorite`, puis les autres titulaires en petit. Sous les picks, « Le round » :
  *  liste cumulée des conseils remplis jusqu'à la taille affichée (2 ; 2+3 ; 2+3+5). */
-export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5 } = {}) {
+export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5, bannis = [] } = {}) {
   const ordre = ordreValide(compo);
   const n = stack === 2 || stack === 3 ? stack : 5;
   const reduit = n < 5 && ordre;
-  const par = id => compo.agents.find(a => a.id === id);
-  const nos = reduit ? ordre.slice(0, n).map(par) : compo.agents ?? [];
+  const eff = compoEffective(compo, bannis);
+  const par = id => eff.get(id);
+  const nos = reduit ? ordre.slice(0, n).map(par) : (compo.agents ?? []).map(a => par(a.id));
   const picks = nos.map((a, i) => renderPick(a, camp, operators, reduit ? i + 1 : 0)).join('');
   let suite = '';
   if (reduit) {
-    const reste = ordre.slice(n).map(id => `<li class="reste-op">${badge(operators, id, { size: 32, cls: 'badge-reste' })}<span aria-hidden="true">${esc(opName(operators, id))}</span></li>`).join('');
+    const reste = ordre.slice(n).map(par).filter(e => e.id).map(e => `<li class="reste-op"><button type="button" class="reste-ban" data-ban="${esc(e.id)}" aria-pressed="false" aria-label="Marquer ${esc(opName(operators, e.id))} comme banni">${badge(operators, e.id, { size: 32, cls: 'badge-reste' })}<span aria-hidden="true">${esc(opName(operators, e.id))}</span></button></li>`).join('');
     suite = `<div class="reste"><span class="reste-label">Les randoms complètent</span><ul class="reste-liste">${reste}</ul></div>`;
   }
   // Mute ne bloque pas la SELMA d'Ace (Designer's Notes Y10S4) : si on le joue, Ace doit être banni.
   let notes = '';
   if (camp === 'def' && nos.some(a => a?.id === 'mute')) {
-    notes += `<p class="conseil conseil-mute"><strong class="conseil-label">Mute</strong> Il ne bloque pas Ace : bannissez Ace au 1er round, le ban tient jusqu'au changement de côté. Sinon, Bandit ou Kaid.</p>`;
+    const relais = ['bandit', 'kaid'].filter(id => !bannisValides(bannis).includes(id)).map(id => opName(operators, id));
+    const sinon = relais.length ? ` Sinon, ${relais.join(' ou ')}.` : '';
+    notes += `<p class="conseil conseil-mute"><strong class="conseil-label">Mute</strong> Il ne bloque pas Ace : bannissez Ace au 1er round, le ban tient jusqu'au changement de côté.${esc(sinon)}</p>`;
   }
-  const lignes = conseilsCumules(compo.conseils, reduit ? n : 5);
+  // Une phrase qui nomme un agent banni ne s'applique plus : on la retire (rien n'est réécrit).
+  const absents = [...eff.values()].filter(e => e.remplace).map(e => opName(operators, e.remplace));
+  const lignes = conseilsCumules(compo.conseils, reduit ? n : 5).filter(l => !absents.some(nom => nommeAgent(l, nom)));
   if (lignes.length) notes += `<div class="conseil"><strong class="conseil-label">Le round</strong><ul class="conseil-liste">${lignes.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
   if (notes) suite += `<div class="conseils">${notes}</div>`;
   const prov = provenance(compo, { olycity: false });
@@ -237,7 +283,15 @@ export function renderControles(map, { camp, site = 0 } = {}) {
 
 /** Onglet Compos : variantes Défense / Attaque, bombsites, carte BANS + PICKS (une compo visible), notes.
  *  `controles: false` : variantes et bombsites rendus à part (renderControles, barre collante). */
-export function renderCompos(map, operators, { camp, site = 0, season, stack = STACK_DEFAUT, controles = true } = {}) {
+/** Bande des agents marqués bannis : un bouton par agent pour annuler, plus « Tout effacer ». */
+export function renderBannis(bannis, operators) {
+  const ids = bannisValides(bannis);
+  if (!ids.length) return '';
+  return `<div class="bannis" role="group" aria-label="Agents bannis en face"><span class="bannis-label">Bannis</span><ul class="bannis-liste">${ids.map(id =>
+    `<li><button type="button" class="banni" data-ban="${esc(id)}" aria-pressed="true" aria-label="Annuler le ban de ${esc(opName(operators, id))}">${badge(operators, id, { size: 24, cls: 'badge-banni' })}<span>${esc(opName(operators, id))}</span><span class="banni-x" aria-hidden="true">×</span></button></li>`).join('')}</ul><button type="button" class="bannis-effacer">Tout effacer</button></div>`;
+}
+
+export function renderCompos(map, operators, { camp, site = 0, season, stack = STACK_DEFAUT, controles = true, bannis = [] } = {}) {
   const taille = stackValide(stack);
   const lienStrats = `<a class="action-lien" href="${esc(stratsUrl(map))}" target="_blank" rel="noopener noreferrer">Ouvrir les strats ↗</a>`;
   const camps = CAMP_ORDER.filter(c => (map.compos?.[c] ?? []).length);
@@ -253,7 +307,7 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
       const co = (map.compos?.[c] ?? []).find(x => x.site === s);
       // Le panneau du bombsite gère la visibilité par site ; ici, seul le camp compte.
       const visible = c === actif;
-      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille })
+      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille, bannis })
         : `<p class="compo-absente" data-camp="${c}"${visible ? '' : ' hidden'}>Pas de compo ${c === 'def' ? 'défense' : 'attaque'} pour ce bombsite.</p>`;
     }).join('');
     return `<div class="site-panel" role="tabpanel" id="site-panel-${i}" aria-labelledby="site-tab-${i}"${i === siteActif ? '' : ' hidden'}>${inner}</div>`;
@@ -264,7 +318,7 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
     <section class="comp-card" aria-labelledby="h-compo" data-camp="${camps.length ? actif : ''}">
       <header class="comp-header"><h2 class="comp-name" id="h-compo">Classé</h2>${olycity ? '<span class="comp-tier tag-olycity">Choix OLYCITY</span>' : ''}${renderStack(taille)}</header>
       ${bans}
-      ${sites.length ? `<div class="comp-picks"><h3 class="comp-label">Picks</h3>${panels}</div>`
+      ${sites.length ? `<div class="comp-picks"><div class="picks-tete"><h3 class="comp-label">Picks</h3>${renderBannis(bannis, operators) || '<p class="bannis-aide">Un agent banni ? Touchez-le.</p>'}</div>${panels}</div>`
         : '<p class="a-venir">Pas encore de compo pour cette map.</p>'}
     </section>
     ${renderNotes(map, notesOuvertes)}`;
@@ -322,7 +376,7 @@ export function renderPlan(map, { etage, differe = false } = {}) {
 
 /** Outil d'une map : hero, onglets Compos | Plan | Strats ↗ (lien externe), panneau actif.
  *  `state` : { vue: 'compos' | 'plan', camp: 'def' | 'atk', site, etage, stack: 2 | 3 | 5 }. */
-export function renderMapTool(map, operators, { season, vue = 'compos', camp = 'def', site = 0, etage, stack = STACK_DEFAUT, controles = true } = {}) {
+export function renderMapTool(map, operators, { season, vue = 'compos', camp = 'def', site = 0, etage, stack = STACK_DEFAUT, controles = true, bannis = [] } = {}) {
   const v = vue === 'plan' ? 'plan' : 'compos';
   const strats = stratsUrl(map);
   const vues = [['compos', 'Compos'], ['plan', 'Plan']].map(([id, label]) =>
@@ -333,7 +387,7 @@ export function renderMapTool(map, operators, { season, vue = 'compos', camp = '
       <div class="vue-tabs" role="tablist" aria-label="Vue">${vues}</div>
       <a class="vue-tab vue-strats" href="${esc(strats)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(titreStrats)} sur strats.olycity.fr (nouvel onglet, Discord OLYCITY)">Strats <span aria-hidden="true">↗</span><small>Discord OLYCITY</small></a>
     </div>
-    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season, stack, controles })}</div>
+    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season, stack, controles, bannis })}</div>
     <div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan"${v === 'plan' ? '' : ' hidden'}>${renderPlan(map, { etage, differe: v !== 'plan' })}</div>`;
 }
 

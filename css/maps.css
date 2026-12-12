@@ -190,6 +190,31 @@ kbd {
 .pick[data-camp="atk"] .pick-poste { color: #f6aa5c; }
 .pick-portrait { display: grid; place-items: center; height: 136px; background: var(--surface-3); border-bottom: 1px solid var(--line); }
 .pick-portrait .badge { width: 96px; height: 96px; }
+/* Portrait = bouton « banni ? » : un toucher remplace l'agent par son premier remplaçant libre. */
+.pick-ban { position: relative; width: 100%; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+.pick-ban-indice { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border: 1px solid var(--line-2); background: rgb(0 0 0 / 0.55); font: 700 0.625rem var(--font-title); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); opacity: 0; transition: opacity 140ms ease; }
+.pick-ban:hover .pick-ban-indice, .pick-ban:focus-visible .pick-ban-indice { opacity: 1; }
+@media (hover: none) { .pick-ban-indice { opacity: 0.85; } }
+.pick-ban:active .badge { transform: scale(0.94); }
+.pick-ban .badge { transition: transform 120ms var(--ease-out); }
+.pick-remplace { font-size: 0.75rem; line-height: 1.3; color: var(--red); font-weight: 600; }
+.pick-vide { opacity: 0.7; border-style: dashed; }
+.reste-ban { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+.reste-ban:hover { color: var(--ink); }
+.picks-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+.picks-tete .comp-label { margin: 0; }
+.bannis-aide { margin: 0; font-size: 0.75rem; color: var(--ink-faint); }
+.bannis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.bannis-label { font: 700 0.6875rem var(--font-title); letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
+.bannis-liste { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.banni { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 4px; border: 1px solid var(--red-mid); background: var(--red-low); color: var(--ink); font: 600 0.8125rem var(--font-title); cursor: pointer; touch-action: manipulation; }
+.banni .badge { width: 24px; height: 24px; filter: grayscale(1); }
+.banni span:not(.banni-x) { text-decoration: line-through; text-decoration-color: var(--red); }
+.banni-x { font-size: 1rem; line-height: 1; color: var(--ink-dim); }
+.banni:hover .banni-x { color: var(--ink); }
+.bannis-effacer { min-height: 36px; padding: 0 10px; border: 1px solid var(--line-2); background: none; color: var(--ink-dim); font: 600 0.75rem var(--font-body); cursor: pointer; }
+.bannis-effacer:hover { color: var(--ink); border-color: var(--ink-faint); }
+@media (prefers-reduced-motion: reduce) { .pick-ban .badge, .pick-ban-indice { transition: none; } .pick-ban:active .badge { transform: none; } }
 .pick-pied { display: grid; gap: 2px; padding: var(--space-2) var(--space-3); text-align: center; }
 .pick-nom { font: 700 0.9375rem var(--font-title); letter-spacing: 0.06em; text-transform: uppercase; }
 .pick-role { font-size: 0.75rem; line-height: 1.3; color: var(--ink-faint); }

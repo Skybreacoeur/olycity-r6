@@ -298,7 +298,7 @@ test('renderCompo : 5 grandes cartes d’agent (poste en pastille, badge alt = n
   assert.equal((html.match(/<li class="pick" data-camp="def">/g) ?? []).length, 5);
   compoDef.agents.forEach(a => {
     const op = operators.find(o => o.id === a.id);
-    assert.match(html, new RegExp(`<span class="pick-poste">${re(a.poste)}</span>\\s*<span class="pick-portrait"><img class="badge badge-agent" src="assets/agents/${a.id}\\.webp" alt="${re(op.nom)}"[^>]*loading="lazy"`), a.id);
+    assert.match(html, new RegExp(`<span class="pick-poste">${re(a.poste)}</span>\\s*<button type="button" class="pick-portrait pick-ban" data-ban="${a.id}" aria-pressed="false" aria-label="Marquer ${re(op.nom)} comme banni"[^>]*><img class="badge badge-agent" src="assets/agents/${a.id}\\.webp" alt="${re(op.nom)}"[^>]*loading="lazy"`), a.id);
     assert.ok(html.includes(`<strong class="pick-nom" aria-hidden="true">${op.nom}</strong><span class="pick-role">`), `nom ${a.id}`);
     const alt = nom(a.alt[0]);
     assert.ok(html.includes(`alt="${alt}"`), `badge du remplaçant ${alt}`);
@@ -486,4 +486,49 @@ test('défense : ligne Mute et « Le round » dans un seul bloc .conseils (pas d
   const html = renderCompo(compo, 'def', ops, '', { stack: 2 });
   assert.equal((html.match(/class="conseils"/g) || []).length, 1);
   assert.match(html, /class="conseils"><p class="conseil conseil-mute">.*<div class="conseil">/s);
+});
+
+test('bannis : le 1er remplaçant libre prend le rang du titulaire banni ; conseils qui le nomment retirés', async () => {
+  const { compoEffective, nommeAgent, renderCompo, renderBannis } = await import('../js/render-map.mjs');
+  const ops = [['bandit', 'Bandit'], ['mute', 'Mute'], ['kaid', 'Kaid'], ['wamai', 'Wamai'], ['jager', 'Jäger'], ['castle', 'Castle'], ['mira', 'Mira'], ['maestro', 'Maestro'], ['mozzie', 'Mozzie'], ['solidsnake', 'Solid Snake']]
+    .map(([id, nom]) => ({ id, nom, camp: 'def', role: 'r' }));
+  const compo = {
+    site: 'PDG', agents: [
+      { id: 'bandit', poste: 'Anti-brèche', alt: ['mute', 'kaid'] }, { id: 'wamai', poste: 'Anti-projectiles', alt: ['jager'] },
+      { id: 'castle', poste: 'Soutien', alt: [] }, { id: 'mira', poste: 'Ancre', alt: ['maestro'] }, { id: 'mozzie', poste: 'Info', alt: ['mute'] }],
+    priorite: ['bandit', 'wamai', 'castle', 'mira', 'mozzie'],
+    conseils: { 2: 'Bandit tient Ascenseur 2F. Wamai tient le couloir sud.', 3: 'Castle barricade.', 5: 'Mira sur le mur.' },
+  };
+  // Rien de banni : identique aux titulaires.
+  assert.deepEqual([...compoEffective(compo, []).values()].map(e => e.id), ['bandit', 'wamai', 'castle', 'mira', 'mozzie']);
+  // Bandit banni : Mute prend le rang 1 ; Mozzie (moins prioritaire) ne peut plus prendre Mute.
+  const e = compoEffective(compo, ['bandit']);
+  assert.deepEqual(e.get('bandit'), { id: 'mute', poste: 'Anti-brèche', alt: ['kaid'], remplace: 'bandit' });
+  assert.deepEqual(e.get('mozzie').alt, []);
+  // Bandit et Mute bannis : Kaid. Tout banni : pick vide.
+  assert.equal(compoEffective(compo, ['bandit', 'mute']).get('bandit').id, 'kaid');
+  assert.equal(compoEffective(compo, ['bandit', 'mute', 'kaid']).get('bandit').id, null);
+  // Noms : mot entier, dernier mot d'un nom composé, accents.
+  assert.ok(nommeAgent('Snake passe par Laundry', 'Solid Snake'));
+  assert.ok(nommeAgent('Jäger tient', 'Jäger'));
+  assert.ok(!nommeAgent('Miraculeux', 'Mira'));
+  // Rendu à 2 : Mute en 1, « À la place de Bandit », la phrase qui nomme Bandit disparaît, la ligne Mute apparaît.
+  const html = renderCompo(compo, 'def', ops, undefined, { stack: 2, bannis: ['bandit'] });
+  assert.match(html, /data-ban="mute"/);
+  assert.match(html, /À la place de Bandit/);
+  assert.doesNotMatch(html, /Bandit tient/);
+  assert.match(html, /conseil-mute/);
+  assert.match(html, /Sinon, Kaid\./); // Bandit banni : on ne le propose plus
+  // Randoms : Mira bannie → Maestro dans « Les randoms complètent ».
+  const html2 = renderCompo(compo, 'def', ops, undefined, { stack: 2, bannis: ['mira'] });
+  assert.match(html2, /class="reste-ban" data-ban="maestro"/);
+  assert.doesNotMatch(html2, /data-ban="mira"/);
+  // Tout banni pour un poste : carte « Plus de remplaçant ».
+  assert.match(renderCompo(compo, 'def', ops, undefined, { stack: 2, bannis: ['bandit', 'mute', 'kaid'] }), /Plus de remplaçant/);
+  // Bande des bannis : un bouton d'annulation par agent + Tout effacer ; vide si aucun.
+  assert.equal(renderBannis([], ops), '');
+  const bande = renderBannis(['mira', 'kaid'], ops);
+  assert.equal((bande.match(/class="banni"/g) ?? []).length, 2);
+  assert.match(bande, /Annuler le ban de Mira/);
+  assert.match(bande, /bannis-effacer/);
 });

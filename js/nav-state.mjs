@@ -1,6 +1,9 @@
 // État de navigation de l'outil Maps : URL, mémoire locale, raccourcis clavier.
 // Fonctions pures (aucun accès au DOM ni à localStorage) : testées sous Node.
-import { stackValide } from './render-map.mjs';
+import { stackValide, bannisValides } from './render-map.mjs';
+
+/** Nombre maximal d'agents bannis gardés dans l'URL (3 rounds de bans × marge). */
+const MAX_BANNIS = 12;
 
 export const CAMPS = ['def', 'atk'];
 export const VUES = ['compos', 'plan'];
@@ -20,7 +23,7 @@ export function resoudreSlug(maps, v) {
 }
 
 /**
- * Lit la query : ?m=<map>&c=def|atk&s=<bombsite 1..n>&v=plan&n=2|3|5.
+ * Lit la query : ?m=<map>&c=def|atk&s=<bombsite 1..n>&v=plan&n=2|3|5&b=<agents bannis, séparés par des virgules>.
  * Renvoie seulement les valeurs valides (les autres sont absentes) ; `inconnue` garde un ?m= non reconnu.
  */
 export function lireUrl(search, maps) {
@@ -39,18 +42,22 @@ export function lireUrl(search, maps) {
   if (VUES.includes(v)) out.vue = v;
   const n = q.get('n');
   if (n !== null && String(stackValide(n)) === n) out.stack = Number(n);
+  const b = bannisValides((q.get('b') ?? '').split(',')).slice(0, MAX_BANNIS);
+  if (b.length) out.bannis = b;
   return out;
 }
 
 /** Query canonique d'un état complet : map, camp et bombsite toujours ; vue seulement si Plan. */
-export function ecrireUrl({ slug, camp, site = 0, vue, stack }) {
+export function ecrireUrl({ slug, camp, site = 0, vue, stack, bannis }) {
   const q = new URLSearchParams();
   q.set('m', slug);
   q.set('c', CAMPS.includes(camp) ? camp : 'def');
   q.set('s', String((Number.isInteger(site) && site >= 0 ? site : 0) + 1));
   if (vue === 'plan') q.set('v', 'plan');
   q.set('n', String(stackValide(stack)));
-  return `?${q}`;
+  const b = bannisValides(bannis).slice(0, MAX_BANNIS);
+  if (b.length) q.set('b', b.join(','));
+  return `?${q}`.replace(/%2C/g, ',');
 }
 
 /** Mémoire par map (JSON de localStorage) : { [slug]: { c, s } }, nettoyée. */
@@ -87,6 +94,7 @@ export function resoudreEtat({ maps, url = {}, derniere, memoire = {}, stack, co
     site: url.site ?? mem.s ?? 0,
     vue: url.vue ?? courant?.vue ?? 'compos',
     stack: url.stack ?? stackValide(stack),
+    bannis: url.bannis ?? [],
     inconnue: url.inconnue ?? null,
   };
 }

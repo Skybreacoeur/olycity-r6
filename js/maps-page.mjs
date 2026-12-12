@@ -1,9 +1,10 @@
-// Outil Maps (index.html?m=<map>&c=<camp>&s=<bombsite>&v=plan&n=<groupe>) : sélecteur de maps,
+// Outil Maps (index.html?m=<map>&c=<camp>&s=<bombsite>&v=plan&n=<groupe>&b=<bannis>) : sélecteur de maps,
 // barre collante camp + bombsite, hero, onglets Compos | Plan, sans rechargement.
 // L'URL porte tout l'état (lien partageable) ; changer de map ajoute une entrée d'historique
 // (Retour = map précédente), le reste remplace l'entrée courante.
 import { loadJson } from './data.mjs';
-import { renderMapPicker, renderMapTool, renderCompos, renderControles, etatCompos } from './render-map.mjs';
+import { renderMapPicker, renderMapTool, renderCompos, renderControles, etatCompos, compoEffective } from './render-map.mjs';
+import { opName } from './badge.mjs';
 import {
   lireUrl, ecrireUrl, lireMemoire, memoriser, resoudreEtat, voisine, filtrerMaps, raccourci, decrireCible,
 } from './nav-state.mjs';
@@ -58,7 +59,7 @@ function tabGroup(tabs, onSelect) {
 
 let maps = [], operators = [], season = null;
 let parMap = lireMemoire(memoireEtat.lire());
-const etat = { slug: null, vue: 'compos', camp: 'def', site: 0, stack: 2 };
+const etat = { slug: null, vue: 'compos', camp: 'def', site: 0, stack: 2, bannis: [] };
 const actions = { camp: null, site: null, etage: null };
 const mapDe = slug => maps.find(m => m.slug === slug);
 
@@ -91,8 +92,8 @@ function prechargerHero(slug) {
 }
 
 /** Copie dans `etat` les seuls champs de navigation d'un état résolu. */
-function appliquer({ slug, camp, site, vue, stack }) {
-  Object.assign(etat, { slug, camp, site, vue, stack });
+function appliquer({ slug, camp, site, vue, stack, bannis = [] }) {
+  Object.assign(etat, { slug, camp, site, vue, stack, bannis });
 }
 
 function bindTool() {
@@ -124,14 +125,47 @@ function bindTool() {
 function choisirStack(k) {
   etat.stack = Number(k);
   memoireStack.ecrire(String(etat.stack));
-  const map = mapDe(etat.slug);
-  const panel = document.getElementById('panel-compos');
-  if (!map || !panel) return;
-  panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false });
-  bindCompos();
-  synchroniser();
+  const panel = redessinerCompos();
+  if (!panel) return;
   panel.querySelector(`.stack-btn[data-stack="${etat.stack}"]`)?.focus();
   if (statut) statut.textContent = etat.stack === 5 ? 'Compo complète affichée' : `Vos ${etat.stack} picks affichés`;
+}
+
+/** Redessine l'onglet Compos avec l'état courant (camp, bombsite, taille, bannis) ; renvoie le panneau. */
+function redessinerCompos() {
+  const map = mapDe(etat.slug);
+  const panel = document.getElementById('panel-compos');
+  if (!map || !panel) return null;
+  panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false, bannis: etat.bannis });
+  bindCompos();
+  synchroniser();
+  return panel;
+}
+
+/** Compo affichée (camp et bombsite courants), ou undefined. */
+function compoVisible() {
+  const map = mapDe(etat.slug);
+  const nom = ctrlRoot.querySelectorAll('.site-tab .site-nom')[etat.site]?.textContent;
+  return (map?.compos?.[etat.camp] ?? []).find(c => c.site === nom);
+}
+
+/** Marque un agent banni (ou annule) : la carte montre son remplaçant, l'URL garde la liste. */
+function basculerBan(id) {
+  const avant = compoVisible();
+  const deja = etat.bannis.includes(id);
+  etat.bannis = deja ? etat.bannis.filter(x => x !== id) : [...etat.bannis, id];
+  const panel = redessinerCompos();
+  if (!panel) return;
+  const nom = opName(operators, id);
+  let msg = deja ? `Ban de ${nom} annulé` : `${nom} banni`;
+  let cible = panel.querySelector(`.comp-card [data-ban="${CSS.escape(id)}"]:not(.banni)`);
+  if (!deja && avant) {
+    const e = [...compoEffective(avant, etat.bannis).values()].find(x => x.remplace === id);
+    if (e?.id) { msg += ` : ${opName(operators, e.id)} à la place`; cible = panel.querySelector(`.site-panel:not([hidden]) .compo:not([hidden]) [data-ban="${CSS.escape(e.id)}"]`); }
+    else if (e) msg += ' : plus de remplaçant';
+  }
+  (cible ?? panel.querySelector('.banni') ?? panel.querySelector('.stack-btn[aria-pressed="true"]'))?.focus({ preventScroll: true });
+  if (statut) statut.textContent = msg;
 }
 
 /** Variantes Défense / Attaque (aria-pressed) et bombsites (onglets) de la barre, liés aux panneaux. */
@@ -180,7 +214,7 @@ function afficher({ annoncer = false, notice = '', push = false } = {}) {
   ctrlRoot.innerHTML = renderControles(map, etat);
   delete ctrlRoot.dataset.lie;
   toolRoot.innerHTML = (notice ? `<p class="notice">${escapeHtml(notice)}</p>` : '')
-    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false });
+    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false, bannis: etat.bannis });
   bindTool();
   if (etat.vue === 'plan') actions.etage?.();
   document.title = `${map.nom} — OLYCITY R6`;
@@ -204,6 +238,19 @@ function allerA(slug, { annoncer = true } = {}) {
   appliquer({ ...resoudreEtat({ maps, url: { slug }, memoire: parMap, courant: etat }), stack: etat.stack });
   afficher({ annoncer, push: true });
 }
+
+/* ── Agents bannis (délégation : le panneau Compos est redessiné à chaque changement) ── */
+toolRoot.addEventListener('click', ev => {
+  const effacer = ev.target.closest('.bannis-effacer');
+  if (effacer) {
+    etat.bannis = [];
+    redessinerCompos()?.querySelector('.stack-btn[aria-pressed="true"]')?.focus({ preventScroll: true });
+    if (statut) statut.textContent = 'Bans effacés';
+    return;
+  }
+  const b = ev.target.closest('[data-ban]');
+  if (b && toolRoot.contains(b)) basculerBan(b.dataset.ban);
+});
 
 /* ── Recherche de map ── */
 function filtrer() {
