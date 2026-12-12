@@ -67,8 +67,6 @@ a:hover { text-decoration-color: currentColor; }
 .topbar-strats-l { white-space: nowrap; }
 .topbar-strats small { font: 500 0.6875rem var(--font-body); letter-spacing: 0.02em; color: var(--ink-faint); }
 
-@view-transition { navigation: auto; } /* fondu natif entre Maps, Agents et Patch (Chrome, Edge, Safari 18.2+) */
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 .site-footer { margin-top: var(--space-8); padding: var(--space-6) 0; color: var(--ink-faint); font-size: 0.75rem; }
 .site-footer p { margin: 0 auto; width: var(--cadre); }
 

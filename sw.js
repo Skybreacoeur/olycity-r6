@@ -6,7 +6,7 @@
 // (scripts/sw-version.mjs) ; `npm test` échoue si elle n'est pas à jour. Nouvelle VERSION :
 // le nouveau service worker pré-cache les fichiers frais, supprime les anciens caches et prend
 // la main ; la page ouverte se recharge alors une fois (js/pwa.mjs).
-const VERSION = 'b844a539603d';
+const VERSION = 'c58ed517c321';
 const PREFIXE = 'olycity-r6-';
 const CACHE = PREFIXE + VERSION;
 

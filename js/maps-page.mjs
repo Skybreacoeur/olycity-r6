@@ -159,7 +159,9 @@ function compoVisible() {
 /** Transition de vue native (morph des cartes) si dispo et mouvement autorisé, sinon direct. */
 function animer(maj) {
   if (!document.startViewTransition || reduit.matches) { maj(); return; }
-  document.startViewTransition(maj);
+  const t = document.startViewTransition(maj);
+  // Transition interrompue (changement de page, autre clic) : rejet attendu, sans effet sur l'état.
+  for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {});
 }
 
 function basculerBan(id) {
