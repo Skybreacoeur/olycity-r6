@@ -18,11 +18,20 @@ if (!cle || !Array.isArray(joueurs) || !joueurs.length) {
 const saison = JSON.parse(readFileSync(new URL('data/season.json', ROOT), 'utf8')).saison;
 const saisons = [saison, saisonPrecedente(saison)].filter(Boolean);
 
+const pause = ms => new Promise(r => setTimeout(r, ms));
+
+/** Appel API avec reprises : 429 / 5xx réessayés (2 s, 5 s, 10 s, 20 s), une pause entre deux appels. */
 async function appel(chemin, params) {
   const url = `${API}/${chemin}?${new URLSearchParams(params)}`;
-  const rep = await fetch(url, { headers: { 'api-key': cle } });
-  if (!rep.ok) throw new Error(`${chemin} : HTTP ${rep.status}`);
-  return rep.json();
+  for (const attente of [2000, 5000, 10000, 20000, null]) {
+    await pause(1200);
+    const rep = await fetch(url, { headers: { 'api-key': cle } });
+    if (rep.ok) return rep.json();
+    const corps = (await rep.text().catch(() => '')).slice(0, 160).replace(/\s+/g, ' ');
+    if (attente === null || !(rep.status === 429 || rep.status >= 500)) throw new Error(`${chemin} : HTTP ${rep.status} ${corps}`);
+    console.log(`  ${chemin} : HTTP ${rep.status}, nouvel essai dans ${attente / 1000} s`);
+    await pause(attente);
+  }
 }
 
 const fiches = [];
