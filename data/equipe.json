@@ -1,3 +1,576 @@
 {
-  "joueurs": []
+  "maj": "2026-12-12T17:12:22.802Z",
+  "source": "Arenyze (API non officielle)",
+  "saisons": [
+    "Y11S4",
+    "Y11S3"
+  ],
+  "joueurs": [
+    {
+      "alias": "Skybreaker",
+      "rank": {
+        "solo": {
+          "rank": 14,
+          "points": 2392
+        },
+        "flex": {
+          "rank": 17,
+          "points": 2608
+        }
+      },
+      "ops": {
+        "kali": {
+          "rounds": 34,
+          "kd": 1.51
+        },
+        "thatcher": {
+          "rounds": 31,
+          "kd": 0.8
+        },
+        "thorn": {
+          "rounds": 35,
+          "kd": 1.32
+        },
+        "bandit": {
+          "rounds": 17,
+          "kd": 1
+        },
+        "gridlock": {
+          "rounds": 6,
+          "kd": 1
+        },
+        "smoke": {
+          "rounds": 6,
+          "kd": 2.67
+        },
+        "azami": {
+          "rounds": 47,
+          "kd": 0.78
+        },
+        "castle": {
+          "rounds": 12,
+          "kd": 1.53
+        },
+        "wamai": {
+          "rounds": 4,
+          "kd": 2.33
+        },
+        "zofia": {
+          "rounds": 3,
+          "kd": 0.33
+        },
+        "jager": {
+          "rounds": 5,
+          "kd": 0
+        },
+        "blitz": {
+          "rounds": 2,
+          "kd": 1
+        },
+        "mute": {
+          "rounds": 8,
+          "kd": 1.5
+        },
+        "glaz": {
+          "rounds": 6,
+          "kd": 1.33
+        },
+        "sens": {
+          "rounds": 7,
+          "kd": 0.29
+        },
+        "lion": {
+          "rounds": 52,
+          "kd": 0.88
+        },
+        "melusi": {
+          "rounds": 5,
+          "kd": 0.4
+        },
+        "caveira": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "nomad": {
+          "rounds": 2,
+          "kd": 0.5
+        },
+        "finka": {
+          "rounds": 53,
+          "kd": 1.42
+        },
+        "twitch": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "fuze": {
+          "rounds": 8,
+          "kd": 0.88
+        },
+        "thermite": {
+          "rounds": 4,
+          "kd": 0.38
+        },
+        "lesion": {
+          "rounds": 42,
+          "kd": 1.07
+        },
+        "aruni": {
+          "rounds": 22,
+          "kd": 0.73
+        },
+        "brava": {
+          "rounds": 17,
+          "kd": 1.09
+        },
+        "rook": {
+          "rounds": 17,
+          "kd": 1.6
+        },
+        "kaid": {
+          "rounds": 5,
+          "kd": 1.67
+        },
+        "ela": {
+          "rounds": 5,
+          "kd": 0.2
+        },
+        "deimos": {
+          "rounds": 4,
+          "kd": 1
+        },
+        "zero": {
+          "rounds": 3,
+          "kd": 0.33
+        },
+        "montagne": {
+          "rounds": 3,
+          "kd": 0.33
+        },
+        "ram": {
+          "rounds": 2,
+          "kd": 2
+        },
+        "amaru": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "frost": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "tachanka": {
+          "rounds": 2,
+          "kd": 0.5
+        },
+        "denari": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "iana": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "fenrir": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "maverick": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "mira": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "capitao": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "kapkan": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "ash": {
+          "rounds": 1,
+          "kd": 0
+        }
+      }
+    },
+    {
+      "alias": "Maxime",
+      "rank": {
+        "solo": {
+          "rank": 15,
+          "points": 2418
+        },
+        "flex": {
+          "rank": 16,
+          "points": 2587
+        }
+      },
+      "ops": {
+        "hibana": {
+          "rounds": 23,
+          "kd": 2.11
+        },
+        "doc": {
+          "rounds": 25,
+          "kd": 2.21
+        },
+        "castle": {
+          "rounds": 32,
+          "kd": 0.7
+        },
+        "thermite": {
+          "rounds": 32,
+          "kd": 1.16
+        },
+        "wamai": {
+          "rounds": 8,
+          "kd": 1.22
+        },
+        "maverick": {
+          "rounds": 3,
+          "kd": 0.33
+        },
+        "twitch": {
+          "rounds": 36,
+          "kd": 1.14
+        },
+        "bandit": {
+          "rounds": 14,
+          "kd": 1.21
+        },
+        "fuze": {
+          "rounds": 6,
+          "kd": 1.5
+        },
+        "maestro": {
+          "rounds": 17,
+          "kd": 1
+        },
+        "glaz": {
+          "rounds": 5,
+          "kd": 2
+        },
+        "zero": {
+          "rounds": 4,
+          "kd": 0.25
+        },
+        "fenrir": {
+          "rounds": 5,
+          "kd": 0.4
+        },
+        "kali": {
+          "rounds": 4,
+          "kd": 1
+        },
+        "thunderbird": {
+          "rounds": 3,
+          "kd": 0.33
+        },
+        "capitao": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "iq": {
+          "rounds": 3,
+          "kd": 1.33
+        },
+        "osa": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "ela": {
+          "rounds": 17,
+          "kd": 0.45
+        },
+        "kaid": {
+          "rounds": 15,
+          "kd": 0.75
+        },
+        "amaru": {
+          "rounds": 12,
+          "kd": 1.2
+        },
+        "azami": {
+          "rounds": 12,
+          "kd": 1.22
+        },
+        "solidsnake": {
+          "rounds": 11,
+          "kd": 0.89
+        },
+        "thatcher": {
+          "rounds": 11,
+          "kd": 0.88
+        },
+        "warden": {
+          "rounds": 10,
+          "kd": 1
+        },
+        "lion": {
+          "rounds": 9,
+          "kd": 0.71
+        },
+        "pulse": {
+          "rounds": 9,
+          "kd": 1.8
+        },
+        "goyo": {
+          "rounds": 8,
+          "kd": 1
+        },
+        "ram": {
+          "rounds": 8,
+          "kd": 1
+        },
+        "ash": {
+          "rounds": 8,
+          "kd": 0.86
+        },
+        "mute": {
+          "rounds": 7,
+          "kd": 0.8
+        },
+        "clash": {
+          "rounds": 7,
+          "kd": 0.25
+        },
+        "melusi": {
+          "rounds": 6,
+          "kd": 0.6
+        },
+        "iana": {
+          "rounds": 6,
+          "kd": 1.5
+        },
+        "gridlock": {
+          "rounds": 6,
+          "kd": 0.5
+        },
+        "thorn": {
+          "rounds": 6,
+          "kd": 0.67
+        },
+        "blitz": {
+          "rounds": 5,
+          "kd": 0.5
+        },
+        "ace": {
+          "rounds": 5,
+          "kd": 0.25
+        },
+        "lesion": {
+          "rounds": 5,
+          "kd": 1.67
+        },
+        "dokkaebi": {
+          "rounds": 4,
+          "kd": 1.33
+        },
+        "brava": {
+          "rounds": 3,
+          "kd": 1
+        },
+        "buck": {
+          "rounds": 3,
+          "kd": 1.5
+        },
+        "jackal": {
+          "rounds": 3,
+          "kd": 0.67
+        },
+        "nomad": {
+          "rounds": 3,
+          "kd": 0.33
+        },
+        "kapkan": {
+          "rounds": 3,
+          "kd": 1.5
+        },
+        "finka": {
+          "rounds": 2,
+          "kd": 2
+        },
+        "sledge": {
+          "rounds": 2,
+          "kd": 2
+        },
+        "striker": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "vigil": {
+          "rounds": 2,
+          "kd": 1.5
+        },
+        "frost": {
+          "rounds": 2,
+          "kd": 6
+        },
+        "ying": {
+          "rounds": 2,
+          "kd": 1
+        },
+        "valkyrie": {
+          "rounds": 2,
+          "kd": 5
+        },
+        "jager": {
+          "rounds": 2,
+          "kd": 1
+        },
+        "sentry": {
+          "rounds": 2,
+          "kd": 1
+        },
+        "montagne": {
+          "rounds": 2,
+          "kd": 2
+        },
+        "aruni": {
+          "rounds": 2,
+          "kd": 1
+        },
+        "mira": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "nokk": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "rauora": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "smoke": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "zofia": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "solis": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "tubarao": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "grim": {
+          "rounds": 1,
+          "kd": 2
+        }
+      }
+    },
+    {
+      "alias": "Mathis",
+      "rank": {
+        "solo": null,
+        "flex": {
+          "rank": 13,
+          "points": 2285
+        }
+      },
+      "ops": {
+        "vigil": {
+          "rounds": 12,
+          "kd": 2.5
+        },
+        "twitch": {
+          "rounds": 16,
+          "kd": 1.83
+        },
+        "aruni": {
+          "rounds": 41,
+          "kd": 0.99
+        },
+        "ying": {
+          "rounds": 5,
+          "kd": 1.75
+        },
+        "dokkaebi": {
+          "rounds": 28,
+          "kd": 0.55
+        },
+        "bandit": {
+          "rounds": 3,
+          "kd": 3
+        },
+        "caveira": {
+          "rounds": 5,
+          "kd": 1.4
+        },
+        "maverick": {
+          "rounds": 4,
+          "kd": 0.5
+        },
+        "lion": {
+          "rounds": 3,
+          "kd": 2.67
+        },
+        "ash": {
+          "rounds": 2,
+          "kd": 2.5
+        },
+        "fuze": {
+          "rounds": 1,
+          "kd": 2
+        },
+        "iana": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "castle": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "doc": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "blackbeard": {
+          "rounds": 10,
+          "kd": 0.55
+        },
+        "buck": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "hibana": {
+          "rounds": 6,
+          "kd": 2
+        },
+        "jager": {
+          "rounds": 3,
+          "kd": 1.33
+        },
+        "maestro": {
+          "rounds": 3,
+          "kd": 1.5
+        },
+        "mute": {
+          "rounds": 2,
+          "kd": 1
+        },
+        "valkyrie": {
+          "rounds": 1,
+          "kd": 2
+        },
+        "alibi": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "lesion": {
+          "rounds": 1,
+          "kd": 0
+        }
+      }
+    }
+  ]
 }
