@@ -436,7 +436,107 @@
     ],
     "strats": "https://strats.olycity.fr/#bank",
     "visuel": "assets/maps/bank.webp",
-    "vignette": "assets/maps/vignettes/bank.webp"
+    "vignette": "assets/maps/vignettes/bank.webp",
+    "reperes": {
+      "source": "Ubisoft (présentation de la refonte de Banque), via le wiki Rainbow Six",
+      "lien": "https://rainbowsix.fandom.com/wiki/Bank",
+      "etages": {
+        "ss": "https://static.wikia.nocookie.net/rainbowsix/images/6/61/Siege_Bank_basement_rooms.png/revision/latest?cb=20220827231503",
+        "rdc": "https://static.wikia.nocookie.net/rainbowsix/images/4/4a/Siege_Bank_1st-floor_rooms.png/revision/latest?cb=20220827231235",
+        "1": "https://static.wikia.nocookie.net/rainbowsix/images/7/7b/Siege_Bank_2nd-floor_rooms.png/revision/latest?cb=20220827231358"
+      },
+      "lieux": [
+        {
+          "motif": "Skylight 2F",
+          "etage": "1",
+          "label": "Skylight Stairwell"
+        },
+        {
+          "motif": "Skylight 1F",
+          "etage": "rdc",
+          "label": "Skylight Stairwell"
+        },
+        {
+          "motif": "Ascenseur 2F",
+          "etage": "1"
+        },
+        {
+          "motif": "salle sud du 2F",
+          "etage": "1",
+          "label": "Stock Trading Room"
+        },
+        {
+          "motif": "couloir sud du 2F",
+          "etage": "1",
+          "label": "Hallway"
+        },
+        {
+          "motif": "CEO",
+          "etage": "1",
+          "label": "CEO Office"
+        },
+        {
+          "motif": "Lounge",
+          "etage": "1",
+          "label": "Executive Lounge"
+        },
+        {
+          "motif": "Lobby",
+          "etage": "rdc",
+          "label": "Lobby"
+        },
+        {
+          "motif": "Staff Room",
+          "etage": "rdc",
+          "label": "Staff Room"
+        },
+        {
+          "motif": "Open Area",
+          "etage": "rdc",
+          "label": "Open Area"
+        },
+        {
+          "motif": "Archives",
+          "etage": "rdc",
+          "label": "Archives"
+        },
+        {
+          "motif": "Server Stairs",
+          "etage": "ss",
+          "label": "Server Room Stairs"
+        },
+        {
+          "motif": "Server",
+          "etage": "ss",
+          "label": "Server Room"
+        },
+        {
+          "motif": "Garage",
+          "etage": "ss",
+          "label": "Bank Garage"
+        },
+        {
+          "motif": "Vault",
+          "etage": "ss",
+          "label": "Vault"
+        },
+        {
+          "motif": "CCTV",
+          "etage": "ss",
+          "label": "CCTV Room"
+        },
+        {
+          "motif": "Lockers",
+          "etage": "ss",
+          "label": "Lockers"
+        },
+        {
+          "motif": "Ascenseur",
+          "etage": "ss",
+          "label": "Elevators"
+        }
+      ]
+    }
   },
   {
     "slug": "border",
@@ -862,7 +962,86 @@
     ],
     "strats": "https://strats.olycity.fr/#border",
     "visuel": "assets/maps/border.webp",
-    "vignette": "assets/maps/vignettes/border.webp"
+    "vignette": "assets/maps/vignettes/border.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "East Balcony",
+          "label": "East Balcony"
+        },
+        {
+          "motif": "East Stairs",
+          "label": "East Stairs"
+        },
+        {
+          "motif": "Ventilation",
+          "label": "Ventilation Room"
+        },
+        {
+          "motif": "Break Room",
+          "label": "Break Room"
+        },
+        {
+          "motif": "Main Lobby",
+          "label": "Main Lobby"
+        },
+        {
+          "motif": "Detention",
+          "label": "Detention"
+        },
+        {
+          "motif": "Archives",
+          "label": "Archives"
+        },
+        {
+          "motif": "Bathroom",
+          "label": "Bathroom"
+        },
+        {
+          "motif": "Fountain",
+          "label": "Fountain"
+        },
+        {
+          "motif": "Security",
+          "label": "Security Room"
+        },
+        {
+          "motif": "Workshop",
+          "label": "Workshop"
+        },
+        {
+          "motif": "Passport",
+          "label": "Passport Check"
+        },
+        {
+          "motif": "Offices",
+          "label": "Offices"
+        },
+        {
+          "motif": "Tellers",
+          "label": "Tellers"
+        },
+        {
+          "motif": "Customs",
+          "label": "Customs Inspection"
+        },
+        {
+          "motif": "Server",
+          "label": "Server Room"
+        },
+        {
+          "motif": "Armory",
+          "label": "Armory Lockers"
+        },
+        {
+          "motif": "Break",
+          "label": "Break Room"
+        }
+      ]
+    }
   },
   {
     "slug": "calypso-casino",
@@ -1827,7 +2006,58 @@
     ],
     "strats": "https://strats.olycity.fr/#chalet",
     "visuel": "assets/maps/chalet.webp",
-    "vignette": "assets/maps/vignettes/chalet.webp"
+    "vignette": "assets/maps/vignettes/chalet.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "Master Bedroom",
+          "label": "Master Bedroom"
+        },
+        {
+          "motif": "Salle de bains",
+          "label": "Master Bathroom"
+        },
+        {
+          "motif": "Snowmobile",
+          "label": "Snowmobile Garage"
+        },
+        {
+          "motif": "Library",
+          "label": "Library"
+        },
+        {
+          "motif": "Gaming",
+          "label": "Gaming Room"
+        },
+        {
+          "motif": "Office",
+          "label": "Office"
+        },
+        {
+          "motif": "Piano",
+          "label": "Piano Room"
+        },
+        {
+          "motif": "Solar",
+          "label": "Solarium"
+        },
+        {
+          "motif": "Wine",
+          "label": "Wine Cellar"
+        },
+        {
+          "motif": "Blue",
+          "label": "Blue Hallway"
+        },
+        {
+          "motif": "Bar",
+          "label": "Bar"
+        }
+      ]
+    }
   },
   {
     "slug": "clubhouse",
@@ -2259,7 +2489,62 @@
     ],
     "strats": "https://strats.olycity.fr/#clubhouse",
     "visuel": "assets/maps/clubhouse.webp",
-    "vignette": "assets/maps/vignettes/clubhouse.webp"
+    "vignette": "assets/maps/vignettes/clubhouse.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "Salle de bains",
+          "label": "Bathroom"
+        },
+        {
+          "motif": "Construction",
+          "label": "Construction"
+        },
+        {
+          "motif": "Logistique",
+          "label": "Logistic Office"
+        },
+        {
+          "motif": "Armurerie",
+          "label": "Arsenal Room"
+        },
+        {
+          "motif": "Cuisine",
+          "label": "Kitchen"
+        },
+        {
+          "motif": "Chambre",
+          "label": "Bedroom"
+        },
+        {
+          "motif": "Garage",
+          "label": "Garage"
+        },
+        {
+          "motif": "Lounge",
+          "label": "Lounge"
+        },
+        {
+          "motif": "Église",
+          "label": "Church"
+        },
+        {
+          "motif": "CCTV",
+          "label": "CCTV Room"
+        },
+        {
+          "motif": "Cash",
+          "label": "Cash Room"
+        },
+        {
+          "motif": "Gym",
+          "label": "Gym"
+        }
+      ]
+    }
   },
   {
     "slug": "coastline",
@@ -2677,7 +2962,54 @@
     ],
     "strats": "https://strats.olycity.fr/#coastline",
     "visuel": "assets/maps/coastline.webp",
-    "vignette": "assets/maps/vignettes/coastline.webp"
+    "vignette": "assets/maps/vignettes/coastline.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "Sunrise Bar",
+          "label": "Sunrise Bar"
+        },
+        {
+          "motif": "Billiards",
+          "label": "Billiards Room"
+        },
+        {
+          "motif": "Penthouse",
+          "label": "Penthouse"
+        },
+        {
+          "motif": "Toilettes",
+          "label": "Toilets"
+        },
+        {
+          "motif": "Aquarium",
+          "label": "Aquarium"
+        },
+        {
+          "motif": "Kitchen",
+          "label": "Kitchen"
+        },
+        {
+          "motif": "Theater",
+          "label": "Theater"
+        },
+        {
+          "motif": "Service",
+          "label": "Service Entrance"
+        },
+        {
+          "motif": "Hookah",
+          "label": "Hookah Lounge"
+        },
+        {
+          "motif": "VIP",
+          "label": "VIP Lounge"
+        }
+      ]
+    }
   },
   {
     "slug": "consulate",
@@ -3531,7 +3863,82 @@
     ],
     "strats": "https://strats.olycity.fr/#fortress",
     "visuel": "assets/maps/fortress.webp",
-    "vignette": "assets/maps/vignettes/fortress.webp"
+    "vignette": "assets/maps/vignettes/fortress.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "Lobby Stairs",
+          "label": "Lobby Stairs"
+        },
+        {
+          "motif": "Waiting Room",
+          "label": "Waiting Room"
+        },
+        {
+          "motif": "Games Room",
+          "label": "Games Room"
+        },
+        {
+          "motif": "Cafeteria",
+          "label": "Cafeteria"
+        },
+        {
+          "motif": "Courtyard",
+          "label": "Courtyard"
+        },
+        {
+          "motif": "Dormitory",
+          "label": "Dormitory"
+        },
+        {
+          "motif": "Infirmary",
+          "label": "Infirmary"
+        },
+        {
+          "motif": "Old Tower",
+          "label": "Old Tower"
+        },
+        {
+          "motif": "Commander",
+          "label": "Commander's Office"
+        },
+        {
+          "motif": "Bathroom",
+          "label": "Bathroom"
+        },
+        {
+          "motif": "Briefing",
+          "label": "Briefing Room"
+        },
+        {
+          "motif": "Bedroom",
+          "label": "Bedroom"
+        },
+        {
+          "motif": "Kitchen",
+          "label": "Kitchen"
+        },
+        {
+          "motif": "Laundry",
+          "label": "Laundry Room"
+        },
+        {
+          "motif": "Waiting",
+          "label": "Waiting Room"
+        },
+        {
+          "motif": "Games",
+          "label": "Games Room"
+        },
+        {
+          "motif": "Lobby",
+          "label": "Lobby"
+        }
+      ]
+    }
   },
   {
     "slug": "kafe",
@@ -3961,7 +4368,78 @@
     ],
     "strats": "https://strats.olycity.fr/#kafe",
     "visuel": "assets/maps/kafe.webp",
-    "vignette": "assets/maps/vignettes/kafe.webp"
+    "vignette": "assets/maps/vignettes/kafe.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "White Stairs",
+          "label": "White Stairs"
+        },
+        {
+          "motif": "Coat Check",
+          "label": "Coat Check"
+        },
+        {
+          "motif": "Red Stairs",
+          "label": "Red Stairs"
+        },
+        {
+          "motif": "Prep Room",
+          "label": "Prep Room"
+        },
+        {
+          "motif": "Toilettes",
+          "label": "Washrooms"
+        },
+        {
+          "motif": "Cocktail",
+          "label": "Cocktail Lounge"
+        },
+        {
+          "motif": "Laundry",
+          "label": "Laundry Room"
+        },
+        {
+          "motif": "Reading",
+          "label": "Reading Room"
+        },
+        {
+          "motif": "Kitchen",
+          "label": "Kitchen Cooking"
+        },
+        {
+          "motif": "Bakery",
+          "label": "Bakery"
+        },
+        {
+          "motif": "Pillar",
+          "label": "Pillar Room"
+        },
+        {
+          "motif": "Cigare",
+          "label": "Cigar Lounge"
+        },
+        {
+          "motif": "Frigo",
+          "label": "Bar Freezer"
+        },
+        {
+          "motif": "Train",
+          "label": "Train Museum"
+        },
+        {
+          "motif": "Prep",
+          "label": "Prep Room"
+        },
+        {
+          "motif": "Bar",
+          "label": "Bar"
+        }
+      ]
+    }
   },
   {
     "slug": "kanal",
@@ -4498,7 +4976,13 @@
     ],
     "strats": "https://strats.olycity.fr/#kanal",
     "visuel": "assets/maps/kanal.webp",
-    "vignette": "assets/maps/vignettes/kanal.webp"
+    "vignette": "assets/maps/vignettes/kanal.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": []
+    }
   },
   {
     "slug": "lair",
@@ -5783,7 +6267,106 @@
     ],
     "strats": "https://strats.olycity.fr/#oregon",
     "visuel": "assets/maps/oregon.webp",
-    "vignette": "assets/maps/vignettes/oregon.webp"
+    "vignette": "assets/maps/vignettes/oregon.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "Laundry Storage",
+          "label": "Laundry Storage"
+        },
+        {
+          "motif": "Freezer Stairs",
+          "label": "Freezer Stairs"
+        },
+        {
+          "motif": "Meeting Hall",
+          "label": "Meeting Hall"
+        },
+        {
+          "motif": "Small Tower",
+          "label": "Small Tower"
+        },
+        {
+          "motif": "Big Tower",
+          "label": "Big Tower"
+        },
+        {
+          "motif": "Game Room",
+          "label": "Game Room"
+        },
+        {
+          "motif": "Electric",
+          "label": "Electric Room"
+        },
+        {
+          "motif": "Security",
+          "label": "Security"
+        },
+        {
+          "motif": "Freezer",
+          "label": "Freezer"
+        },
+        {
+          "motif": "Kitchen",
+          "label": "Kitchen"
+        },
+        {
+          "motif": "Laundry",
+          "label": "Laundry Room"
+        },
+        {
+          "motif": "Showers",
+          "label": "Showers"
+        },
+        {
+          "motif": "Walk-in",
+          "label": "Walk In"
+        },
+        {
+          "motif": "Armory",
+          "label": "Armory"
+        },
+        {
+          "motif": "Bunker",
+          "label": "Bunker"
+        },
+        {
+          "motif": "Supply",
+          "label": "Supply Room"
+        },
+        {
+          "motif": "Trophy",
+          "label": "Trophy Room"
+        },
+        {
+          "motif": "Dining",
+          "label": "Dining Hall"
+        },
+        {
+          "motif": "Attic",
+          "label": "Attic"
+        },
+        {
+          "motif": "Lobby",
+          "label": "Lobby"
+        },
+        {
+          "motif": "Dorms",
+          "label": "Dorm Main Hall"
+        },
+        {
+          "motif": "Game",
+          "label": "Game Room"
+        },
+        {
+          "motif": "Kids",
+          "label": "Kids' Dorms"
+        }
+      ]
+    }
   },
   {
     "slug": "outback",
@@ -6310,7 +6893,13 @@
     ],
     "strats": "https://strats.olycity.fr/#outback",
     "visuel": "assets/maps/outback.webp",
-    "vignette": "assets/maps/vignettes/outback.webp"
+    "vignette": "assets/maps/vignettes/outback.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": []
+    }
   },
   {
     "slug": "villa",
@@ -6737,6 +7326,57 @@
     ],
     "strats": "https://strats.olycity.fr/#villa",
     "visuel": "assets/maps/villa.webp",
-    "vignette": "assets/maps/vignettes/villa.webp"
+    "vignette": "assets/maps/vignettes/villa.webp",
+    "reperes": {
+      "source": "r6maps (Jon Capa, licence MIT)",
+      "lien": "https://github.com/purechaose/r6maps",
+      "pieces": true,
+      "lieux": [
+        {
+          "motif": "Master Bedroom",
+          "label": "Master Bedroom"
+        },
+        {
+          "motif": "Art Storage",
+          "label": "Art Storage"
+        },
+        {
+          "motif": "Back Stairs",
+          "label": "Back Stairs"
+        },
+        {
+          "motif": "Old Office",
+          "label": "Old Office"
+        },
+        {
+          "motif": "Red Stairs",
+          "label": "Red Stairs"
+        },
+        {
+          "motif": "Astronomy",
+          "label": "Astronomy Room"
+        },
+        {
+          "motif": "Statuary",
+          "label": "Statuary Room"
+        },
+        {
+          "motif": "Aviator",
+          "label": "Aviator Room"
+        },
+        {
+          "motif": "Garage",
+          "label": "Garage"
+        },
+        {
+          "motif": "Trophy",
+          "label": "Trophy Room"
+        },
+        {
+          "motif": "Wine",
+          "label": "Wine Cellar"
+        }
+      ]
+    }
   }
 ]

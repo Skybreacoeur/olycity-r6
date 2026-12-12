@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadJson } from '../js/data.mjs';
 import {
   renderMapTool, renderCompo, renderMapPicker, renderHero, renderPlan, renderCompos,
-  heroTags, stratsUrl, choisirMap, legendeEtage, STRATS_HOME, stackValide, conseilsCumules,
+  heroTags, stratsUrl, choisirMap, legendeEtage, STRATS_HOME, stackValide, conseilsCumules, reperesValides, marquerLieux, renderReperes,
 } from '../js/render-map.mjs';
 
 const dir = fileURLToPath(new URL('../data/', import.meta.url));
@@ -545,4 +545,54 @@ test('équipe : bande « Qui joue ? » (rank, présent/absent) et « joué par �
   assert.match(html, /pick-qui-nom">Sky<\/span> <span class="num">40<\/span> rounds · K\/D 1,1/);
   assert.match(html, /pick-qui-nom">Lia</);
   assert.doesNotMatch(renderCompo(compo, 'def', ops, undefined, { stack: 2 }), /pick-qui/);
+});
+
+test('repères : endroits du « round » cliquables (1re mention, motif le plus long), fenêtre « Où c\'est ? » avec plan annoté et crédit', () => {
+  const r = reperesValides(bank);
+  assert.ok(r && r.etages['1'].startsWith('https://'), 'plans annotés de Banque');
+  assert.equal(reperesValides({ ...bank, reperes: { etages: { '1': 'http://x' } } }), null, 'https seulement');
+  assert.equal(reperesValides({ ...bank, reperes: undefined }), null);
+  const lieux = [{ motif: 'Server', etage: 'ss' }, { motif: 'Server Stairs', etage: 'ss' }, { motif: 'CEO', etage: '1' }];
+  const html = marquerLieux('Smoke tient Server Stairs <b>, Wamai dans Server. CEO puis CEO.', lieux);
+  assert.match(html, /<button type="button" class="lieu" data-lieu="1">Server Stairs<\/button> &lt;b&gt;/);
+  assert.match(html, /dans <button type="button" class="lieu" data-lieu="0">Server<\/button>\./);
+  assert.equal((html.match(/data-lieu="2"/g) ?? []).length, 1, 'une seule fois par phrase');
+  assert.equal(marquerLieux('Rien <ici>', []), 'Rien &lt;ici&gt;');
+  assert.equal(marquerLieux('Serveur et CEOs', lieux), 'Serveur et CEOs', 'mots entiers seulement');
+  const compos = renderCompos(bank, operators, { season, camp: 'def', site: 0, stack: 5 });
+  assert.match(compos, /<strong class="conseil-label">Le round<\/strong><button type="button" class="ou-cest" data-etage="1">Où c'est \?<\/button>/);
+  assert.match(compos, /class="lieu" data-lieu="\d+">CEO<\/button>/);
+  const ceo = r.lieux.findIndex(l => l.motif === 'CEO');
+  const f = renderReperes(bank, { lieu: ceo });
+  assert.match(f, /<h2 class="reperes-titre" id="reperes-titre">CEO<\/h2>/);
+  assert.match(f, /data-etage="1" aria-pressed="true">1er/);
+  assert.match(f, /Sur le plan : <strong>CEO Office<\/strong>/);
+  assert.match(f, /<img class="reperes-img" src="https:\/\/static\.wikia\.nocookie\.net\/[^"]+"/);
+  assert.match(f, /Plan annoté : <a href="https:\/\/rainbowsix\.fandom\.com\/wiki\/Bank" target="_blank" rel="noopener">Ubisoft/);
+  assert.match(renderReperes(bank, { etage: 'ss' }), /data-etage="ss" aria-pressed="true"/);
+  assert.equal(renderReperes({ ...bank, reperes: undefined }), '');
+});
+
+test('repères sur nos plans : pièces r6maps, pièce citée en évidence, étage du site préféré, sensible à la casse', async () => {
+  const pieces = await loadJson(dir + 'pieces.json');
+  const chalet = real.find(m => m.slug === 'chalet');
+  const r = reperesValides(chalet);
+  assert.ok(r.pieces && r.lieux.some(l => l.motif === 'Wine' && l.label === 'Wine Cellar'));
+  assert.equal(marquerLieux('en train de jouer', [{ motif: 'Train', label: 'Train Museum' }]), 'en train de jouer', 'casse respectée');
+  for (const m of real.filter(x => x.reperes?.pieces)) {
+    const p = pieces[m.slug];
+    assert.ok(p && p.cadre.length === 4, m.slug + ' : cadre');
+    for (const l of reperesValides(m).lieux) assert.ok(Object.values(p.etages).some(e => e.some(x => x[0] === l.label)), `${m.slug} : ${l.label} sur un plan`);
+    for (const id of Object.keys(p.etages)) assert.ok(m.etages.some(e => e.id === id), `${m.slug} : étage ${id}`);
+  }
+  const wine = r.lieux.findIndex(l => l.motif === 'Wine');
+  const f = renderReperes(chalet, { lieu: wine, pieces: pieces.chalet });
+  assert.match(f, /data-etage="ss" aria-pressed="true"/, 'la cave est au sous-sol');
+  assert.match(f, /<span class="piece piece-cible" style="left:[\d.]+%;top:[\d.]+%">Wine Cellar<\/span>/);
+  assert.match(f, /<img class="reperes-plan-img" src="assets\/plans\/chalet-ss\.webp"/);
+  assert.match(f, /Noms et positions des pièces : <a href="https:\/\/github\.com\/purechaose\/r6maps"/);
+  const lib = r.lieux.findIndex(l => l.motif === 'Library');
+  assert.match(renderReperes(chalet, { lieu: lib, etage: '1', pieces: pieces.chalet }), /data-etage="1" aria-pressed="true"/, 'étage du site si la pièce y est');
+  assert.match(renderReperes(chalet, { lieu: wine, etage: '1', choix: true, pieces: pieces.chalet }), /n'est pas à cet étage/);
+  assert.equal(renderReperes(chalet, { lieu: wine }), '', 'sans données de pièces : rien');
 });

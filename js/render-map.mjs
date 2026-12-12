@@ -158,10 +158,98 @@ export function nommeAgent(texte, nom) {
   return formes.some(x => new RegExp(`(^|[^\\p{L}])${echap(x)}(?![\\p{L}])`, 'iu').test(texte));
 }
 
+/* ── Repères : où est un endroit cité dans « Le round » ──
+   map.reperes = { source, lien, lieux: [{ motif, etage?, label? }], puis l'un ou l'autre :
+   - etages: { idEtage: url d'un plan annoté (affiché depuis sa source) } (Banque) ;
+   - pieces: true : noms et positions des pièces sur NOS plans, dans data/pieces.json
+     ({ slug: { cadre: [x0, y0, x1, y1] en %, etages: { idEtage: [[nom, x %, y %], …] } } }), chargé à l'ouverture.
+   Les noms des conseils deviennent des boutons qui ouvrent le plan, pièce mise en évidence. */
+
+/** Repères valides de la map (urls https seulement, lieux situables), sinon null. */
+export function reperesValides(map) {
+  const r = map?.reperes;
+  if (!r || typeof r !== 'object') return null;
+  const etages = Object.fromEntries(Object.entries(r.etages ?? {}).filter(([id, u]) => safeUrl(u) && (map.etages ?? []).some(e => e.id === id)));
+  const pieces = r.pieces === true;
+  if (!Object.keys(etages).length && !pieces) return null;
+  const lieux = (Array.isArray(r.lieux) ? r.lieux : []).filter(l => filledTxt(l?.motif) && (etages[l.etage] || (pieces && filledTxt(l.label))));
+  return { source: filledTxt(r.source) ? r.source : '', lien: safeUrl(r.lien), etages, pieces, lieux };
+}
+
+/** Texte d'un conseil, échappé, où chaque endroit connu devient un bouton (motif le plus long d'abord).
+ *  Sensible à la casse : les callouts s'écrivent avec une majuscule (« Train » oui, « en train de » non). */
+export function marquerLieux(texte, lieux = []) {
+  if (!lieux.length) return esc(texte);
+  const echap = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const ordre = lieux.map((l, i) => ({ ...l, i })).sort((a, b) => b.motif.length - a.motif.length);
+  const re = new RegExp(`(^|[^\\p{L}])(${ordre.map(l => echap(l.motif)).join('|')})(?![\\p{L}])`, 'gu');
+  let out = '', fin = 0;
+  const vus = new Set(); // une seule fois par phrase : le reste reste du texte
+  for (const m of texte.matchAll(re)) {
+    const debut = m.index + m[1].length;
+    const l = ordre.find(x => x.motif === m[2]);
+    if (vus.has(l.i)) continue;
+    vus.add(l.i);
+    out += esc(texte.slice(fin, debut)) + `<button type="button" class="lieu" data-lieu="${l.i}">${esc(m[2])}</button>`;
+    fin = debut + m[2].length;
+  }
+  return out + esc(texte.slice(fin));
+}
+
+/** Pièces valides d'un étage : [[nom, x, y]] avec x, y en % du plan. */
+const piecesEtage = (donnees, id) => (Array.isArray(donnees?.etages?.[id]) ? donnees.etages[id] : [])
+  .filter(p => Array.isArray(p) && filledTxt(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]));
+
+/** Contenu de la fenêtre « Où c'est ? ».
+ *  { etage, lieu, choix, pieces } : étage voulu (onglet cliqué si choix, sinon préférence), index du lieu,
+ *  données de data/pieces.json pour cette map. */
+export function renderReperes(map, { etage, lieu, choix = false, pieces = null } = {}) {
+  const r = reperesValides(map);
+  if (!r) return '';
+  const l = Number.isInteger(lieu) ? r.lieux[lieu] ?? null : null;
+  const externe = id => Boolean(r.etages[id]);
+  const surPlan = id => r.pieces && piecesEtage(pieces, id).length > 0;
+  const ids = (map.etages ?? []).filter(e => externe(e.id) || surPlan(e.id));
+  if (!ids.length) return '';
+  const a = id => ids.some(e => e.id === id);
+  const avecCible = l?.label ? ids.filter(e => !externe(e.id) && piecesEtage(pieces, e.id).some(p => p[0] === l.label)).map(e => e.id) : [];
+  const actif = choix && a(etage) ? etage
+    : externe(l?.etage) ? l.etage
+      : avecCible.length ? (avecCible.includes(etage) ? etage : avecCible[0])
+        : a(etage) ? etage : ids[0].id;
+  const label = id => (map.etages ?? []).find(e => e.id === id)?.label ?? id;
+  const onglets = ids.map(e => `<button type="button" class="reperes-etage" data-etage="${esc(e.id)}" aria-pressed="${e.id === actif}">${esc(e.label)}</button>`).join('');
+  const lien = r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.source)}</a>` : esc(r.source);
+  let cherche, fig, credit;
+  if (externe(actif)) {
+    cherche = l ? (l.label ? `<p class="reperes-cherche">Sur le plan : <strong>${esc(l.label)}</strong> (noms en anglais)</p>` : `<p class="reperes-cherche">${esc(label(l.etage))} : pas de nom pour cet endroit sur ce plan.</p>`) : '<p class="reperes-cherche">Noms des pièces en anglais.</p>';
+    fig = `<figure class="reperes-fig"><img class="reperes-img" src="${esc(r.etages[actif])}" alt="Plan annoté de ${esc(map.nom)}, ${esc(label(actif))}, avec le nom des pièces" width="1920" height="1080" decoding="async"></figure>`;
+    credit = r.source ? `<p class="reperes-credit">Plan annoté : ${lien}</p>` : '';
+  } else {
+    const liste = piecesEtage(pieces, actif);
+    const cible = l?.label && liste.some(p => p[0] === l.label) ? l.label : '';
+    cherche = l?.label
+      ? (cible ? `<p class="reperes-cherche">Sur le plan : <strong>${esc(cible)}</strong> (noms en anglais)</p>` : `<p class="reperes-cherche"><strong>${esc(l.label)}</strong> n'est pas à cet étage.</p>`)
+      : '<p class="reperes-cherche">Noms des pièces en anglais.</p>';
+    const c = Array.isArray(pieces?.cadre) && pieces.cadre.length === 4 && pieces.cadre.every(Number.isFinite) ? pieces.cadre : [0, 0, 100, 100];
+    const w = Math.max(c[2] - c[0], 1), h = Math.max(c[3] - c[1], 1), pct = x => `${+x.toFixed(3)}%`;
+    const img = (map.etages ?? []).find(e => e.id === actif)?.image ?? '';
+    const etiquettes = liste.map(([n, x, y]) => `<span class="piece${n === cible ? ' piece-cible' : ''}" style="left:${x}%;top:${y}%">${esc(n)}</span>`).join('');
+    fig = `<figure class="reperes-fig reperes-fig-plan${cible ? ' a-cible' : ''}"><div class="reperes-zone" style="aspect-ratio:${+(w * 16 / (h * 9)).toFixed(4)}">`
+      + `<div class="reperes-cadre" style="width:${pct(10000 / w)};left:${pct(-c[0] * 100 / w)};top:${pct(-c[1] * 100 / h)}">`
+      + `<img class="reperes-plan-img" src="${esc(img)}" alt="Plan de ${esc(map.nom)}, ${esc(label(actif))}, avec le nom des pièces" width="1600" height="900" decoding="async">${etiquettes}</div></div></figure>`;
+    credit = `<p class="reperes-credit">Plan : Ubisoft.${r.source ? ` Noms et positions des pièces : ${lien}.` : ''}</p>`;
+  }
+  return `<div class="reperes-tete"><h2 class="reperes-titre" id="reperes-titre">${l ? esc(l.motif) : 'Où c\'est ?'}</h2><button type="button" class="reperes-fermer" data-fermer aria-label="Fermer">×</button></div>
+    <div class="reperes-etages" role="group" aria-label="Étage">${onglets}</div>${cherche}
+    ${fig}
+    <div class="reperes-pied">${credit}<button type="button" class="reperes-plan" data-etage="${esc(actif)}">Ouvrir l'onglet Plan</button></div>`;
+}
+
 /** Une compo. À 5 : les 5 picks. À 2 ou 3 (on ne choisit pas pour les randoms) : nos N picks
  *  dans l'ordre de `priorite`, puis les autres titulaires en petit. Sous les picks, « Le round » :
  *  liste cumulée des conseils remplis jusqu'à la taille affichée (2 ; 2+3 ; 2+3+5). */
-export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5, bannis = [], joueurs = [] } = {}) {
+export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5, bannis = [], joueurs = [], lieux = null, etageId = '' } = {}) {
   const ordre = ordreValide(compo);
   const n = stack === 2 || stack === 3 ? stack : 5;
   const reduit = n < 5 && ordre;
@@ -186,7 +274,8 @@ export function renderCompo(compo, camp, operators, etage, { hidden = false, sit
   // Une phrase qui nomme un agent banni ne s'applique plus : on la retire (rien n'est réécrit).
   const absents = [...eff.values()].filter(e => e.remplace).map(e => opName(operators, e.remplace));
   const lignes = conseilsCumules(compo.conseils, reduit ? n : 5).filter(l => !absents.some(nom => nommeAgent(l, nom)));
-  if (lignes.length) notes += `<div class="conseil"><strong class="conseil-label">Le round</strong><ul class="conseil-liste">${lignes.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>`;
+  const ouCest = lieux ? `<button type="button" class="ou-cest" data-etage="${esc(etageId)}">Où c'est ?</button>` : '';
+  if (lignes.length) notes += `<div class="conseil"><strong class="conseil-label">Le round</strong>${ouCest}<ul class="conseil-liste">${lignes.map(l => `<li>${marquerLieux(l, lieux ?? [])}</li>`).join('')}</ul></div>`;
   if (notes) suite += `<div class="conseils">${notes}</div>`;
   const prov = provenance(compo, { olycity: false });
   return `<article class="compo" data-camp="${esc(camp)}" data-stack="${reduit ? n : 5}"${site !== undefined ? ` data-site="${esc(site)}"` : ''}${hidden ? ' hidden' : ''}>
@@ -356,12 +445,14 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
   const { camp: actif, site: siteActif } = etatCompos(map, { camp, site });
   const bans = renderBans(map, operators, season, actif);
   const sites = sitesCompos(map);
+  const reperes = reperesValides(map);
+  const etageId = nom => (map.sites ?? []).find(x => x.nom === nom)?.etage ?? '';
   const panels = sites.map((s, i) => {
     const inner = CAMP_ORDER.filter(c => camps.includes(c)).map(c => {
       const co = (map.compos?.[c] ?? []).find(x => x.site === s);
       // Le panneau du bombsite gère la visibilité par site ; ici, seul le camp compte.
       const visible = c === actif;
-      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille, bannis, joueurs })
+      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille, bannis, joueurs, lieux: reperes?.lieux ?? null, etageId: etageId(s) })
         : `<p class="compo-absente" data-camp="${c}"${visible ? '' : ' hidden'}>Pas de compo ${c === 'def' ? 'défense' : 'attaque'} pour ce bombsite.</p>`;
     }).join('');
     return `<div class="site-panel" role="tabpanel" id="site-panel-${i}" aria-labelledby="site-tab-${i}"${i === siteActif ? '' : ' hidden'}>${inner}</div>`;

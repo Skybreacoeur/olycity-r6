@@ -3,7 +3,7 @@
 // L'URL porte tout l'état (lien partageable) ; changer de map ajoute une entrée d'historique
 // (Retour = map précédente), le reste remplace l'entrée courante.
 import { loadJson } from './data.mjs';
-import { renderMapPicker, renderMapTool, renderCompos, renderControles, etatCompos, compoEffective } from './render-map.mjs';
+import { renderMapPicker, renderMapTool, renderCompos, renderControles, etatCompos, compoEffective, renderReperes } from './render-map.mjs';
 import { opName } from './badge.mjs';
 import { lireEquipe } from './equipe.mjs';
 import {
@@ -257,8 +257,57 @@ function allerA(slug, { annoncer = true } = {}) {
   afficher({ annoncer, push: true });
 }
 
+/* ── « Où c'est ? » : plan annoté de l'étage, ouvert depuis un endroit cité dans « Le round » ── */
+const fenetre = document.getElementById('reperes');
+// Noms et positions des pièces sur nos plans : chargés une fois, à la première ouverture (ou au repos).
+let piecesCharge = null;
+const chargerPieces = () => (piecesCharge ??= fetch('data/pieces.json').then(r => (r.ok ? r.json() : {})).catch(() => { piecesCharge = null; return {}; }));
+(window.requestIdleCallback ?? (f => setTimeout(f, 1500)))(() => chargerPieces());
+async function ouvrirReperes(opts) {
+  const map = mapDe(etat.slug);
+  if (!map || !fenetre) return;
+  const pieces = map.reperes?.pieces === true ? (await chargerPieces())[map.slug] ?? null : null;
+  const html = renderReperes(map, { ...opts, pieces });
+  if (!html) return;
+  fenetre.innerHTML = html;
+  fenetre.dataset.lieu = Number.isInteger(opts.lieu) ? String(opts.lieu) : '';
+  if (!fenetre.open) fenetre.showModal();
+  // Mobile : plan agrandi et défilable, on le centre.
+  // Mobile : plan agrandi et défilable, centré sur la pièce cherchée (sinon au milieu).
+  const fig = fenetre.querySelector('.reperes-fig');
+  const centrer = () => {
+    if (!fig || fig.scrollWidth <= fig.clientWidth) return;
+    const cible = fig.querySelector('.piece-cible');
+    if (!cible) { fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) / 2; return; }
+    const c = cible.getBoundingClientRect(), f = fig.getBoundingClientRect();
+    fig.scrollLeft += c.left + c.width / 2 - (f.left + f.width / 2);
+  };
+  centrer(); fenetre.querySelector('.reperes-img')?.addEventListener('load', centrer, { once: true });
+  fenetre.querySelector('.reperes-etage[aria-pressed="true"]')?.focus();
+}
+fenetre?.addEventListener('click', ev => {
+  if (ev.target === fenetre || ev.target.closest('[data-fermer]')) { fenetre.close(); return; } // clic hors du cadre ou ×
+  const et = ev.target.closest('.reperes-etage');
+  if (et) { ouvrirReperes({ etage: et.dataset.etage, lieu: fenetre.dataset.lieu ? Number(fenetre.dataset.lieu) : undefined, choix: true }); return; }
+  const plan = ev.target.closest('.reperes-plan');
+  if (plan) {
+    const i = (mapDe(etat.slug)?.etages ?? []).findIndex(e => e.id === plan.dataset.etage);
+    fenetre.close();
+    toolRoot.querySelector('#vue-plan')?.click();
+    if (i >= 0) toolRoot.querySelector(`#etage-${i}`)?.click();
+    toolRoot.querySelector('.vue-barre')?.scrollIntoView({ block: 'start', behavior: reduit.matches ? 'auto' : 'smooth' });
+  }
+});
+
 /* ── Agents bannis (délégation : le panneau Compos est redessiné à chaque changement) ── */
 toolRoot.addEventListener('click', ev => {
+  const lieu = ev.target.closest('.lieu, .ou-cest');
+  if (lieu) {
+    // Un endroit : étage du bombsite affiché de préférence (une pièce peut exister sur plusieurs étages).
+    const etageSite = lieu.closest('.conseil')?.querySelector('.ou-cest')?.dataset.etage;
+    ouvrirReperes(lieu.classList.contains('lieu') ? { lieu: Number(lieu.dataset.lieu), etage: etageSite } : { etage: lieu.dataset.etage });
+    return;
+  }
   const joueur = ev.target.closest('.joueur');
   if (joueur) {
     const alias = joueur.dataset.joueur;

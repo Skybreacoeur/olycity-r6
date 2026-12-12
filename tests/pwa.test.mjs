@@ -66,6 +66,7 @@ test('index.html : recherche (/), barre camp / bombsite séparée, hero réserv�
   assert.match(html, /<button type="button" class="recherche-btn" id="recherche-btn" aria-controls="recherche" aria-expanded="false"/);
   assert.match(html, /id="ctrl-root" class="ctrl-zone"/);
   assert.match(html, /<div id="tool-root" class="tool"><div class="map-hero squelette" aria-hidden="true"><\/div>/);
+  assert.match(html, /<dialog id="reperes" class="reperes" aria-labelledby="reperes-titre"><\/dialog>/);
   assert.doesNotMatch(html, /class="raccourcis"/); // raccourcis dans le title du champ, plus de légende
   assert.match(html, /title="Raccourcis : \/ chercher/);
 });
