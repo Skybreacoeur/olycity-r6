@@ -6,7 +6,7 @@
 // (scripts/sw-version.mjs) ; `npm test` échoue si elle n'est pas à jour. Nouvelle VERSION :
 // le nouveau service worker pré-cache les fichiers frais, supprime les anciens caches et prend
 // la main ; la page ouverte se recharge alors une fois (js/pwa.mjs).
-const VERSION = 'e3beaa0788d0';
+const VERSION = 'bd62345e9a22';
 const PREFIXE = 'olycity-r6-';
 const CACHE = PREFIXE + VERSION;
 
@@ -15,8 +15,8 @@ const COQUILLE = [
   'css/tokens.css', 'css/site.css', 'css/maps.css', 'css/agents.css', 'css/patch.css',
   'js/maps-page.mjs', 'js/agents-page.mjs', 'js/patch-page.mjs', 'js/pwa.mjs',
   'js/render-map.mjs', 'js/render-agents.mjs', 'js/render-patch.mjs', 'js/nav-state.mjs',
-  'js/data.mjs', 'js/html.mjs', 'js/badge.mjs',
-  'data/maps.json', 'data/operators.json', 'data/season.json',
+  'js/data.mjs', 'js/html.mjs', 'js/badge.mjs', 'js/equipe.mjs',
+  'data/maps.json', 'data/operators.json', 'data/season.json', 'data/equipe.json',
   'assets/icons/icon-192.png', 'assets/icons/icon-180.png',
 ];
 

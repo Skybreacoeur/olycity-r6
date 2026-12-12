@@ -5,6 +5,7 @@
 import { loadJson } from './data.mjs';
 import { renderMapPicker, renderMapTool, renderCompos, renderControles, etatCompos, compoEffective } from './render-map.mjs';
 import { opName } from './badge.mjs';
+import { lireEquipe } from './equipe.mjs';
 import {
   lireUrl, ecrireUrl, lireMemoire, memoriser, resoudreEtat, voisine, filtrerMaps, raccourci, decrireCible,
 } from './nav-state.mjs';
@@ -13,6 +14,7 @@ import { escapeHtml } from './html.mjs';
 const CLE = 'olycity-r6:map';
 const CLE_STACK = 'olycity-r6:stack';
 const CLE_ETAT = 'olycity-r6:etat';
+const CLE_ABSENTS = 'olycity-r6:absents';
 const pickerZone = document.getElementById('picker-zone');
 const pickerRoot = document.getElementById('picker-root');
 const ctrlRoot = document.getElementById('ctrl-root');
@@ -29,6 +31,7 @@ const stockage = cle => ({
 const memoire = stockage(CLE);
 const memoireStack = stockage(CLE_STACK);
 const memoireEtat = stockage(CLE_ETAT);
+const memoireAbsents = stockage(CLE_ABSENTS);
 
 /** Onglets au clavier : flèches, Début, Fin (focus suit la sélection). */
 function arrowNav(tabs, select) {
@@ -57,7 +60,8 @@ function tabGroup(tabs, onSelect) {
   return select;
 }
 
-let maps = [], operators = [], season = null;
+let maps = [], operators = [], season = null, equipe = null;
+let absents = (() => { try { const v = JSON.parse(memoireAbsents.lire() ?? '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch { return []; } })();
 let parMap = lireMemoire(memoireEtat.lire());
 const etat = { slug: null, vue: 'compos', camp: 'def', site: 0, stack: 2, bannis: [] };
 const actions = { camp: null, site: null, etage: null };
@@ -136,7 +140,7 @@ function redessinerCompos() {
   const map = mapDe(etat.slug);
   const panel = document.getElementById('panel-compos');
   if (!map || !panel) return null;
-  panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false, bannis: etat.bannis });
+  panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents });
   bindCompos();
   synchroniser();
   return panel;
@@ -214,7 +218,7 @@ function afficher({ annoncer = false, notice = '', push = false } = {}) {
   ctrlRoot.innerHTML = renderControles(map, etat);
   delete ctrlRoot.dataset.lie;
   toolRoot.innerHTML = (notice ? `<p class="notice">${escapeHtml(notice)}</p>` : '')
-    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false, bannis: etat.bannis });
+    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents });
   bindTool();
   if (etat.vue === 'plan') actions.etage?.();
   document.title = `${map.nom} — OLYCITY R6`;
@@ -241,6 +245,15 @@ function allerA(slug, { annoncer = true } = {}) {
 
 /* ── Agents bannis (délégation : le panneau Compos est redessiné à chaque changement) ── */
 toolRoot.addEventListener('click', ev => {
+  const joueur = ev.target.closest('.joueur');
+  if (joueur) {
+    const alias = joueur.dataset.joueur;
+    absents = absents.includes(alias) ? absents.filter(x => x !== alias) : [...absents, alias];
+    memoireAbsents.ecrire(JSON.stringify(absents));
+    redessinerCompos()?.querySelector(`.joueur[data-joueur="${CSS.escape(alias)}"]`)?.focus({ preventScroll: true });
+    if (statut) statut.textContent = `${alias} ${absents.includes(alias) ? 'absent' : 'présent'}`;
+    return;
+  }
   const effacer = ev.target.closest('.bannis-effacer');
   if (effacer) {
     etat.bannis = [];
@@ -312,6 +325,8 @@ addEventListener('popstate', () => {
 try {
   [maps, operators, season] = await Promise.all([
     loadJson('data/maps.json'), loadJson('data/operators.json'), loadJson('data/season.json')]);
+  // Stats de l'équipe : facultatives (absentes tant que la récupération nocturne n'a pas tourné).
+  equipe = lireEquipe(await loadJson('data/equipe.json').catch(() => null));
   const url = lireUrl(location.search, maps);
   const depart = resoudreEtat({ maps, url, derniere: memoire.lire(), memoire: parMap, stack: memoireStack.lire() });
   const { inconnue } = depart;

@@ -1,6 +1,7 @@
 // Rendu de l'outil Maps (index.html). Fonctions pures : données + état en entrée, chaîne HTML en sortie.
 import { escapeHtml as esc, safeUrl } from './html.mjs';
 import { badge, findOp, opName } from './badge.mjs';
+import { repartir, nomRank, meilleurRank } from './equipe.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
 const CAMP_ORDER = ['def', 'atk'];
@@ -92,7 +93,7 @@ export const STACK_DEFAUT = 2;
 export const stackValide = v => (STACKS.includes(Number(v)) ? Number(v) : STACK_DEFAUT);
 
 /** Carte d'un pick : pastille de poste, badge, nom + rôle, remplaçants « Si banni ». */
-function renderPick(a, camp, operators, rang) {
+function renderPick(a, camp, operators, rang, joueur) {
   if (!a.id) {
     const ancien = esc(opName(operators, a.remplace));
     return `<li class="pick pick-vide" data-camp="${esc(camp)}">
@@ -105,8 +106,16 @@ function renderPick(a, camp, operators, rang) {
   return `<li class="pick" data-camp="${esc(camp)}">
       <span class="pick-poste">${rang ? `<span class="pick-rang num">${rang}</span> ` : ''}${esc(a.poste)}</span>
       <button type="button" class="pick-portrait pick-ban" data-ban="${esc(a.id)}" aria-pressed="false" aria-label="Marquer ${nom} comme banni" title="Banni ? Touchez pour le remplacer">${badge(operators, a.id, { size: 112, cls: 'badge-agent' })}<span class="pick-ban-indice" aria-hidden="true">Banni ?</span></button>
-      <span class="pick-pied"><strong class="pick-nom" aria-hidden="true">${nom}</strong>${a.remplace ? `<span class="pick-remplace">À la place de ${esc(opName(operators, a.remplace))}</span>` : op?.role ? `<span class="pick-role">${esc(op.role)}</span>` : ''}</span>
+      <span class="pick-pied"><strong class="pick-nom" aria-hidden="true">${nom}</strong>${a.remplace ? `<span class="pick-remplace">À la place de ${esc(opName(operators, a.remplace))}</span>` : op?.role ? `<span class="pick-role">${esc(op.role)}</span>` : ''}${joueur ? renderQui(joueur, a.id) : ''}</span>
       ${alts.length ? `<div class="pick-alt"><span class="alt-label">Si banni</span><ul class="alt-liste">${alts.join('')}</ul></div>` : ''}</li>`;
+}
+
+/** « Joué par » : alias, rounds et K/D du joueur le plus à l'aise sur l'agent (stats Arenyze). */
+function renderQui(joueur, id) {
+  const s = joueur.ops?.[id];
+  if (!s) return '';
+  const kd = typeof s.kd === 'number' ? ` · K/D ${String(s.kd).replace('.', ',')}` : '';
+  return `<span class="pick-qui"><span class="pick-qui-nom">${esc(joueur.alias)}</span> <span class="num">${esc(s.rounds)}</span> rounds${esc(kd)}</span>`;
 }
 
 /** Ordre de pick valide (permutation des titulaires), sinon null. */
@@ -153,14 +162,16 @@ export function nommeAgent(texte, nom) {
 /** Une compo. À 5 : les 5 picks. À 2 ou 3 (on ne choisit pas pour les randoms) : nos N picks
  *  dans l'ordre de `priorite`, puis les autres titulaires en petit. Sous les picks, « Le round » :
  *  liste cumulée des conseils remplis jusqu'à la taille affichée (2 ; 2+3 ; 2+3+5). */
-export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5, bannis = [] } = {}) {
+export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5, bannis = [], joueurs = [] } = {}) {
   const ordre = ordreValide(compo);
   const n = stack === 2 || stack === 3 ? stack : 5;
   const reduit = n < 5 && ordre;
   const eff = compoEffective(compo, bannis);
   const par = id => eff.get(id);
   const nos = reduit ? ordre.slice(0, n).map(par) : (compo.agents ?? []).map(a => par(a.id));
-  const picks = nos.map((a, i) => renderPick(a, camp, operators, reduit ? i + 1 : 0)).join('');
+  // Qui joue quoi parmi les joueurs présents (aisance totale maximale, un agent chacun).
+  const qui = joueurs.length ? repartir(nos.map(a => a?.id), joueurs) : {};
+  const picks = nos.map((a, i) => renderPick(a, camp, operators, reduit ? i + 1 : 0, qui[a?.id])).join('');
   let suite = '';
   if (reduit) {
     const reste = ordre.slice(n).map(par).filter(e => e.id).map(e => `<li class="reste-op"><button type="button" class="reste-ban" data-ban="${esc(e.id)}" aria-pressed="false" aria-label="Marquer ${esc(opName(operators, e.id))} comme banni">${badge(operators, e.id, { size: 32, cls: 'badge-reste' })}<span aria-hidden="true">${esc(opName(operators, e.id))}</span></button></li>`).join('');
@@ -291,7 +302,19 @@ export function renderBannis(bannis, operators) {
     `<li><button type="button" class="banni" data-ban="${esc(id)}" aria-pressed="true" aria-label="Annuler le ban de ${esc(opName(operators, id))}">${badge(operators, id, { size: 24, cls: 'badge-banni' })}<span>${esc(opName(operators, id))}</span><span class="banni-x" aria-hidden="true">×</span></button></li>`).join('')}</ul><button type="button" class="bannis-effacer">Tout effacer</button></div>`;
 }
 
-export function renderCompos(map, operators, { camp, site = 0, season, stack = STACK_DEFAUT, controles = true, bannis = [] } = {}) {
+/** Bande « Qui joue ? » : un bouton par joueur (présent / absent) avec son meilleur rank. */
+export function renderJoueurs(equipe, absents = []) {
+  if (!equipe?.joueurs?.length) return '';
+  const maj = equipe.maj && !Number.isNaN(Date.parse(equipe.maj)) ? new Date(equipe.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
+  return `<div class="joueurs" role="group" aria-label="Qui joue ?"><span class="joueurs-label">Qui joue ?</span><ul class="joueurs-liste">${equipe.joueurs.map(j => {
+    const r = meilleurRank(j);
+    const present = !absents.includes(j.alias);
+    return `<li><button type="button" class="joueur" data-joueur="${esc(j.alias)}" aria-pressed="${present}"><span class="joueur-nom">${esc(j.alias)}</span>${r ? `<span class="joueur-rank">${esc(nomRank(r.rank))}</span>` : ''}</button></li>`;
+  }).join('')}</ul>${maj ? `<span class="joueurs-maj">Stats classé · ${esc(maj)}</span>` : ''}</div>`;
+}
+
+export function renderCompos(map, operators, { camp, site = 0, season, stack = STACK_DEFAUT, controles = true, bannis = [], equipe = null, absents = [] } = {}) {
+  const joueurs = (equipe?.joueurs ?? []).filter(j => !absents.includes(j.alias));
   const taille = stackValide(stack);
   const lienStrats = `<a class="action-lien" href="${esc(stratsUrl(map))}" target="_blank" rel="noopener noreferrer">Ouvrir les strats ↗</a>`;
   const camps = CAMP_ORDER.filter(c => (map.compos?.[c] ?? []).length);
@@ -307,7 +330,7 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
       const co = (map.compos?.[c] ?? []).find(x => x.site === s);
       // Le panneau du bombsite gère la visibilité par site ; ici, seul le camp compte.
       const visible = c === actif;
-      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille, bannis })
+      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille, bannis, joueurs })
         : `<p class="compo-absente" data-camp="${c}"${visible ? '' : ' hidden'}>Pas de compo ${c === 'def' ? 'défense' : 'attaque'} pour ce bombsite.</p>`;
     }).join('');
     return `<div class="site-panel" role="tabpanel" id="site-panel-${i}" aria-labelledby="site-tab-${i}"${i === siteActif ? '' : ' hidden'}>${inner}</div>`;
@@ -317,6 +340,7 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
   return `${controles ? renderControles(map, { camp, site }) : ''}
     <section class="comp-card" aria-labelledby="h-compo" data-camp="${camps.length ? actif : ''}">
       <header class="comp-header"><h2 class="comp-name" id="h-compo">Classé</h2>${olycity ? '<span class="comp-tier tag-olycity">Choix OLYCITY</span>' : ''}${renderStack(taille)}</header>
+      ${renderJoueurs(equipe, absents)}
       ${bans}
       ${sites.length ? `<div class="comp-picks"><div class="picks-tete"><h3 class="comp-label">Picks</h3>${renderBannis(bannis, operators) || '<p class="bannis-aide">Un agent banni ? Touchez-le.</p>'}</div>${panels}</div>`
         : '<p class="a-venir">Pas encore de compo pour cette map.</p>'}
@@ -376,7 +400,7 @@ export function renderPlan(map, { etage, differe = false } = {}) {
 
 /** Outil d'une map : hero, onglets Compos | Plan | Strats ↗ (lien externe), panneau actif.
  *  `state` : { vue: 'compos' | 'plan', camp: 'def' | 'atk', site, etage, stack: 2 | 3 | 5 }. */
-export function renderMapTool(map, operators, { season, vue = 'compos', camp = 'def', site = 0, etage, stack = STACK_DEFAUT, controles = true, bannis = [] } = {}) {
+export function renderMapTool(map, operators, { season, vue = 'compos', camp = 'def', site = 0, etage, stack = STACK_DEFAUT, controles = true, bannis = [], equipe = null, absents = [] } = {}) {
   const v = vue === 'plan' ? 'plan' : 'compos';
   const strats = stratsUrl(map);
   const vues = [['compos', 'Compos'], ['plan', 'Plan']].map(([id, label]) =>
@@ -387,7 +411,7 @@ export function renderMapTool(map, operators, { season, vue = 'compos', camp = '
       <div class="vue-tabs" role="tablist" aria-label="Vue">${vues}</div>
       <a class="vue-tab vue-strats" href="${esc(strats)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(titreStrats)} sur strats.olycity.fr (nouvel onglet, Discord OLYCITY)">Strats <span aria-hidden="true">↗</span><small>Discord OLYCITY</small></a>
     </div>
-    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season, stack, controles, bannis })}</div>
+    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season, stack, controles, bannis, equipe, absents })}</div>
     <div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan"${v === 'plan' ? '' : ' hidden'}>${renderPlan(map, { etage, differe: v !== 'plan' })}</div>`;
 }
 

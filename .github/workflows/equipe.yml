@@ -1,0 +1,27 @@
+name: Équipe (ranks et persos)
+on:
+  schedule:
+    - cron: '0 5 * * *'   # chaque nuit, 6 h (Paris, heure d'hiver)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: equipe
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Récupérer les stats
+        run: node scripts/fetch-equipe.mjs && node scripts/sw-version.mjs
+        env:
+          ARENYZE_KEY: ${{ secrets.ARENYZE_KEY }}
+          R6_JOUEURS: ${{ secrets.R6_JOUEURS }}
+      - name: Publier si changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/equipe.json sw.js
+          git diff --cached --quiet || { git commit -m "Équipe : stats du $(date -u +%F)"; git push; }

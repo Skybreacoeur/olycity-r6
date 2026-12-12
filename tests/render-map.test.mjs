@@ -532,3 +532,19 @@ test('bannis : le 1er remplaçant libre prend le rang du titulaire banni ; conse
   assert.match(bande, /Annuler le ban de Mira/);
   assert.match(bande, /bannis-effacer/);
 });
+
+test('équipe : bande « Qui joue ? » (rank, présent/absent) et « joué par » sur nos picks', async () => {
+  const { renderCompo, renderJoueurs } = await import('../js/render-map.mjs');
+  const ops = [['bandit', 'Bandit'], ['wamai', 'Wamai'], ['castle', 'Castle']].map(([id, nom]) => ({ id, nom, camp: 'def', role: 'r' }));
+  const compo = { site: 'X', agents: [{ id: 'bandit', poste: 'A', alt: [] }, { id: 'wamai', poste: 'B', alt: [] }, { id: 'castle', poste: 'C', alt: [] }], priorite: ['bandit', 'wamai', 'castle'] };
+  const sky = { alias: 'Sky', rank: { solo: { rank: 21, points: 3035 }, flex: null }, ops: { wamai: { rounds: 40, kd: 1.1 } } };
+  const lia = { alias: 'Lia', rank: { solo: null, flex: null }, ops: { bandit: { rounds: 12, kd: 0.9 } } };
+  assert.equal(renderJoueurs(null), '');
+  const bande = renderJoueurs({ maj: '2026-12-12T05:00:00Z', joueurs: [sky, lia] }, ['Lia']);
+  assert.match(bande, /data-joueur="Sky" aria-pressed="true"[^>]*><span class="joueur-nom">Sky<\/span><span class="joueur-rank">Platine V<\/span>/);
+  assert.match(bande, /data-joueur="Lia" aria-pressed="false"/);
+  const html = renderCompo(compo, 'def', ops, undefined, { stack: 2, joueurs: [sky, lia] });
+  assert.match(html, /pick-qui-nom">Sky<\/span> <span class="num">40<\/span> rounds · K\/D 1,1/);
+  assert.match(html, /pick-qui-nom">Lia</);
+  assert.doesNotMatch(renderCompo(compo, 'def', ops, undefined, { stack: 2 }), /pick-qui/);
+});
