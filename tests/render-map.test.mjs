@@ -539,7 +539,7 @@ test('équipe : bande « Qui joue ? » (rank, présent/absent) et « joué par �
   const lia = { alias: 'Lia', rank: { solo: null, flex: null }, ops: { bandit: { rounds: 12, kd: 0.9 } } };
   assert.equal(renderJoueurs(null), '');
   const bande = renderJoueurs({ maj: '2026-12-12T05:00:00Z', joueurs: [sky, lia] }, ['Lia']);
-  assert.match(bande, /data-joueur="Sky" aria-pressed="true"[^>]*><span class="joueur-nom">Sky<\/span><span class="joueur-rank">Platine V<\/span>/);
+  assert.match(bande, /data-joueur="Sky" aria-pressed="true"[^>]*><svg class="rank-ico" data-palier="5"[^>]*aria-hidden="true"[\s\S]*?<\/svg><span class="joueur-nom">Sky<\/span><span class="joueur-rank" data-palier="5">Platine V<\/span>/);
   assert.match(bande, /data-joueur="Lia" aria-pressed="false"/);
   const html = renderCompo(compo, 'def', ops, undefined, { stack: 2, joueurs: [sky, lia] });
   assert.match(html, /pick-qui-nom">Sky<\/span> <span class="num">40<\/span> rounds · K\/D 1,1/);

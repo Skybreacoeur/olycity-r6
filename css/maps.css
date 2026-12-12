@@ -227,7 +227,15 @@ kbd {
 .joueur:active { transform: scale(0.95); }
 .joueur[aria-pressed="true"] { background: var(--surface-4); color: var(--ink); }
 .joueur[aria-pressed="false"] .joueur-nom { text-decoration: line-through; }
-.joueur-rank { font: 500 0.6875rem var(--font-body); color: var(--ink-dim); }
+.joueur-rank { font: 700 0.75rem var(--font-title); color: var(--rank, var(--ink-dim)); }
+/* Couleurs de palier (rank) : du cuivre au diamant, Champion en rouge du jeu. */
+[data-palier="1"] { --rank: #d0855a; } [data-palier="2"] { --rank: #d9a066; } [data-palier="3"] { --rank: #c9d1dc; }
+[data-palier="4"] { --rank: #f4c84f; } [data-palier="5"] { --rank: #4fd6c8; } [data-palier="6"] { --rank: #3fd98f; }
+[data-palier="7"] { --rank: #b49cff; } [data-palier="8"] { --rank: var(--red); }
+.rank-ico { flex: none; width: 24px; height: 24px; margin-left: -4px; overflow: visible; }
+.rank-ico-fond { fill: color-mix(in oklch, var(--rank) 42%, transparent); stroke: var(--rank); stroke-width: 1.8; stroke-linejoin: round; }
+.rank-ico-facette { fill: none; stroke: var(--rank); stroke-width: 1; stroke-linejoin: round; opacity: 0.7; }
+.joueur[aria-pressed="false"] .rank-ico, .joueur[aria-pressed="false"] .joueur-rank { filter: grayscale(1); opacity: 0.6; }
 .joueurs-maj { font-size: 0.6875rem; color: var(--ink-faint); }
 
 /* Agents bannis : aide, bande de pilules rouges, « Tout effacer ». */

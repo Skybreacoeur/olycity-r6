@@ -8,6 +8,13 @@ export const idOp = nom => String(nom ?? '').replace(/ø/gi, 'o').normalize('NFD
 const PALIERS = ['Cuivre', 'Bronze', 'Argent', 'Or', 'Platine', 'Émeraude', 'Diamant'];
 const DIVS = ['V', 'IV', 'III', 'II', 'I'];
 
+/** Palier du rank : 0 non classé, 1 Cuivre … 7 Diamant, 8 Champion. */
+export function palierRank(rank) {
+  const r = Number(rank);
+  if (!Number.isInteger(r) || r <= 0) return 0;
+  return r >= 36 ? 8 : Math.floor((r - 1) / 5) + 1;
+}
+
 /**
  * Nom du rank Siege X à partir du numéro renvoyé par l'API : 0 non classé, 1-35 = 7 paliers
  * de 5 divisions (V → I), 36 Champion. Déduit de l'exemple de la doc (21 ↔ 3035 RP = Platine V),

@@ -1,7 +1,7 @@
 // Rendu de l'outil Maps (index.html). Fonctions pures : données + état en entrée, chaîne HTML en sortie.
 import { escapeHtml as esc, safeUrl } from './html.mjs';
 import { badge, findOp, opName } from './badge.mjs';
-import { repartir, nomRank, meilleurRank } from './equipe.mjs';
+import { repartir, nomRank, meilleurRank, palierRank } from './equipe.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
 const CAMP_ORDER = ['def', 'atk'];
@@ -302,13 +302,33 @@ export function renderBannis(bannis, operators) {
 }
 
 /** Bande « Qui joue ? » : un bouton par joueur (présent / absent) avec son meilleur rank. */
+/* Icônes de rank dessinées pour le site (pas les visuels Ubisoft) : une gemme par palier,
+   qui gagne des facettes en montant ; une étoile pour Champion. La couleur vient du CSS (data-palier). */
+const GEMMES = [
+  '',
+  'M12 3 20 12 12 21 4 12Z',                                   // Cuivre : losange
+  'M12 3 20 9 17 21H7L4 9Z',                                   // Bronze : pentagone
+  'M7 3h10l4 9-4 9H7l-4-9Z',                                   // Argent : hexagone
+  'M12 2 19 6 21 14 15 22H9L3 14 5 6Z',                        // Or : heptagone
+  'M8 2h8l6 6v8l-6 6H8l-6-6V8Z',                               // Platine : octogone
+  'M12 2 18 4 22 10 21 17 16 22H8L3 17 2 10 6 4Z',             // Émeraude : 9 facettes
+  'M12 1 22 9 12 23 2 9Z M2 9h20 M7 9l5 14 5-14 M7 9l5-8 5 8', // Diamant : diamant taillé
+  'M12 1.5 15 8.5 22.5 9.3 16.8 14.2 18.5 21.6 12 17.8 5.5 21.6 7.2 14.2 1.5 9.3 9 8.5Z', // Champion : étoile
+];
+export function iconeRank(rank) {
+  const p = palierRank(rank);
+  if (!p) return '';
+  const [contour, ...facettes] = GEMMES[p].split(' M');
+  return `<svg class="rank-ico" data-palier="${p}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="rank-ico-fond" d="${contour}"/>${facettes.length ? `<path class="rank-ico-facette" d="M${facettes.join(' M')}"/>` : ''}</svg>`;
+}
+
 export function renderJoueurs(equipe, absents = []) {
   if (!equipe?.joueurs?.length) return '';
   const maj = equipe.maj && !Number.isNaN(Date.parse(equipe.maj)) ? new Date(equipe.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
   return `<div class="joueurs" role="group" aria-label="Qui joue ?"><span class="joueurs-label">Qui joue ?</span><ul class="joueurs-liste">${equipe.joueurs.map(j => {
     const r = meilleurRank(j);
     const present = !absents.includes(j.alias);
-    return `<li><button type="button" class="joueur" data-joueur="${esc(j.alias)}" aria-pressed="${present}"><span class="joueur-nom">${esc(j.alias)}</span>${r ? `<span class="joueur-rank">${esc(nomRank(r.rank))}</span>` : ''}</button></li>`;
+    return `<li><button type="button" class="joueur" data-joueur="${esc(j.alias)}" aria-pressed="${present}">${r ? iconeRank(r.rank) : ''}<span class="joueur-nom">${esc(j.alias)}</span>${r ? `<span class="joueur-rank" data-palier="${palierRank(r.rank)}">${esc(nomRank(r.rank))}</span>` : ''}</button></li>`;
   }).join('')}</ul>${maj ? `<span class="joueurs-maj">Stats classé · ${esc(maj)}</span>` : ''}</div>`;
 }
 
