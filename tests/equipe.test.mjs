@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { idOp, palierRank, nomRank, lireEquipe, meilleurRank, aisance, repartir, saisonPrecedente, ficheJoueur } from '../js/equipe.mjs';
+import { idOp, divisionRank, palierRank, nomRank, lireEquipe, meilleurRank, aisance, repartir, saisonPrecedente, ficheJoueur } from '../js/equipe.mjs';
 
 const ops = JSON.parse(readFileSync(new URL('../data/operators.json', import.meta.url), 'utf8'));
 
@@ -9,6 +9,10 @@ test('idOp : chaque nom d’agent du site redonne son id (accents, ø, espaces)'
   for (const o of ops) assert.equal(idOp(o.nom), o.id, o.nom);
   assert.equal(idOp('Jäger'), 'jager');
   assert.equal(idOp('Solid Snake'), 'solidsnake');
+});
+
+test('divisionRank : V à I dans un palier, rien pour non classé et Champion', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 18, 0, 36].map(divisionRank), ['V', 'IV', 'III', 'II', 'I', 'III', '', '']);
 });
 
 test('palierRank : 0 non classé, 1-5 Cuivre, 21 Platine (5), 35 Diamant (7), 36 Champion (8)', () => {

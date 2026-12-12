@@ -1,7 +1,7 @@
 // Rendu de l'outil Maps (index.html). Fonctions pures : données + état en entrée, chaîne HTML en sortie.
 import { escapeHtml as esc, safeUrl } from './html.mjs';
 import { badge, findOp, opName } from './badge.mjs';
-import { repartir, nomRank, meilleurRank, palierRank } from './equipe.mjs';
+import { repartir, nomRank, meilleurRank, palierRank, divisionRank } from './equipe.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
 const CAMP_ORDER = ['def', 'atk'];
@@ -303,7 +303,7 @@ export function renderBannis(bannis, operators) {
 
 /** Bande « Qui joue ? » : un bouton par joueur (présent / absent) avec son meilleur rank. */
 /* Icônes de rank dessinées pour le site (pas les visuels Ubisoft) : une gemme par palier,
-   qui gagne des facettes en montant ; une étoile pour Champion. La couleur vient du CSS (data-palier). */
+   qui gagne des facettes en montant, la division (V … I) gravée dedans ; une étoile pour Champion. La couleur vient du CSS (data-palier). */
 const GEMMES = [
   '',
   'M12 3 20 12 12 21 4 12Z',                                   // Cuivre : losange
@@ -312,14 +312,26 @@ const GEMMES = [
   'M12 2 19 6 21 14 15 22H9L3 14 5 6Z',                        // Or : heptagone
   'M8 2h8l6 6v8l-6 6H8l-6-6V8Z',                               // Platine : octogone
   'M12 2 18 4 22 10 21 17 16 22H8L3 17 2 10 6 4Z',             // Émeraude : 9 facettes
-  'M12 1 22 9 12 23 2 9Z M2 9h20 M7 9l5 14 5-14 M7 9l5-8 5 8', // Diamant : diamant taillé
+  'M12 1 22 9 12 23 2 9Z M2 9h20',                             // Diamant : diamant taillé
   'M12 1.5 15 8.5 22.5 9.3 16.8 14.2 18.5 21.6 12 17.8 5.5 21.6 7.2 14.2 1.5 9.3 9 8.5Z', // Champion : étoile
 ];
+/* Centrage optique du chiffre : centre visuel de chaque gemme (y) et encre réelle de chaque
+   chiffre romain en Tomorrow 700 (mesurée au canvas : capitales = 0,74 em ; décalage = milieu de l'encre). */
+const CENTRE_Y = [0, 12, 12.9, 12, 12.6, 12, 12.4, 14.2];
+const ENCRE = { V: 0.355, IV: 0.565, III: 0.59, II: 0.4, I: 0.21 }; // milieu de l'encre, en em depuis le point d'origine
+const TAILLE = { III: 7.4, IV: 8, V: 8.8, II: 8.8, I: 8.8 };
+function chiffre(div, palier) {
+  const fs = palier === 7 ? Math.min(TAILLE[div], 7.6) : TAILLE[div];
+  const x = (12 - ENCRE[div] * fs).toFixed(2), y = (CENTRE_Y[palier] + 0.37 * fs).toFixed(2);
+  return `<text class="rank-ico-div" x="${x}" y="${y}" font-size="${fs}">${div}</text>`;
+}
+
 export function iconeRank(rank) {
   const p = palierRank(rank);
   if (!p) return '';
   const [contour, ...facettes] = GEMMES[p].split(' M');
-  return `<svg class="rank-ico" data-palier="${p}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="rank-ico-fond" d="${contour}"/>${facettes.length ? `<path class="rank-ico-facette" d="M${facettes.join(' M')}"/>` : ''}</svg>`;
+  const div = divisionRank(rank);
+  return `<svg class="rank-ico" data-palier="${p}"${div ? ` data-div="${div}"` : ''} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="rank-ico-fond" d="${contour}"/>${facettes.length ? `<path class="rank-ico-facette" d="M${facettes.join(' M')}"/>` : ''}${div ? chiffre(div, p) : ''}</svg>`;
 }
 
 export function renderJoueurs(equipe, absents = []) {

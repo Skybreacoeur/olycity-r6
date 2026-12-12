@@ -8,6 +8,12 @@ export const idOp = nom => String(nom ?? '').replace(/ø/gi, 'o').normalize('NFD
 const PALIERS = ['Cuivre', 'Bronze', 'Argent', 'Or', 'Platine', 'Émeraude', 'Diamant'];
 const DIVS = ['V', 'IV', 'III', 'II', 'I'];
 
+/** Division du rank (« V » … « I »), '' pour non classé et Champion. */
+export function divisionRank(rank) {
+  const r = Number(rank);
+  return Number.isInteger(r) && r > 0 && r < 36 ? DIVS[(r - 1) % 5] : '';
+}
+
 /** Palier du rank : 0 non classé, 1 Cuivre … 7 Diamant, 8 Champion. */
 export function palierRank(rank) {
   const r = Number(rank);
