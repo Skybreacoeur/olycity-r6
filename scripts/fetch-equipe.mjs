@@ -27,14 +27,23 @@ async function appel(chemin, params) {
     await pause(1200);
     const rep = await fetch(url, { headers: { 'api-key': cle } });
     if (rep.ok) return rep.json();
-    const corps = (await rep.text().catch(() => '')).slice(0, 160).replace(/\s+/g, ' ');
+    const texte = await rep.text().catch(() => '');
+    const corps = texte.slice(0, 160).replace(/\s+/g, ' ');
     if (attente === null || !(rep.status === 429 || rep.status >= 500)) throw new Error(`${chemin} : HTTP ${rep.status} ${corps}`);
-    console.log(`  ${chemin} : HTTP ${rep.status}, nouvel essai dans ${attente / 1000} s`);
-    await pause(attente);
+    // Le service indique parfois combien attendre (retryAfter, en secondes) : on le respecte.
+    let apres = 0;
+    try { apres = Number(JSON.parse(texte).retryAfter) * 1000 || 0; } catch { /* corps non JSON */ }
+    const delai = Math.min(60000, Math.max(attente, apres));
+    console.log(`  ${chemin} : HTTP ${rep.status}, nouvel essai dans ${delai / 1000} s`);
+    await pause(delai);
   }
 }
 
+// Données de la veille : un joueur en échec garde sa dernière fiche au lieu de disparaître.
+let veille = [];
+try { veille = JSON.parse(readFileSync(new URL('data/equipe.json', ROOT), 'utf8')).joueurs ?? []; } catch { /* premier lancement */ }
 const fiches = [];
+let echecs = 0;
 for (const j of joueurs) {
   const base = { nameOnPlatform: j.nom, platformType: j.plateforme ?? 'uplay' };
   try {
@@ -45,6 +54,9 @@ for (const j of joueurs) {
     console.log(`${j.alias} : ok`);
   } catch (e) {
     console.error(`${j.alias} : ${e.message}`); // un joueur en échec n'empêche pas les autres
+    echecs++;
+    const ancienne = veille.find(f => f.alias === j.alias);
+    if (ancienne) { fiches.push(ancienne); console.log(`  ${j.alias} : fiche de la veille conservée`); }
   }
 }
 if (!fiches.length) { console.error('Aucun joueur récupéré : fichier inchangé.'); process.exit(1); }
