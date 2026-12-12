@@ -136,10 +136,12 @@ function choisirStack(k) {
 }
 
 /** Redessine l'onglet Compos avec l'état courant (camp, bombsite, taille, bannis) ; renvoie le panneau. */
-function redessinerCompos() {
+function redessinerCompos({ calme = false } = {}) {
   const map = mapDe(etat.slug);
   const panel = document.getElementById('panel-compos');
   if (!map || !panel) return null;
+  // calme : pas d'entrée échelonnée des picks (ban, présence) ; sinon les cartes entrent une à une.
+  panel.classList.toggle('calme', calme);
   panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents });
   bindCompos();
   synchroniser();
@@ -154,11 +156,21 @@ function compoVisible() {
 }
 
 /** Marque un agent banni (ou annule) : la carte montre son remplaçant, l'URL garde la liste. */
+/** Transition de vue native (morph des cartes) si dispo et mouvement autorisé, sinon direct. */
+function animer(maj) {
+  if (!document.startViewTransition || reduit.matches) { maj(); return; }
+  document.startViewTransition(maj);
+}
+
 function basculerBan(id) {
   const avant = compoVisible();
   const deja = etat.bannis.includes(id);
   etat.bannis = deja ? etat.bannis.filter(x => x !== id) : [...etat.bannis, id];
-  const panel = redessinerCompos();
+  animer(() => apresBan(id, deja, avant));
+}
+
+function apresBan(id, deja, avant) {
+  const panel = redessinerCompos({ calme: true });
   if (!panel) return;
   const nom = opName(operators, id);
   let msg = deja ? `Ban de ${nom} annulé` : `${nom} banni`;
@@ -250,14 +262,14 @@ toolRoot.addEventListener('click', ev => {
     const alias = joueur.dataset.joueur;
     absents = absents.includes(alias) ? absents.filter(x => x !== alias) : [...absents, alias];
     memoireAbsents.ecrire(JSON.stringify(absents));
-    redessinerCompos()?.querySelector(`.joueur[data-joueur="${CSS.escape(alias)}"]`)?.focus({ preventScroll: true });
+    redessinerCompos({ calme: true })?.querySelector(`.joueur[data-joueur="${CSS.escape(alias)}"]`)?.focus({ preventScroll: true });
     if (statut) statut.textContent = `${alias} ${absents.includes(alias) ? 'absent' : 'présent'}`;
     return;
   }
   const effacer = ev.target.closest('.bannis-effacer');
   if (effacer) {
     etat.bannis = [];
-    redessinerCompos()?.querySelector('.stack-btn[aria-pressed="true"]')?.focus({ preventScroll: true });
+    redessinerCompos({ calme: true })?.querySelector('.stack-btn[aria-pressed="true"]')?.focus({ preventScroll: true });
     if (statut) statut.textContent = 'Bans effacés';
     return;
   }
@@ -323,10 +335,12 @@ addEventListener('popstate', () => {
 });
 
 try {
-  [maps, operators, season] = await Promise.all([
-    loadJson('data/maps.json'), loadJson('data/operators.json'), loadJson('data/season.json')]);
-  // Stats de l'équipe : facultatives (absentes tant que la récupération nocturne n'a pas tourné).
-  equipe = lireEquipe(await loadJson('data/equipe.json').catch(() => null));
+  // Les 4 fichiers partent en même temps (les stats d'équipe sont facultatives : absentes = null).
+  let brutEquipe;
+  [maps, operators, season, brutEquipe] = await Promise.all([
+    loadJson('data/maps.json'), loadJson('data/operators.json'), loadJson('data/season.json'),
+    loadJson('data/equipe.json').catch(() => null)]);
+  equipe = lireEquipe(brutEquipe);
   const url = lireUrl(location.search, maps);
   const depart = resoudreEtat({ maps, url, derniere: memoire.lire(), memoire: parMap, stack: memoireStack.lire() });
   const { inconnue } = depart;

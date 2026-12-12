@@ -1,23 +1,28 @@
-/* Jetons visuels OLYCITY R6 (alignés sur le tracker OLYCITY) : propriétés personnalisées uniquement. */
+/* Jetons visuels OLYCITY R6 : propriétés personnalisées uniquement.
+   Direction : un écran d'outil calme, sombre comme le jeu. Les couleurs portent du sens :
+   orange = attaque, bleu = défense (codes du jeu), rouge = action / ban. Formes rondes,
+   surfaces séparées par un pas de teinte plutôt que par des traits. */
 :root {
   color-scheme: dark;
   --bg: #0b0c10;
-  --surface: #11131a;
-  --surface-2: #171a23;
-  --surface-3: #1f2330;
-  --surface-4: #272c3c;
-  --line: rgb(255 255 255 / 0.07);
-  --line-2: rgb(255 255 255 / 0.13);
-  --ink: #e8eaf0;
-  --ink-dim: #a4a8b6;
-  --ink-faint: #7c8193;
-  --red: #ff4656;        /* actif, conseils OLYCITY, bans */
+  --surface: #12141b;
+  --surface-2: #181b24;
+  --surface-3: #20242f;
+  --surface-4: #2a2f3d;
+  --line: rgb(255 255 255 / 0.06);
+  --line-2: rgb(255 255 255 / 0.11);
+  --ink: #eceef3;
+  --ink-dim: #a9adba;
+  --ink-faint: #7f8496;
+  --red: #ff4656;        /* action, ban */
   --red-low: rgb(255 70 86 / 0.12);
   --red-mid: rgb(255 70 86 / 0.34);
-  --atk: #f08a24;        /* camp attaque, jamais décoratif */
-  --def: #3d8bff;        /* camp défense, jamais décoratif */
-  --atk-low: rgb(240 138 36 / 0.12);
-  --def-low: rgb(61 139 255 / 0.12);
+  --atk: #f5922b;        /* camp attaque (orange du jeu) */
+  --def: #4a94ff;        /* camp défense (bleu du jeu) */
+  --atk-ink: #ffb46b;    /* texte orange lisible sur fond sombre */
+  --def-ink: #8dbaff;    /* texte bleu lisible sur fond sombre */
+  --atk-low: rgb(245 146 43 / 0.12);
+  --def-low: rgb(74 148 255 / 0.12);
   --on-color: #0b0c10;   /* texte posé sur rouge / orange */
 
   --space-1: 4px;
@@ -29,17 +34,23 @@
   --space-7: 48px;
   --space-8: 72px;
 
-  --radius-1: 2px;
-  --radius-2: 4px;
+  /* Rayons : grands panneaux très ronds, cartes rondes, contrôles en pilule. */
+  --radius-1: 8px;       /* petits éléments (vignettes, puces) */
+  --radius-2: 14px;      /* cartes */
+  --radius-3: 24px;      /* panneaux */
+  --pill: 999px;         /* boutons et onglets */
 
-  --gutter: clamp(12px, 3vw, 32px);
+  --gutter: clamp(14px, 3vw, 32px);
   --maxw: 92rem;
   --cadre: min(var(--maxw), 100% - 2 * var(--gutter));
-  --topbar-h: 56px;
+  --topbar-h: 60px;
 
   --font-title: 'Tomorrow', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-card: 0 20px 60px -24px rgb(0 0 0 / 0.8);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* léger rebond, réservé aux petits éléments */
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --shadow-card: 0 24px 60px -32px rgb(0 0 0 / 0.9);
 }

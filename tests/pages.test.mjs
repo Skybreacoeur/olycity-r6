@@ -44,10 +44,7 @@ test('index.html est l’outil Maps (sélecteur + outil), sans grille d’accuei
 
 test('styles : raccourcis lisibles (12 px au moins), bombsites jamais tronqués sur mobile', () => {
   const css = page('css/maps.css');
-  for (const sel of ['.raccourcis', '.raccourcis kbd']) {
-    const bloc = css.match(new RegExp(`^${sel.replace('.', '\.')} \{([^}]*)\}`, 'm'))[1];
-    const rem = Number(bloc.match(/font-size: ([\d.]+)rem/)[1]);
-    assert.ok(rem * 16 >= 12, `${sel} : ${rem * 16}px`);
-  }
+  // Raccourcis : plus de légende (title du champ) ; les touches affichées restent lisibles (12 px au moins).
+  assert.ok(Number(css.match(/^kbd \{[^}]*font: 600 ([\d.]+)rem/m)[1]) * 16 >= 12);
   assert.doesNotMatch(css.match(/\.site-tab \.site-nom \{[^}]*\}/g).join(''), /text-overflow: ellipsis|white-space: nowrap/);
 });

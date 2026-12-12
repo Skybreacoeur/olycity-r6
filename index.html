@@ -15,9 +15,11 @@
   <link rel="modulepreload" href="js/data.mjs">
   <link rel="modulepreload" href="js/html.mjs">
   <link rel="modulepreload" href="js/badge.mjs">
+  <link rel="modulepreload" href="js/equipe.mjs">
   <link rel="preload" href="data/maps.json" as="fetch" crossorigin>
   <link rel="preload" href="data/operators.json" as="fetch" crossorigin>
   <link rel="preload" href="data/season.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/equipe.json" as="fetch" crossorigin>
   <script>
     // Précharge le visuel de la map qui va s'afficher (?m= ou dernière map), avant le JS.
     try {
@@ -49,10 +51,9 @@
         <button type="button" class="recherche-btn" id="recherche-btn" aria-controls="recherche" aria-expanded="false" aria-keyshortcuts="/" aria-label="Chercher une map">
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2"/></svg>
         </button>
-        <input class="recherche-champ" id="recherche" type="search" placeholder="Chercher une map" aria-label="Chercher une map" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" enterkeyhint="go">
+        <input class="recherche-champ" id="recherche" type="search" placeholder="Chercher une map" title="Raccourcis : / chercher, [ ] map, D / A camp, 1 à 4 bombsite" aria-label="Chercher une map" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" enterkeyhint="go">
         <kbd class="recherche-kbd" aria-hidden="true">/</kbd>
       </div>
-      <p class="raccourcis"><kbd>/</kbd> chercher <kbd>[</kbd> <kbd>]</kbd> map <kbd>D</kbd> <kbd>A</kbd> camp <kbd>1</kbd>–<kbd>4</kbd> site</p>
       <div id="picker-root" class="picker-root"></div>
     </div>
     <div class="contenu">
@@ -64,5 +65,6 @@
   <footer class="site-footer"><p>Visuels, badges et plans : Ubisoft. Site de fans non officiel, sans lien avec Ubisoft.</p></footer>
   <script type="module" src="js/maps-page.mjs"></script>
   <script type="module" src="js/pwa.mjs"></script>
+  <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".topnav a"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

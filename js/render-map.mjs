@@ -41,7 +41,7 @@ export function renderMapPicker(maps, active) {
     const on = m.slug === active;
     return `<li><a class="map-chip" href="index.html?m=${esc(m.slug)}" data-slug="${esc(m.slug)}"${on ? ' aria-current="true"' : ''}>
       ${src ? `<img class="map-chip-img" src="${esc(src)}" alt="" width="64" height="36" loading="lazy" decoding="async">` : '<span class="map-chip-img" aria-hidden="true"></span>'}
-      <span class="map-chip-nom">${esc(m.nom)}</span>${m.pro ? '<span class="pill-pro" title="Map du circuit pro">Pro</span>' : ''}</a></li>`;
+      <span class="map-chip-nom">${esc(m.nom)}</span></a></li>`;
   }).join('');
   return `<nav class="map-picker" aria-label="Choisir la map"><ul class="map-picker-liste">${items}</ul></nav>`;
 }
@@ -72,8 +72,7 @@ export function renderHero(map, season) {
   return `<header class="map-hero${src ? '' : ' sans-visuel'}">
     ${src ? `<img class="hero-img" src="${esc(src)}" alt="Visuel officiel de ${esc(map.nom)} (Ubisoft)" width="1600" height="900" fetchpriority="high">` : ''}
     <div class="hero-contenu">
-      <div class="hero-gauche"><p class="hero-sub">${esc(map.nomEn)}</p><h1 class="hero-titre">${esc(map.nom)}</h1>
-        <ul class="hero-tags">${heroTags(map, season).map(t => `<li class="map-tag">${esc(t)}</li>`).join('')}</ul></div>
+      <div class="hero-gauche"><h1 class="hero-titre">${esc(map.nom)}</h1></div>
       ${renderStats(map.equilibre)}
     </div></header>`;
 }
@@ -191,7 +190,7 @@ export function renderCompo(compo, camp, operators, etage, { hidden = false, sit
   if (notes) suite += `<div class="conseils">${notes}</div>`;
   const prov = provenance(compo, { olycity: false });
   return `<article class="compo" data-camp="${esc(camp)}" data-stack="${reduit ? n : 5}"${site !== undefined ? ` data-site="${esc(site)}"` : ''}${hidden ? ' hidden' : ''}>
-    <p class="compo-titre"><span class="compo-camp">${CAMP_LABEL[camp] ?? esc(camp)}</span> <span class="compo-lieu">${etage ? `<span class="compo-etage">${esc(etage)}</span> ` : ''}${esc(compo.site)}</span>${prov ? ` ${prov}` : ''}</p>
+    <p class="compo-titre sr-only"><span class="compo-camp">${CAMP_LABEL[camp] ?? esc(camp)}</span> <span class="compo-lieu">${etage ? `<span class="compo-etage">${esc(etage)}</span> ` : ''}${esc(compo.site)}</span>${prov ? ` ${prov}` : ''}</p>
     <ol class="picks${reduit ? ` picks-${n}` : ''}"${reduit ? ` aria-label="Nos ${n} picks, du plus important au moins important"` : ''}>${picks}</ol>${suite}</article>`;
 }
 
@@ -233,7 +232,7 @@ function renderBanBloc(map, operators, season, camp, { hidden = false } = {}) {
   const items = liste.map((b, i) => `<li class="ban" data-camp="${cible}">
       <span class="ban-rang num" aria-hidden="true">${i + 1}</span>
       <span class="ban-badge">${badge(operators, b.id, { size: 56, cls: 'badge-ban' })}</span>
-      <span class="ban-texte"><strong class="ban-nom" aria-hidden="true">${esc(opName(operators, b.id))}</strong><span class="ban-info">${b.olycity ? '<span class="tag-olycity">Choix OLYCITY</span>' : typeof b.pct === 'number' ? `<span class="num">${esc(b.pct)} %</span> des parties` : ''}</span></span></li>`);
+      <span class="ban-texte"><strong class="ban-nom" aria-hidden="true">${esc(opName(operators, b.id))}</strong>${typeof b.pct === 'number' ? `<span class="ban-info"><span class="num">${esc(b.pct)} %</span> des parties</span>` : ''}</span></li>`);
   const visesChez = (season?.bans?.[camp]?.taux ?? []).slice(0, 2);
   const vises = visesChez.map(t => `${esc(opName(operators, t.id))} (<span class="num">${esc(t.pct)} %</span>)`).join(' et ');
   // Sources des chiffres affichés (une seule fois par url) : bans de la map s'ils sont sourcés,
@@ -335,12 +334,10 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
     }).join('');
     return `<div class="site-panel" role="tabpanel" id="site-panel-${i}" aria-labelledby="site-tab-${i}"${i === siteActif ? '' : ' hidden'}>${inner}</div>`;
   }).join('');
-  const olycity = map.bans?.origine === 'OLYCITY' || camps.some(c => map.compos[c].some(co => co.origine === 'OLYCITY'));
 
   return `${controles ? renderControles(map, { camp, site }) : ''}
     <section class="comp-card" aria-labelledby="h-compo" data-camp="${camps.length ? actif : ''}">
-      <header class="comp-header"><h2 class="comp-name" id="h-compo">Classé</h2>${olycity ? '<span class="comp-tier tag-olycity">Choix OLYCITY</span>' : ''}${renderStack(taille)}</header>
-      ${renderJoueurs(equipe, absents)}
+      <header class="comp-header"><h2 class="comp-name sr-only" id="h-compo">Compos</h2>${renderJoueurs(equipe, absents)}${renderStack(taille)}</header>
       ${bans}
       ${sites.length ? `<div class="comp-picks"><div class="picks-tete"><h3 class="comp-label">Picks</h3>${renderBannis(bannis, operators) || '<p class="bannis-aide">Un agent banni ? Touchez-le.</p>'}</div>${panels}</div>`
         : '<p class="a-venir">Pas encore de compo pour cette map.</p>'}
@@ -409,7 +406,7 @@ export function renderMapTool(map, operators, { season, vue = 'compos', camp = '
   return `${renderHero(map, season)}
     <div class="vue-barre">
       <div class="vue-tabs" role="tablist" aria-label="Vue">${vues}</div>
-      <a class="vue-tab vue-strats" href="${esc(strats)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(titreStrats)} sur strats.olycity.fr (nouvel onglet, Discord OLYCITY)">Strats <span aria-hidden="true">↗</span><small>Discord OLYCITY</small></a>
+      <a class="vue-tab vue-strats" href="${esc(strats)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(titreStrats)} sur strats.olycity.fr (nouvel onglet, Discord OLYCITY)">Strats <span aria-hidden="true">↗</span></a>
     </div>
     <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season, stack, controles, bannis, equipe, absents })}</div>
     <div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan"${v === 'plan' ? '' : ' hidden'}>${renderPlan(map, { etage, differe: v !== 'plan' })}</div>`;

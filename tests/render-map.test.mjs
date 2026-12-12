@@ -45,9 +45,7 @@ test('sélecteur : 15 vignettes (image + nom), lien index.html?m=, active en ari
     assert.ok(html.includes(`src="${m.vignette}"`), `${m.slug} vignette`);
   });
   assert.deepEqual(chips.filter(c => c.includes('aria-current')), ['<a class="map-chip" href="index.html?m=villa" data-slug="villa" aria-current="true">']);
-  assert.equal((html.match(/class="pill-pro"/g) ?? []).length, 9);
-  const items = html.split('<li>').slice(1);
-  real.forEach((m, i) => assert.equal(/pill-pro/.test(items[i]), m.pro, m.slug));
+  assert.doesNotMatch(html, /pill-pro/); // pastille Pro retirée (sans utilité pendant le pick)
   assert.match(html, /<img class="map-chip-img"[^>]*alt=""[^>]*loading="lazy"/);
 });
 
@@ -71,9 +69,7 @@ test('hero compact : visuel (fetchpriority, pas lazy), nom en h1, tags tirés de
   assert.match(html, /<img class="hero-img" src="assets\/maps\/bank\.webp" alt="Visuel officiel de Banque \(Ubisoft\)"[^>]*fetchpriority="high"/);
   assert.doesNotMatch(html, /loading="lazy"/);
   assert.match(html, /<h1 class="hero-titre">Banque<\/h1>/);
-  assert.match(html, /<p class="hero-sub">Bank<\/p>/);
-  const tags = html.match(/<li class="map-tag">[^<]*<\/li>/g).map(t => t.replace(/<[^>]+>/g, ''));
-  assert.deepEqual(tags, ['3 bombsites', 'Pool pro', 'Nouveauté Y11S4']);
+  assert.doesNotMatch(html, /hero-sub|map-tag/); // hero épuré : nom + ATK/DEF
   assert.match(html, /data-camp="atk"><span class="hero-stat-val num">48<\/span><span class="hero-stat-lbl">ATK/);
   assert.match(html, /data-camp="def"><span class="hero-stat-val num">52<\/span>/);
   assert.match(html, /R6S Gemi Tactics/);
@@ -107,7 +103,8 @@ test('onglets sous le hero : Compos | Plan (role=tab) + Strats ↗ vers map.stra
   assert.doesNotMatch(tabs, /<a /, 'le lien externe n’est pas un onglet');
   const strats = section(html, /<a class="vue-tab vue-strats"[\s\S]*?<\/a>/);
   assert.match(strats, /href="https:\/\/strats\.olycity\.fr\/#bank" target="_blank" rel="noopener noreferrer"/);
-  assert.match(strats, /Strats <span aria-hidden="true">↗<\/span><small>Discord OLYCITY<\/small>/);
+  assert.match(strats, /Strats <span aria-hidden="true">↗<\/span><\/a>/);
+  assert.match(strats, /Discord OLYCITY/); // dans l'aria-label
   assert.match(strats, /aria-label="Strats de Banque sur strats\.olycity\.fr \(nouvel onglet/);
   assert.match(html, /<div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos">/);
   assert.match(html, /<div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan" hidden>/);
@@ -158,7 +155,8 @@ test('variante Attaque et bombsite choisis par l’état ; état invalide → va
 test('carte de compo : titre court + « Choix OLYCITY » + sélecteur, BANS du camp joué (on bannit le camp adverse, 1 par round) puis PICKS', () => {
   const html = renderCompos(bank, operators, { season });
   const card = section(html, /<section class="comp-card"[\s\S]*?<\/section>/);
-  assert.match(card, /<h2 class="comp-name" id="h-compo">Classé<\/h2><span class="comp-tier tag-olycity">Choix OLYCITY<\/span><div class="stack"/);
+  assert.match(card, /<h2 class="comp-name sr-only" id="h-compo">Compos<\/h2><div class="stack"/);
+  assert.doesNotMatch(card, /Choix OLYCITY/);
   assert.doesNotMatch(card, /Ranked · recommandée/);
   const blocs = card.match(/<div class="ban-bloc" data-camp="(?:def|atk)"[^>]*>[\s\S]*?<\/p><\/div>/g);
   assert.equal(blocs.length, 2, 'un bloc par camp joué');
@@ -171,7 +169,7 @@ test('carte de compo : titre court + « Choix OLYCITY » + sélecteur, BANS du c
   const ordre = bloc => [...bloc.matchAll(/class="badge badge-ban" src="assets\/agents\/(\w+)\.webp"/g)].map(m => m[1]);
   assert.deepEqual(ordre(def), bank.bans.atk);
   assert.deepEqual(bank.bans.atk, ['solidsnake', 'ace', 'thermite']);
-  assert.equal((def.match(/<span class="ban-info"><span class="tag-olycity">Choix OLYCITY<\/span><\/span>/g) ?? []).length, 3);
+  assert.doesNotMatch(def, /ban-info/); // choix OLYCITY : pas d'étiquette répétée
   assert.doesNotMatch(def, /des parties/, 'pas de complément par les taux : la liste OLYCITY est complète');
   assert.match(def, /<p class="bans-regle">1 ban par round, cumulés jusqu'au changement de côté\. En face, les plus bannis : Mira/);
   assert.doesNotMatch(def, /tout repart à zéro|garde leurs remplaçants/, 'règle en une ligne');
@@ -311,7 +309,7 @@ test('renderCompo : 5 grandes cartes d’agent (poste en pastille, badge alt = n
 
 test('compos : l’étage du bombsite est affiché (titre de compo et onglet)', () => {
   const html = renderCompos(full, operators);
-  assert.match(html, /<p class="compo-titre"><span class="compo-camp">Défense<\/span> <span class="compo-lieu"><span class="compo-etage">RDC<\/span> Coffre<\/span>/);
+  assert.match(html, /<p class="compo-titre sr-only"><span class="compo-camp">Défense<\/span> <span class="compo-lieu"><span class="compo-etage">RDC<\/span> Coffre<\/span>/);
   assert.match(html, /<span class="site-etage">RDC<\/span><span class="site-nom">Coffre<\/span>/);
   assert.doesNotMatch(renderCompo(compoDef, 'def', operators), /compo-etage/);
 });
@@ -349,7 +347,7 @@ test('bans : liste de la map incomplète → complément par les taux Ubisoft (a
   const def = section(renderCompos(un, operators, { season }), /<div class="ban-bloc" data-camp="def"[\s\S]*?<\/p><\/div>/);
   const ordre = [...def.matchAll(/assets\/agents\/(\w+)\.webp/g)].map(x => x[1]);
   assert.deepEqual(ordre, ['thermite', 'solidsnake', 'ace']);
-  assert.equal((def.match(/Choix OLYCITY/g) ?? []).length, 1);
+  assert.doesNotMatch(def, /Choix OLYCITY/);
   assert.match(def, /alt="Solid Snake"[\s\S]*?53 %<\/span> des parties/);
   const trop = { ...full, bans: { atk: ['ace', 'ace', 'ram', 'thermite', 'fuze'], def: ['mira'], origine: 'OLYCITY' } };
   const t = section(renderCompos(trop, operators, { season }), /<div class="ban-bloc" data-camp="def"[\s\S]*?<\/p><\/div>/);
