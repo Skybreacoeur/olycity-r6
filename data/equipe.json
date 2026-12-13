@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-12T17:29:47.429Z",
+  "maj": "2026-12-13T19:47:31.214Z",
   "source": "Arenyze (API non officielle)",
   "saisons": [
     "Y11S4",
@@ -567,6 +567,82 @@
           "kd": 1
         },
         "lesion": {
+          "rounds": 1,
+          "kd": 0
+        }
+      }
+    },
+    {
+      "alias": "Rayhan",
+      "rank": {
+        "solo": null,
+        "flex": {
+          "rank": 0,
+          "points": 0
+        }
+      },
+      "ops": {
+        "thermite": {
+          "rounds": 6,
+          "kd": 0.2
+        },
+        "castle": {
+          "rounds": 4,
+          "kd": 1
+        },
+        "kaid": {
+          "rounds": 5,
+          "kd": 1.7
+        },
+        "rook": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "montagne": {
+          "rounds": 2,
+          "kd": 0
+        },
+        "doc": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "ash": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "fuze": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "lion": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "blitz": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "mira": {
+          "rounds": 1,
+          "kd": 1
+        },
+        "buck": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "iana": {
+          "rounds": 1,
+          "kd": 0
+        },
+        "bandit": {
+          "rounds": 5,
+          "kd": 4
+        },
+        "blackbeard": {
+          "rounds": 3,
+          "kd": 2
+        },
+        "kali": {
           "rounds": 1,
           "kd": 0
         }
