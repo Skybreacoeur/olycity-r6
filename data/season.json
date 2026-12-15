@@ -7,6 +7,9 @@
   "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/seasons/vitalsignal",
   "lu": "2026-12-08",
   "changements": [
+    { "id": "osa", "titre": "Osa (patch Y11S4.1)", "texte": "15 déc. : 3 boucliers Talon-8 au lieu de 2. Plus solide en entrée pour fermer des angles pendant le plant.", "source": "Ubisoft, patch notes Y11S4.1", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/1nbdKLg2LMwkBmEtiWcQMr/y11s41-patch-notes" },
+    { "id": "flores", "titre": "Flores (patch Y11S4.1)", "texte": "15 déc. : le drone RCE-Ratero atteint sa vitesse max en 2,2 s (11 s avant), détruit le décor jusqu’à 4 m (3 m) et blesse jusqu’à 2 m (1,5 m).", "source": "Ubisoft, patch notes Y11S4.1", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/1nbdKLg2LMwkBmEtiWcQMr/y11s41-patch-notes" },
+    { "id": "thorn", "titre": "Thorn (patch Y11S4.1)", "texte": "15 déc. : ses barbelés sont remplacés par des bloqueurs d’observation (Observation Blocker).", "source": "Ubisoft, patch notes Y11S4.1", "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/1nbdKLg2LMwkBmEtiWcQMr/y11s41-patch-notes" },
     { "id": "doc", "titre": "Doc remasterisé", "texte": "Le Stim Pistol est remplacé par l'E-Heal Monitor : soin dans la durée ou relève à distance d'un allié, un seul actif à la fois ; Doc peut aussi s'en servir sur lui. Armes : MP5, P90, SG-CQB / P9, LFP586, Bailiff 410 ; gadgets : caméra pare-balles, barbelés." },
     { "id": "mbz-19", "titre": "Nouveau SMG MBZ-19", "texte": "750 coups/min, chargeur de 64, 33 dégâts. Ajouté à Warden, Thunderbird et Jäger." },
     { "id": "thunderbird", "titre": "Thunderbird, Kóna Station", "texte": "4 stations (au lieu de 3), recharge de 10 s (au lieu de 15). Retire étourdissement et commotion, puis protège 1,5 s des statuts." },

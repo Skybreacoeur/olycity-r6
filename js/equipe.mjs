@@ -45,7 +45,7 @@ export function lireEquipe(brut) {
       if (/^[a-z0-9]+$/.test(id) && s && nombre(s.rounds) !== null && s.rounds > 0) ops[id] = { rounds: s.rounds, kd: nombre(s.kd) };
     }
     const rank = j.rank && typeof j.rank === 'object' ? j.rank : {};
-    const file = k => (rank[k] && Number.isInteger(rank[k].rank) ? { rank: rank[k].rank, points: nombre(rank[k].points) } : null);
+    const file = k => (rank[k] && Number.isInteger(rank[k].rank) ? { rank: rank[k].rank, points: nombre(rank[k].points), matchs: Number.isInteger(rank[k].matchs) && rank[k].matchs >= 0 ? rank[k].matchs : null } : null);
     return { alias: j.alias.trim(), rank: { solo: file('solo'), flex: file('flex') }, ops };
   });
   return joueurs.length ? { maj: typeof brut.maj === 'string' ? brut.maj : null, saisons: Array.isArray(brut.saisons) ? brut.saisons.filter(s => typeof s === 'string') : [], joueurs } : null;
@@ -113,7 +113,8 @@ export function ficheJoueur(alias, profil, listesOps) {
     const saison = Math.max(...fiches.map(fp => Number(fp.season_id) || 0));
     const p = fiches.filter(fp => (Number(fp.season_id) || 0) === saison)
       .sort((x, y) => (nombre(y.profile.rank_points) ?? 0) - (nombre(x.profile.rank_points) ?? 0) || y.profile.rank - x.profile.rank)[0].profile;
-    return { rank: p.rank, points: nombre(p.rank_points) };
+    const matchs = (nombre(p.wins) ?? 0) + (nombre(p.losses) ?? 0) + (nombre(p.abandon) ?? 0);
+    return { rank: p.rank, points: nombre(p.rank_points), matchs };
   };
   const cumul = {};
   for (const liste of listesOps ?? []) {

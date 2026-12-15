@@ -437,13 +437,20 @@ export function iconeRank(rank) {
   return `<svg class="rank-ico" data-palier="${p}"${div ? ` data-div="${div}"` : ''} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="rank-ico-fond" d="${contour}"/>${facettes.length ? `<path class="rank-ico-facette" d="M${facettes.join(' M')}"/>` : ''}${div ? chiffre(div, p) : ''}</svg>`;
 }
 
+/** Libellé du rank : « En placement (N matchs) » tant que le jeu ne le dévoile pas (rank 0 mais des matchs joués). */
+export function libelleRank(r) {
+  if (!r) return '';
+  if (r.rank === 0 && r.matchs > 0) return `En placement (${r.matchs} match${r.matchs > 1 ? 's' : ''})`;
+  return nomRank(r.rank);
+}
+
 export function renderJoueurs(equipe, absents = []) {
   if (!equipe?.joueurs?.length) return '';
   const maj = equipe.maj && !Number.isNaN(Date.parse(equipe.maj)) ? new Date(equipe.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
   return `<div class="joueurs" role="group" aria-label="Qui joue ?"><span class="joueurs-label">Qui joue ?</span><ul class="joueurs-liste">${equipe.joueurs.map(j => {
     const r = j.rank?.flex ?? null; // rank Flex pour tout le monde (choix OLYCITY)
     const present = !absents.includes(j.alias);
-    return `<li><button type="button" class="joueur" data-joueur="${esc(j.alias)}" aria-pressed="${present}">${r ? iconeRank(r.rank) : ''}<span class="joueur-nom">${esc(j.alias)}</span>${r ? `<span class="joueur-rank" data-palier="${palierRank(r.rank)}">${esc(nomRank(r.rank))}</span>` : ''}</button></li>`;
+    return `<li><button type="button" class="joueur" data-joueur="${esc(j.alias)}" aria-pressed="${present}">${r ? iconeRank(r.rank) : ''}<span class="joueur-nom">${esc(j.alias)}</span>${r ? `<span class="joueur-rank" data-palier="${palierRank(r.rank)}">${esc(libelleRank(r))}</span>` : ''}</button></li>`;
   }).join('')}</ul>${maj ? `<span class="joueurs-maj">Rank Flex et stats classé · ${esc(maj)}</span>` : ''}</div>`;
 }
 

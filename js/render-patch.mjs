@@ -30,9 +30,12 @@ export function renderPatch(season, operators = [], maps = []) {
   const lignes = (season?.changements ?? []).map(c => {
     const { type, map } = typeChangement(c, operators, maps);
     const icone = type === 'Agent' ? badge(operators, c.id, { size: 48, cls: 'badge-change' }) : `<span class="change-type" aria-hidden="true">${esc(type)}</span>`;
+    // Changement venu d'un patch de mi-saison : sa propre source, en lien.
+    const u = safeUrl(c.url);
+    const propre = u && c.source ? ` <a class="change-lien" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(c.source)}</a>` : '';
     const lien = map && /^[\w-]+$/.test(map.slug) ? ` <a class="change-lien" href="index.html?m=${esc(map.slug)}">Voir ${esc(map.nom)}</a>` : '';
     return `<li class="change" data-change="${esc(c.id)}" data-type="${esc(type)}">${icone}
-      <div class="change-texte"><h2 class="change-titre"><span class="sr-only">${esc(type)} : </span>${esc(c.titre)}</h2><p>${esc(c.texte)}${lien}</p></div></li>`;
+      <div class="change-texte"><h2 class="change-titre"><span class="sr-only">${esc(type)} : </span>${esc(c.titre)}</h2><p>${esc(c.texte)}${lien}${propre}</p></div></li>`;
   }).join('');
   return `<header class="page-tete"><h1>Patch ${esc(season?.saison)}</h1>
       <p class="page-sous">${esc(season?.nom)} · sortie le <time datetime="${esc(season?.sortie)}">${dateFr(season?.sortie)}</time>${season?.nouvelAgent ? '' : ' · pas de nouvel agent'}</p></header>

@@ -42,3 +42,16 @@ test('patch : texte échappé', () => {
   const evil = { ...season, saison: '<i>S</i>', changements: [{ id: 'x', titre: '<img src=x onerror=1>', texte: '<script>x</script>' }] };
   assert.doesNotMatch(renderPatch(evil, operators, maps), /<script>|<img src=x|<i>S/);
 });
+
+test('patch : un changement de mi-saison porte sa propre source liée ; url sans source refusée', async () => {
+  const { validateSeason } = await import('../js/data.mjs').catch(() => ({}));
+  const season = { saison: 'Y11S4', nom: 'N', sortie: '2026-12-01', source: 'Saison', url: 'https://ubisoft.com/saison',
+    changements: [{ id: 'osa', titre: 'Osa (patch Y11S4.1)', texte: '3 boucliers.', source: 'Ubisoft, patch notes Y11S4.1', url: 'https://ubisoft.com/y11s41' }, { id: 'x', titre: 'X', texte: 'Y.' }] };
+  const html = renderPatch(season, [{ id: 'osa', nom: 'Osa', camp: 'atk', role: 'r' }], []);
+  assert.match(html, /3 boucliers\. <a class="change-lien" href="https:\/\/ubisoft\.com\/y11s41" target="_blank" rel="noopener noreferrer">Ubisoft, patch notes Y11S4\.1<\/a>/);
+  assert.equal((html.match(/y11s41/g) ?? []).length, 1, 'seul le changement sourcé a le lien');
+  if (validateSeason) {
+    const erreurs = validateSeason({ ...season, changements: [{ titre: 'T', texte: 'X', url: 'https://a.b' }] }, []);
+    assert.ok(erreurs.some(e => /« url » https et « source » vont ensemble/.test(e)));
+  }
+});

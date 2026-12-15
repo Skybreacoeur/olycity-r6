@@ -163,6 +163,7 @@ export function validateSeason(season, operators) {
   if (!Array.isArray(season?.changements) || !season.changements.length) errors.push('saison : aucun changement');
   else season.changements.forEach((c, i) => {
     if (!filled(c.titre) || !filled(c.texte)) errors.push(`changement #${i + 1} : titre ou texte manquant`);
+    if (c.url !== undefined && (!isHttps(c.url) || !filled(c.source))) errors.push(`changement #${i + 1} : « url » https et « source » vont ensemble`);
   });
   for (const camp of ['atk', 'def']) {
     const b = season?.bans?.[camp];

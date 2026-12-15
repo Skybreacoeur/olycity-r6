@@ -543,6 +543,12 @@ test('équipe : bande « Qui joue ? » (rank, présent/absent) et « joué par �
   assert.match(bande, /data-joueur="Lia" aria-pressed="false"/);
   assert.doesNotMatch(bande, /Émeraude/, 'rank Flex affiché, pas le Solo/Duo même meilleur');
   assert.match(bande, /Rank Flex et stats classé/);
+  const { libelleRank } = await import('../js/render-map.mjs');
+  assert.equal(libelleRank({ rank: 0, matchs: 4 }), 'En placement (4 matchs)');
+  assert.equal(libelleRank({ rank: 0, matchs: 1 }), 'En placement (1 match)');
+  assert.equal(libelleRank({ rank: 0, matchs: 0 }), 'Non classé');
+  assert.equal(libelleRank({ rank: 0 }), 'Non classé');
+  assert.equal(libelleRank({ rank: 21, matchs: 25 }), 'Platine V');
   const html = renderCompo(compo, 'def', ops, undefined, { stack: 2, joueurs: [sky, lia] });
   assert.match(html, /pick-qui-nom">Sky<\/span> <span class="num">40<\/span> rounds · K\/D 1,1/);
   assert.match(html, /pick-qui-nom">Lia</);
