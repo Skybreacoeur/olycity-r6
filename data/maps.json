@@ -2346,26 +2346,25 @@
               ]
             },
             {
-              "id": "nomad",
-              "poste": "Flex",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "gridlock",
-                "fuze",
-                "grim"
+                "kali",
+                "twitch"
               ]
             }
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "thermite",
             "zofia",
-            "blackbeard",
-            "nomad"
+            "blackbeard"
           ],
           "conseils": {
-            "2": "Prenez CCTV/Cash d'abord (Ace ouvre CCTV par l'est). Ensuite Thermite ouvre Salle de bains par l'extérieur ouest, plant dans la Gym.",
-            "3": "Zofia part du toit sud et pousse Chambre puis Construction.",
-            "5": "Blackbeard pousse Construction vers Logistique. Nomad tient Cash et l'est contre les flancs."
+            "2": "Prenez CCTV/Cash d'abord. Thatcher grille Bandit et Mute, puis Ace ouvre CCTV par l'est.",
+            "3": "Thermite ouvre Salle de bains par l'extérieur ouest, plant dans la Gym.",
+            "5": "Zofia part du toit sud et pousse Chambre puis Construction. Blackbeard pousse Construction vers Logistique."
           },
           "origine": "OLYCITY"
         },
@@ -6142,12 +6141,11 @@
               ]
             },
             {
-              "id": "gridlock",
-              "poste": "Flex",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "nomad",
-                "fuze",
-                "grim"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -6161,15 +6159,15 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "maverick",
             "zofia",
-            "ash",
-            "gridlock"
+            "ash"
           ],
           "conseils": {
-            "2": "Prenez dans l'ordre Armory, Big Tower, Trophy, Game Room. Ace ouvre par le Walk-in, plant dans Game Room. Maverick ouvre Big Tower 2F.",
-            "3": "Zofia entre par l'ouest dans Dorms pendant le plant.",
-            "5": "Ash ouvre Armory puis Trophy. Gridlock tient Attic."
+            "2": "Prenez dans l'ordre Armory, Big Tower, Trophy, Game Room. Thatcher grille Bandit et Kaid, puis Ace ouvre par le Walk-in et plant dans Game Room.",
+            "3": "Maverick ouvre Big Tower 2F.",
+            "5": "Zofia entre par l'ouest dans Dorms pendant le plant. Ash ouvre Armory puis Trophy."
           },
           "origine": "OLYCITY"
         },
