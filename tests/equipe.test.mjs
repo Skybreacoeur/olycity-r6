@@ -47,6 +47,15 @@ test('ficheJoueur : ranks Solo/Duo et Flex, rounds additionnés sur 2 saisons, K
   assert.deepEqual(meilleurRank(f), { rank: 21, points: 3035 });
 });
 
+test('ficheJoueur : plusieurs plateformes et saisons → saison la plus récente, meilleur profil (pas le 1er)', () => {
+  const fp = (saison, rank, pts) => ({ season_id: saison, profile: { rank, rank_points: pts } });
+  const profil = { stats: { platform_families_full_profiles: [
+    { board_ids_full_profiles: [{ board_id: 'ranked', full_profiles: [fp(44, 0, 0)] }, { board_id: 'ranked_solo', full_profiles: [fp(44, 0, 0)] }] },
+    { board_ids_full_profiles: [{ board_id: 'ranked', full_profiles: [fp(43, 20, 3000), fp(44, 12, 2150)] }, { board_id: 'ranked_solo', full_profiles: [fp(44, 11, 2100)] }] }] } };
+  assert.deepEqual(ficheJoueur('Liam', profil, []).rank, { solo: { rank: 11, points: 2100 }, flex: { rank: 12, points: 2150 } });
+  assert.deepEqual(ficheJoueur('X', { stats: { platform_families_full_profiles: [] } }, []).rank, { solo: null, flex: null });
+});
+
 test('lireEquipe : rejette ce qui n’est pas sûr (alias, ids, nombres)', () => {
   assert.equal(lireEquipe(null), null);
   assert.equal(lireEquipe({ joueurs: [] }), null);

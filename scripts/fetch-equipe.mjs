@@ -47,6 +47,10 @@ async function recuperer(j, attentes) {
   const profil = await appel('profile', base, attentes);
   const listes = [];
   for (const s of saisons) listes.push(await appel('operators', { ...base, seasonYear: s, modes: 'ranked' }, attentes));
+  // Diagnostic sans pseudo : ce que renvoie l'API pour les ranks (plateformes, saisons, rank, matchs joués).
+  const resume = (profil?.stats?.platform_families_full_profiles ?? []).map((f, i) => (f?.board_ids_full_profiles ?? [])
+    .map(b => `${i}:${b.board_id}[${(b.full_profiles ?? []).map(fp => `s${fp.season_id} r${fp.profile?.rank} ${(fp.profile?.wins ?? 0) + (fp.profile?.losses ?? 0)}m`).join(',')}]`).join(' ')).join(' | ');
+  console.log(`${j.alias} ranks API : ${resume || 'aucun profil classé'}`);
   return ficheJoueur(j.alias, profil, listes);
 }
 const parAlias = new Map();

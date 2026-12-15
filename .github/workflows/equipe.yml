@@ -1,7 +1,7 @@
 name: Équipe (ranks et persos)
 on:
   schedule:
-    - cron: '0 5 * * *'   # chaque nuit, 6 h (Paris, heure d'hiver)
+    - cron: '0 5,11,17,23 * * *'   # 4 fois par jour : 6 h, 12 h, 18 h, minuit (Paris, heure d'hiver)
   workflow_dispatch:
 permissions:
   contents: write

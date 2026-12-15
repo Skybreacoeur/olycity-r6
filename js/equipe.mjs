@@ -103,10 +103,17 @@ export function saisonPrecedente(code) {
  * saisons, classé). Rounds additionnés, K/D pondéré par les rounds.
  */
 export function ficheJoueur(alias, profil, listesOps) {
-  const boards = profil?.stats?.platform_families_full_profiles?.[0]?.board_ids_full_profiles ?? [];
+  // Un compte peut avoir plusieurs familles de plateforme (PC, console) et plusieurs saisons :
+  // on garde la saison la plus récente, puis le profil le mieux classé (pas seulement le 1er de la liste).
+  const familles = profil?.stats?.platform_families_full_profiles ?? [];
   const rankDe = id => {
-    const p = boards.find(b => b.board_id === id)?.full_profiles?.[0]?.profile;
-    return p && Number.isInteger(p.rank) ? { rank: p.rank, points: nombre(p.rank_points) } : null;
+    const fiches = familles.flatMap(f => (f?.board_ids_full_profiles ?? []).filter(b => b?.board_id === id))
+      .flatMap(b => b.full_profiles ?? []).filter(fp => fp?.profile && Number.isInteger(fp.profile.rank));
+    if (!fiches.length) return null;
+    const saison = Math.max(...fiches.map(fp => Number(fp.season_id) || 0));
+    const p = fiches.filter(fp => (Number(fp.season_id) || 0) === saison)
+      .sort((x, y) => (nombre(y.profile.rank_points) ?? 0) - (nombre(x.profile.rank_points) ?? 0) || y.profile.rank - x.profile.rank)[0].profile;
+    return { rank: p.rank, points: nombre(p.rank_points) };
   };
   const cumul = {};
   for (const liste of listesOps ?? []) {

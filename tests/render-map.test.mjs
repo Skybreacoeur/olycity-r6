@@ -535,12 +535,14 @@ test('équipe : bande « Qui joue ? » (rank, présent/absent) et « joué par �
   const { renderCompo, renderJoueurs } = await import('../js/render-map.mjs');
   const ops = [['bandit', 'Bandit'], ['wamai', 'Wamai'], ['castle', 'Castle']].map(([id, nom]) => ({ id, nom, camp: 'def', role: 'r' }));
   const compo = { site: 'X', agents: [{ id: 'bandit', poste: 'A', alt: [] }, { id: 'wamai', poste: 'B', alt: [] }, { id: 'castle', poste: 'C', alt: [] }], priorite: ['bandit', 'wamai', 'castle'] };
-  const sky = { alias: 'Sky', rank: { solo: { rank: 21, points: 3035 }, flex: null }, ops: { wamai: { rounds: 40, kd: 1.1 } } };
+  const sky = { alias: 'Sky', rank: { solo: { rank: 30, points: 4200 }, flex: { rank: 21, points: 3035 } }, ops: { wamai: { rounds: 40, kd: 1.1 } } };
   const lia = { alias: 'Lia', rank: { solo: null, flex: null }, ops: { bandit: { rounds: 12, kd: 0.9 } } };
   assert.equal(renderJoueurs(null), '');
   const bande = renderJoueurs({ maj: '2026-12-12T05:00:00Z', joueurs: [sky, lia] }, ['Lia']);
   assert.match(bande, /data-joueur="Sky" aria-pressed="true"[^>]*><svg class="rank-ico" data-palier="5" data-div="V"[^>]*aria-hidden="true"[\s\S]*?>V<\/text><\/svg><span class="joueur-nom">Sky<\/span><span class="joueur-rank" data-palier="5">Platine V<\/span>/);
   assert.match(bande, /data-joueur="Lia" aria-pressed="false"/);
+  assert.doesNotMatch(bande, /Émeraude/, 'rank Flex affiché, pas le Solo/Duo même meilleur');
+  assert.match(bande, /Rank Flex et stats classé/);
   const html = renderCompo(compo, 'def', ops, undefined, { stack: 2, joueurs: [sky, lia] });
   assert.match(html, /pick-qui-nom">Sky<\/span> <span class="num">40<\/span> rounds · K\/D 1,1/);
   assert.match(html, /pick-qui-nom">Lia</);

@@ -1,7 +1,7 @@
 // Rendu de l'outil Maps (index.html). Fonctions pures : données + état en entrée, chaîne HTML en sortie.
 import { escapeHtml as esc, safeUrl } from './html.mjs';
 import { badge, findOp, opName } from './badge.mjs';
-import { repartir, nomRank, meilleurRank, palierRank, divisionRank } from './equipe.mjs';
+import { repartir, nomRank, palierRank, divisionRank } from './equipe.mjs';
 import { bilan } from './journal.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
@@ -441,10 +441,10 @@ export function renderJoueurs(equipe, absents = []) {
   if (!equipe?.joueurs?.length) return '';
   const maj = equipe.maj && !Number.isNaN(Date.parse(equipe.maj)) ? new Date(equipe.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
   return `<div class="joueurs" role="group" aria-label="Qui joue ?"><span class="joueurs-label">Qui joue ?</span><ul class="joueurs-liste">${equipe.joueurs.map(j => {
-    const r = meilleurRank(j);
+    const r = j.rank?.flex ?? null; // rank Flex pour tout le monde (choix OLYCITY)
     const present = !absents.includes(j.alias);
     return `<li><button type="button" class="joueur" data-joueur="${esc(j.alias)}" aria-pressed="${present}">${r ? iconeRank(r.rank) : ''}<span class="joueur-nom">${esc(j.alias)}</span>${r ? `<span class="joueur-rank" data-palier="${palierRank(r.rank)}">${esc(nomRank(r.rank))}</span>` : ''}</button></li>`;
-  }).join('')}</ul>${maj ? `<span class="joueurs-maj">Stats classé · ${esc(maj)}</span>` : ''}</div>`;
+  }).join('')}</ul>${maj ? `<span class="joueurs-maj">Rank Flex et stats classé · ${esc(maj)}</span>` : ''}</div>`;
 }
 
 export function renderCompos(map, operators, { camp, site = 0, season, stack = STACK_DEFAUT, controles = true, bannis = [], equipe = null, absents = [], journal = null } = {}) {
