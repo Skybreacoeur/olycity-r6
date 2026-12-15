@@ -375,7 +375,7 @@ test('règle 4 : chaque compo DEF a un anti-brèche titulaire, en priorite[0]', 
 
 test('règle 5 : Ace jamais 1er remplaçant, remplacé par Thermite/Hibana ; chaque compo ATK a un hard breacher de secours', () => {
   const DOUBLE = { oregon: 'Dortoirs / Chambre des enfants', lair: 'Contrôle principal / Salle R6',
-    nighthavenlabs: 'Commandement / Serveurs', clubhouse: 'Chambre / Salle de sport' };
+    clubhouse: 'Chambre / Salle de sport' };
   for (const { m, c, ou } of toutes('atk')) {
     for (const a of c.agents) assert.notEqual(a.alt[0], 'ace', `${ou} : Ace 1er remplaçant de ${a.id}`);
     const ace = c.agents.find(a => a.id === 'ace');

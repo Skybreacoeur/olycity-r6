@@ -5693,10 +5693,11 @@
               ]
             },
             {
-              "id": "montagne",
-              "poste": "Entrée",
+              "id": "thatcher",
+              "poste": "Soutien brèche",
               "alt": [
-                "osa"
+                "kali",
+                "twitch"
               ]
             },
             {
@@ -5727,15 +5728,15 @@
           ],
           "priorite": [
             "ace",
+            "thatcher",
             "maverick",
             "blackbeard",
-            "solidsnake",
-            "montagne"
+            "solidsnake"
           ],
           "conseils": {
-            "2": "Prenez Garage et IT. Ace plant dans Command coin sud-est (côté IT). Maverick ouvre et tient IT.",
-            "3": "Blackbeard pousse Server depuis IT.",
-            "5": "Snake passe par Aqua et pousse Command par le nord. Montagne entre dans Command par le Garage."
+            "2": "Prenez Garage et IT. Thatcher grille Kaid et Mute, puis Ace plant dans Command coin sud-est (côté IT).",
+            "3": "Maverick ouvre Server depuis IT et tient IT.",
+            "5": "Blackbeard pousse Server depuis IT. Snake passe par Aqua et pousse Command par le nord."
           },
           "origine": "OLYCITY"
         },
