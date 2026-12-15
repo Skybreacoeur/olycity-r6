@@ -2,6 +2,7 @@
 import { escapeHtml as esc, safeUrl } from './html.mjs';
 import { badge, findOp, opName } from './badge.mjs';
 import { repartir, nomRank, meilleurRank, palierRank, divisionRank } from './equipe.mjs';
+import { bilan } from './journal.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
 const CAMP_ORDER = ['def', 'atk'];
@@ -249,7 +250,7 @@ export function renderReperes(map, { etage, lieu, choix = false, pieces = null }
 /** Une compo. À 5 : les 5 picks. À 2 ou 3 (on ne choisit pas pour les randoms) : nos N picks
  *  dans l'ordre de `priorite`, puis les autres titulaires en petit. Sous les picks, « Le round » :
  *  liste cumulée des conseils remplis jusqu'à la taille affichée (2 ; 2+3 ; 2+3+5). */
-export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5, bannis = [], joueurs = [], lieux = null, etageId = '' } = {}) {
+export function renderCompo(compo, camp, operators, etage, { hidden = false, site, stack = 5, bannis = [], joueurs = [], lieux = null, etageId = '', resultats = null } = {}) {
   const ordre = ordreValide(compo);
   const n = stack === 2 || stack === 3 ? stack : 5;
   const reduit = n < 5 && ordre;
@@ -277,10 +278,23 @@ export function renderCompo(compo, camp, operators, etage, { hidden = false, sit
   const ouCest = lieux ? `<button type="button" class="ou-cest" data-etage="${esc(etageId)}">Où c'est ?</button>` : '';
   if (lignes.length) notes += `<div class="conseil"><strong class="conseil-label">Le round</strong>${ouCest}<ul class="conseil-liste">${lignes.map(l => `<li>${marquerLieux(l, lieux ?? [])}</li>`).join('')}</ul></div>`;
   if (notes) suite += `<div class="conseils">${notes}</div>`;
+  suite += renderResultats(resultats, camp);
   const prov = provenance(compo, { olycity: false });
   return `<article class="compo" data-camp="${esc(camp)}" data-stack="${reduit ? n : 5}"${site !== undefined ? ` data-site="${esc(site)}"` : ''}${hidden ? ' hidden' : ''}>
     <p class="compo-titre sr-only"><span class="compo-camp">${CAMP_LABEL[camp] ?? esc(camp)}</span> <span class="compo-lieu">${etage ? `<span class="compo-etage">${esc(etage)}</span> ` : ''}${esc(compo.site)}</span>${prov ? ` ${prov}` : ''}</p>
     <ol class="picks${reduit ? ` picks-${n}` : ''}"${reduit ? ` aria-label="Nos ${n} picks, du plus important au moins important"` : ''}>${picks}</ol>${suite}</article>`;
+}
+
+const rounds = n => `${n} round${n > 1 ? 's' : ''}`;
+
+/** « Chez nous » : rounds gagnés sur ce bombsite dans ce camp, puis sur toute la map (journal des replays). */
+export function renderResultats(res, camp) {
+  if (!res?.map?.n) return '';
+  const { site: s, map: m } = res;
+  const cote = camp === 'def' ? 'en défense' : 'en attaque';
+  const ici = s.n ? `<strong class="num">${s.g} gagné${s.g > 1 ? 's' : ''} sur ${rounds(s.n)}</strong> sur ce bombsite ${cote}` : `Aucun round joué sur ce bombsite ${cote}`;
+  const depuis = m.depuis ? ` depuis le ${new Date(m.depuis).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace(/\.$/, '')}` : '';
+  return `<p class="resultats" data-camp="${esc(camp)}"><span class="resultats-label">Chez nous</span> ${ici}. Sur la map : ${m.g} sur ${rounds(m.n)}${depuis}.</p>`;
 }
 
 const filledTxt = v => typeof v === 'string' && v.trim() !== '';
@@ -433,7 +447,7 @@ export function renderJoueurs(equipe, absents = []) {
   }).join('')}</ul>${maj ? `<span class="joueurs-maj">Stats classé · ${esc(maj)}</span>` : ''}</div>`;
 }
 
-export function renderCompos(map, operators, { camp, site = 0, season, stack = STACK_DEFAUT, controles = true, bannis = [], equipe = null, absents = [] } = {}) {
+export function renderCompos(map, operators, { camp, site = 0, season, stack = STACK_DEFAUT, controles = true, bannis = [], equipe = null, absents = [], journal = null } = {}) {
   const joueurs = (equipe?.joueurs ?? []).filter(j => !absents.includes(j.alias));
   const taille = stackValide(stack);
   const lienStrats = `<a class="action-lien" href="${esc(stratsUrl(map))}" target="_blank" rel="noopener noreferrer">Ouvrir les strats ↗</a>`;
@@ -452,7 +466,8 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
       const co = (map.compos?.[c] ?? []).find(x => x.site === s);
       // Le panneau du bombsite gère la visibilité par site ; ici, seul le camp compte.
       const visible = c === actif;
-      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille, bannis, joueurs, lieux: reperes?.lieux ?? null, etageId: etageId(s) })
+      return co ? renderCompo(co, c, operators, etageDe(map, s), { hidden: !visible, site: i, stack: taille, bannis, joueurs, lieux: reperes?.lieux ?? null, etageId: etageId(s),
+          resultats: journal ? { site: bilan(journal, map.slug, c, s), map: bilan(journal, map.slug, c) } : null })
         : `<p class="compo-absente" data-camp="${c}"${visible ? '' : ' hidden'}>Pas de compo ${c === 'def' ? 'défense' : 'attaque'} pour ce bombsite.</p>`;
     }).join('');
     return `<div class="site-panel" role="tabpanel" id="site-panel-${i}" aria-labelledby="site-tab-${i}"${i === siteActif ? '' : ' hidden'}>${inner}</div>`;
@@ -520,7 +535,7 @@ export function renderPlan(map, { etage, differe = false } = {}) {
 
 /** Outil d'une map : hero, onglets Compos | Plan | Strats ↗ (lien externe), panneau actif.
  *  `state` : { vue: 'compos' | 'plan', camp: 'def' | 'atk', site, etage, stack: 2 | 3 | 5 }. */
-export function renderMapTool(map, operators, { season, vue = 'compos', camp = 'def', site = 0, etage, stack = STACK_DEFAUT, controles = true, bannis = [], equipe = null, absents = [] } = {}) {
+export function renderMapTool(map, operators, { season, vue = 'compos', camp = 'def', site = 0, etage, stack = STACK_DEFAUT, controles = true, bannis = [], equipe = null, absents = [], journal = null } = {}) {
   const v = vue === 'plan' ? 'plan' : 'compos';
   const strats = stratsUrl(map);
   const vues = [['compos', 'Compos'], ['plan', 'Plan']].map(([id, label]) =>
@@ -531,7 +546,7 @@ export function renderMapTool(map, operators, { season, vue = 'compos', camp = '
       <div class="vue-tabs" role="tablist" aria-label="Vue">${vues}</div>
       <a class="vue-tab vue-strats" href="${esc(strats)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(titreStrats)} sur strats.olycity.fr (nouvel onglet, Discord OLYCITY)">Strats <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season, stack, controles, bannis, equipe, absents })}</div>
+    <div class="vue-panel" role="tabpanel" id="panel-compos" aria-labelledby="vue-compos"${v === 'compos' ? '' : ' hidden'}>${renderCompos(map, operators, { camp, site, season, stack, controles, bannis, equipe, absents, journal })}</div>
     <div class="vue-panel" role="tabpanel" id="panel-plan" aria-labelledby="vue-plan"${v === 'plan' ? '' : ' hidden'}>${renderPlan(map, { etage, differe: v !== 'plan' })}</div>`;
 }
 

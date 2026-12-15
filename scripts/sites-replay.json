@@ -1,0 +1,68 @@
+{
+  "_note": "Sites des replays (anglais, sans étage) → bombsites de data/maps.json. Les sites absents se déduisent de l’étage quand il est unique.",
+  "clubhouse": {
+    "bedroom+gym": "Chambre / Salle de sport",
+    "cashroom+cctvroom": "Vidéosurveillance / Salle de l'argent",
+    "arsenalroom+church": "Armurerie / Église"
+  },
+  "nighthavenlabs": {
+    "commandcenter+servers": "Commandement / Serveurs",
+    "assembly+tank": "Assemblage / Cuve",
+    "cafeteria+kitchen": "Cuisine / Cafétéria"
+  },
+  "villa": {
+    "statuaryroom+trophyroom": "Trophées / Statues",
+    "aviatorroom+gamesroom": "Aviateur / Salle de jeux",
+    "artstorage+oldoffice": "Réserve d'art / Ancien bureau"
+  },
+  "coastline": {
+    "billiardsroom+hookahlounge": "Narguilé / Billard",
+    "kitchen+serviceentrance": "Cuisine / Service",
+    "penthouse+theater": "Penthouse / Cinéma"
+  },
+  "kafe": {
+    "bar+cocktaillounge": "Bar / Salon cocktail",
+    "kitchencooking+kitchenservice": "Service / Cuisine",
+    "fireplacehall+miningroom": "Cheminée / Salle de lecture"
+  },
+  "chalet": {
+    "masterbedroom+office": "Chambre principale / Bureau",
+    "bar+gamingroom": "Bar / Salle de jeux",
+    "snowmobilegarage+winecellar": "Motoneiges / Cave à vin"
+  },
+  "border": {
+    "archives+armorylockers": "Casiers de l'armurerie / Archives",
+    "bathroom+tellers": "Toilettes / Guichets",
+    "ventilationroom+workshop": "Ventilation / Atelier"
+  },
+  "consulate": {
+    "consuloffice+meetingroom": "Salle de réunion / Bureau du consul",
+    "cafeteria+garage": "Garage / Cafétéria",
+    "expositionroom+pianoroom": "Hall / Piano"
+  },
+  "kanal": {
+    "radarroom+serverroom": "Salle des serveurs / Salle radar",
+    "kayaks+supplyroom": "Réserve / Kayaks",
+    "maproom+securityroom": "Salle de sécurité / Salle des cartes",
+    "coastguardmeetingroom+lounge": "Réunion des garde-côtes / Salon"
+  },
+  "calypso-casino": {
+    "cigarroom+pool": "Salle des cigares / Piscine",
+    "cctv+vaultcheckpoint": "Vidéosurveillance / Contrôle du coffre"
+  },
+  "bank": {
+    "ceooffice+executivelounge": "Bureau du PDG / Salon de direction",
+    "cctvroom+lockers": "Casiers / Vidéosurveillance",
+    "openarea+staffroom": "Espace ouvert / Salle du personnel"
+  },
+  "outback": {
+    "laundry+pianoroom": "Salle du piano / Buanderie",
+    "office+partyroom": "Salle de fête / Bureau",
+    "greenbedroom+redbedroom": "Chambre verte / Chambre rouge",
+    "kitchen+mechanicalshop": "Atelier mécanique / Cuisine"
+  },
+  "lair": {
+    "masteroffice+r6room": "Contrôle principal / Salle R6",
+    "lab+labsupport": "Décontamination / Sécurité"
+  }
+}

@@ -6,6 +6,7 @@ import { loadJson } from './data.mjs';
 import { renderMapPicker, renderMapTool, renderCompos, renderControles, etatCompos, compoEffective, renderReperes } from './render-map.mjs';
 import { opName } from './badge.mjs';
 import { lireEquipe } from './equipe.mjs';
+import { lireJournal } from './journal.mjs';
 import {
   lireUrl, ecrireUrl, lireMemoire, memoriser, resoudreEtat, voisine, filtrerMaps, raccourci, decrireCible,
 } from './nav-state.mjs';
@@ -60,7 +61,7 @@ function tabGroup(tabs, onSelect) {
   return select;
 }
 
-let maps = [], operators = [], season = null, equipe = null;
+let maps = [], operators = [], season = null, equipe = null, journal = null;
 let absents = (() => { try { const v = JSON.parse(memoireAbsents.lire() ?? '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch { return []; } })();
 let parMap = lireMemoire(memoireEtat.lire());
 const etat = { slug: null, vue: 'compos', camp: 'def', site: 0, stack: 2, bannis: [] };
@@ -142,7 +143,7 @@ function redessinerCompos({ calme = false } = {}) {
   if (!map || !panel) return null;
   // calme : pas d'entrée échelonnée des picks (ban, présence) ; sinon les cartes entrent une à une.
   panel.classList.toggle('calme', calme);
-  panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents });
+  panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents, journal });
   bindCompos();
   synchroniser();
   return panel;
@@ -232,7 +233,7 @@ function afficher({ annoncer = false, notice = '', push = false } = {}) {
   ctrlRoot.innerHTML = renderControles(map, etat);
   delete ctrlRoot.dataset.lie;
   toolRoot.innerHTML = (notice ? `<p class="notice">${escapeHtml(notice)}</p>` : '')
-    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents });
+    + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents, journal });
   bindTool();
   if (etat.vue === 'plan') actions.etage?.();
   document.title = `${map.nom} — OLYCITY R6`;
@@ -387,11 +388,12 @@ addEventListener('popstate', () => {
 
 try {
   // Les 4 fichiers partent en même temps (les stats d'équipe sont facultatives : absentes = null).
-  let brutEquipe;
-  [maps, operators, season, brutEquipe] = await Promise.all([
+  let brutEquipe, brutJournal;
+  [maps, operators, season, brutEquipe, brutJournal] = await Promise.all([
     loadJson('data/maps.json'), loadJson('data/operators.json'), loadJson('data/season.json'),
-    loadJson('data/equipe.json').catch(() => null)]);
+    loadJson('data/equipe.json').catch(() => null), loadJson('data/journal.json').catch(() => null)]);
   equipe = lireEquipe(brutEquipe);
+  journal = lireJournal(brutJournal);
   const url = lireUrl(location.search, maps);
   const depart = resoudreEtat({ maps, url, derniere: memoire.lire(), memoire: parMap, stack: memoireStack.lire() });
   const { inconnue } = depart;

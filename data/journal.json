@@ -1,0 +1,2146 @@
+{
+ "maj": "2026-12-15T01:36:41.692Z",
+ "source": "Replays enregistrés par le jeu (MatchReplay), lus avec une méthode reprise de r6-dissect (MIT).",
+ "rounds": [
+  {
+   "id": "2d4c45e3-0",
+   "date": "2026-12-10T00:04",
+   "map": "clubhouse",
+   "site": "Chambre / Salle de sport",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "wamai",
+    "Maxime": "castle",
+    "Nico": "azami"
+   }
+  },
+  {
+   "id": "2d4c45e3-1",
+   "date": "2026-12-10T00:08",
+   "map": "clubhouse",
+   "site": "Chambre / Salle de sport",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "thorn",
+    "Maxime": "castle",
+    "Nico": "jager"
+   }
+  },
+  {
+   "id": "2d4c45e3-2",
+   "date": "2026-12-10T00:12",
+   "map": "clubhouse",
+   "site": "Vidéosurveillance / Salle de l'argent",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Liam": "solis",
+    "Maxime": "doc",
+    "Nico": "azami"
+   }
+  },
+  {
+   "id": "2d4c45e3-3",
+   "date": "2026-12-10T00:16",
+   "map": "clubhouse",
+   "site": "Chambre / Salle de sport",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Liam": "amaru",
+    "Maxime": "glaz",
+    "Nico": "sens"
+   }
+  },
+  {
+   "id": "2d4c45e3-4",
+   "date": "2026-12-10T00:20",
+   "map": "clubhouse",
+   "site": "Chambre / Salle de sport",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "capitao",
+    "Maxime": "glaz",
+    "Nico": "sens"
+   }
+  },
+  {
+   "id": "2d4c45e3-5",
+   "date": "2026-12-10T00:25",
+   "map": "clubhouse",
+   "site": "Vidéosurveillance / Salle de l'argent",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "rauora",
+    "Maxime": "maverick",
+    "Nico": "glaz"
+   }
+  },
+  {
+   "id": "a57b5cec-0",
+   "date": "2026-12-10T17:26",
+   "map": "nighthavenlabs",
+   "site": "Commandement / Serveurs",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "bandit",
+    "Maxime": "doc"
+   }
+  },
+  {
+   "id": "a57b5cec-1",
+   "date": "2026-12-10T17:30",
+   "map": "nighthavenlabs",
+   "site": "Commandement / Serveurs",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "mute",
+    "Maxime": "mira"
+   }
+  },
+  {
+   "id": "a57b5cec-2",
+   "date": "2026-12-10T17:34",
+   "map": "nighthavenlabs",
+   "site": "Assemblage / Cuve",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "thorn",
+    "Maxime": "kapkan"
+   }
+  },
+  {
+   "id": "a57b5cec-3",
+   "date": "2026-12-10T17:38",
+   "map": "nighthavenlabs",
+   "site": "Commandement / Serveurs",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "thatcher",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "a57b5cec-4",
+   "date": "2026-12-10T17:42",
+   "map": "nighthavenlabs",
+   "site": "Commandement / Serveurs",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "twitch",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "a57b5cec-5",
+   "date": "2026-12-10T17:47",
+   "map": "nighthavenlabs",
+   "site": "Assemblage / Cuve",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "montagne",
+    "Maxime": "iana"
+   }
+  },
+  {
+   "id": "8a3887dc-0",
+   "date": "2026-12-10T17:53",
+   "map": "villa",
+   "site": "Trophées / Statues",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "thatcher",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "8a3887dc-1",
+   "date": "2026-12-10T17:56",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "zofia",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "8a3887dc-2",
+   "date": "2026-12-10T18:00",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "zofia",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "8a3887dc-3",
+   "date": "2026-12-10T18:04",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "wamai",
+    "Maxime": "maestro"
+   }
+  },
+  {
+   "id": "6c058c62-0",
+   "date": "2026-12-10T18:09",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "kali",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "6c058c62-1",
+   "date": "2026-12-10T18:13",
+   "map": "coastline",
+   "site": "Cuisine / Service",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "kali",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "6c058c62-2",
+   "date": "2026-12-10T18:17",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "glaz",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "6c058c62-3",
+   "date": "2026-12-10T18:22",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "bandit",
+    "Maxime": "doc"
+   }
+  },
+  {
+   "id": "6c058c62-4",
+   "date": "2026-12-10T18:26",
+   "map": "coastline",
+   "site": "Cuisine / Service",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "doc",
+    "Nico": "bandit"
+   }
+  },
+  {
+   "id": "5e3518f5-0",
+   "date": "2026-12-10T18:31",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "hibana",
+    "Nico": "twitch"
+   }
+  },
+  {
+   "id": "5e3518f5-1",
+   "date": "2026-12-10T18:36",
+   "map": "kafe",
+   "site": "Service / Cuisine",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "ash",
+    "Nico": "hibana"
+   }
+  },
+  {
+   "id": "5e3518f5-2",
+   "date": "2026-12-10T18:40",
+   "map": "kafe",
+   "site": "Cheminée / Salle de lecture",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "ash",
+    "Nico": "lion"
+   }
+  },
+  {
+   "id": "5e3518f5-3",
+   "date": "2026-12-10T18:46",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "doc",
+    "Nico": "mute"
+   }
+  },
+  {
+   "id": "5e3518f5-4",
+   "date": "2026-12-10T18:50",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "doc",
+    "Nico": "mute"
+   }
+  },
+  {
+   "id": "361fe3f6-0",
+   "date": "2026-12-10T18:56",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "hibana",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "361fe3f6-1",
+   "date": "2026-12-10T19:00",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "hibana",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "361fe3f6-2",
+   "date": "2026-12-10T19:05",
+   "map": "villa",
+   "site": "Trophées / Statues",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "dokkaebi",
+    "Nico": "lion"
+   }
+  },
+  {
+   "id": "361fe3f6-3",
+   "date": "2026-12-10T19:09",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "doc",
+    "Nico": "castle"
+   }
+  },
+  {
+   "id": "361fe3f6-4",
+   "date": "2026-12-10T19:12",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "doc",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "5b1cb2c1-0",
+   "date": "2026-12-10T19:21",
+   "map": "chalet",
+   "site": "Chambre principale / Bureau",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "hibana",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "5b1cb2c1-1",
+   "date": "2026-12-10T19:25",
+   "map": "chalet",
+   "site": "Chambre principale / Bureau",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "hibana",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "699ee4cd-0",
+   "date": "2026-12-10T19:29",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Maxime": "hibana",
+    "Nico": "kali"
+   }
+  },
+  {
+   "id": "699ee4cd-1",
+   "date": "2026-12-10T19:33",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Maxime": "hibana",
+    "Nico": "kali"
+   }
+  },
+  {
+   "id": "5d53797a-0",
+   "date": "2026-12-10T20:04",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Maxime": "hibana",
+    "Mathis": "twitch",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "5d53797a-1",
+   "date": "2026-12-10T20:09",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Maxime": "hibana",
+    "Mathis": "twitch",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "5d53797a-2",
+   "date": "2026-12-10T20:14",
+   "map": "kanal",
+   "site": "Réserve / Kayaks",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Maxime": "iq",
+    "Mathis": "dokkaebi",
+    "Nico": "fuze"
+   }
+  },
+  {
+   "id": "5d53797a-3",
+   "date": "2026-12-10T20:19",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Maxime": "doc",
+    "Mathis": "bandit",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "5d53797a-4",
+   "date": "2026-12-10T20:24",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Maxime": "castle",
+    "Mathis": "aruni",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "754693a6-0",
+   "date": "2026-12-10T21:46",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "mute",
+    "Rayhan": "bandit"
+   }
+  },
+  {
+   "id": "754693a6-1",
+   "date": "2026-12-10T21:51",
+   "map": "coastline",
+   "site": "Cuisine / Service",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "bandit",
+    "Rayhan": "kaid"
+   }
+  },
+  {
+   "id": "754693a6-2",
+   "date": "2026-12-10T21:55",
+   "map": "coastline",
+   "site": "Penthouse / Cinéma",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "castle",
+    "Rayhan": "rook"
+   }
+  },
+  {
+   "id": "754693a6-3",
+   "date": "2026-12-10T21:58",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Nico": "zofia",
+    "Rayhan": "iana"
+   }
+  },
+  {
+   "id": "754693a6-4",
+   "date": "2026-12-10T22:02",
+   "map": "coastline",
+   "site": "Cuisine / Service",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Nico": "gridlock",
+    "Rayhan": "lion"
+   }
+  },
+  {
+   "id": "754693a6-5",
+   "date": "2026-12-10T22:07",
+   "map": "coastline",
+   "site": "Penthouse / Cinéma",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "twitch",
+    "Nico": "blitz",
+    "Rayhan": "ash"
+   }
+  },
+  {
+   "id": "422312ed-0",
+   "date": "2026-12-10T22:14",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Rayhan": "bandit",
+    "Maxime": "doc",
+    "Nico": "kaid"
+   }
+  },
+  {
+   "id": "422312ed-1",
+   "date": "2026-12-10T22:18",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "maestro",
+    "Rayhan": "bandit",
+    "Maxime": "doc",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "422312ed-2",
+   "date": "2026-12-10T22:22",
+   "map": "kanal",
+   "site": "Réserve / Kayaks",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Rayhan": "thorn",
+    "Maxime": "maestro",
+    "Nico": "mute"
+   }
+  },
+  {
+   "id": "422312ed-3",
+   "date": "2026-12-10T22:27",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "twitch",
+    "Rayhan": "hibana",
+    "Maxime": "osa",
+    "Nico": "kali"
+   }
+  },
+  {
+   "id": "422312ed-4",
+   "date": "2026-12-10T22:31",
+   "map": "kanal",
+   "site": "Réserve / Kayaks",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "ying",
+    "Rayhan": "hibana",
+    "Maxime": "jackal",
+    "Nico": "ram"
+   }
+  },
+  {
+   "id": "422312ed-5",
+   "date": "2026-12-10T22:36",
+   "map": "kanal",
+   "site": "Salle de sécurité / Salle des cartes",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "twitch",
+    "Rayhan": "montagne",
+    "Maxime": "osa",
+    "Nico": "deimos"
+   }
+  },
+  {
+   "id": "422312ed-6",
+   "date": "2026-12-10T22:41",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "twitch",
+    "Rayhan": "montagne",
+    "Maxime": "osa",
+    "Nico": "lion"
+   }
+  },
+  {
+   "id": "422312ed-7",
+   "date": "2026-12-10T22:45",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Rayhan": "castle",
+    "Maxime": "doc",
+    "Nico": "bandit"
+   }
+  },
+  {
+   "id": "422312ed-8",
+   "date": "2026-12-10T22:50",
+   "map": "kanal",
+   "site": "Réserve / Kayaks",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "ying",
+    "Rayhan": "buck",
+    "Maxime": "gridlock",
+    "Nico": "nomad"
+   }
+  },
+  {
+   "id": "4933cb9a-0",
+   "date": "2026-12-10T22:55",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "dokkaebi",
+    "Maxime": "osa",
+    "Nico": "zofia",
+    "Rayhan": "thermite"
+   }
+  },
+  {
+   "id": "4933cb9a-1",
+   "date": "2026-12-10T23:00",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "ying",
+    "Maxime": "hibana",
+    "Nico": "sledge",
+    "Rayhan": "lion"
+   }
+  },
+  {
+   "id": "4933cb9a-2",
+   "date": "2026-12-10T23:05",
+   "map": "consulate",
+   "site": "Hall / Piano",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "ying",
+    "Maxime": "amaru",
+    "Nico": "zofia",
+    "Rayhan": "lion"
+   }
+  },
+  {
+   "id": "4933cb9a-3",
+   "date": "2026-12-10T23:09",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Maxime": "jager",
+    "Nico": "wamai",
+    "Rayhan": "kaid"
+   }
+  },
+  {
+   "id": "4933cb9a-4",
+   "date": "2026-12-10T23:14",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Maxime": "doc",
+    "Nico": "bandit",
+    "Rayhan": "thorn"
+   }
+  },
+  {
+   "id": "4933cb9a-5",
+   "date": "2026-12-10T23:18",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "caveira",
+    "Maxime": "doc",
+    "Nico": "mute",
+    "Rayhan": "thorn"
+   }
+  },
+  {
+   "id": "b39b4db1-0",
+   "date": "2026-12-10T23:24",
+   "map": "calypso-casino",
+   "site": "Salle des cigares / Piscine",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Maxime": "doc",
+    "Nico": "thorn"
+   }
+  },
+  {
+   "id": "b39b4db1-1",
+   "date": "2026-12-10T23:28",
+   "map": "calypso-casino",
+   "site": "Salle des cigares / Piscine",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Maxime": "thunderbird",
+    "Nico": "thorn"
+   }
+  },
+  {
+   "id": "b39b4db1-2",
+   "date": "2026-12-10T23:31",
+   "map": "calypso-casino",
+   "site": "Vidéosurveillance / Contrôle du coffre",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Maxime": "wamai",
+    "Nico": "castle"
+   }
+  },
+  {
+   "id": "b39b4db1-3",
+   "date": "2026-12-10T23:35",
+   "map": "calypso-casino",
+   "site": "Salle des cigares / Piscine",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Maxime": "hibana",
+    "Nico": "gridlock"
+   }
+  },
+  {
+   "id": "b39b4db1-4",
+   "date": "2026-12-10T23:39",
+   "map": "calypso-casino",
+   "site": "Salle des cigares / Piscine",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "twitch",
+    "Maxime": "hibana",
+    "Nico": "gridlock"
+   }
+  },
+  {
+   "id": "b39b4db1-5",
+   "date": "2026-12-10T23:44",
+   "map": "calypso-casino",
+   "site": "Vidéosurveillance / Contrôle du coffre",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Maxime": "hibana",
+    "Nico": "kali"
+   }
+  },
+  {
+   "id": "b39b4db1-6",
+   "date": "2026-12-10T23:47",
+   "map": "calypso-casino",
+   "site": "Salle des cigares / Piscine",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Maxime": "wamai",
+    "Nico": "castle"
+   }
+  },
+  {
+   "id": "b39b4db1-7",
+   "date": "2026-12-10T23:51",
+   "map": "calypso-casino",
+   "site": "Vidéosurveillance / Contrôle du coffre",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "twitch",
+    "Maxime": "hibana",
+    "Nico": "kali"
+   }
+  },
+  {
+   "id": "4a9c3ffd-0",
+   "date": "2026-12-10T23:57",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "castle",
+    "Maxime": "wamai"
+   }
+  },
+  {
+   "id": "4a9c3ffd-1",
+   "date": "2026-12-11T00:02",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "caveira",
+    "Nico": "smoke",
+    "Maxime": "bandit"
+   }
+  },
+  {
+   "id": "4a9c3ffd-2",
+   "date": "2026-12-11T00:06",
+   "map": "consulate",
+   "site": "Hall / Piano",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "aruni",
+    "Nico": "wamai",
+    "Maxime": "doc"
+   }
+  },
+  {
+   "id": "4a9c3ffd-3",
+   "date": "2026-12-11T00:10",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "ash",
+    "Nico": "thatcher",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "014918de-0",
+   "date": "2026-12-11T18:04",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "bandit"
+   }
+  },
+  {
+   "id": "014918de-1",
+   "date": "2026-12-11T18:07",
+   "map": "coastline",
+   "site": "Penthouse / Cinéma",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "014918de-2",
+   "date": "2026-12-11T18:12",
+   "map": "coastline",
+   "site": "Cuisine / Service",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "bandit"
+   }
+  },
+  {
+   "id": "014918de-3",
+   "date": "2026-12-11T18:15",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "ying",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "014918de-4",
+   "date": "2026-12-11T18:20",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Mathis": "ying",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "014918de-5",
+   "date": "2026-12-11T18:24",
+   "map": "coastline",
+   "site": "Penthouse / Cinéma",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "glaz",
+    "Nico": "hibana"
+   }
+  },
+  {
+   "id": "014918de-6",
+   "date": "2026-12-11T18:28",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "twitch",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "014918de-7",
+   "date": "2026-12-11T18:32",
+   "map": "coastline",
+   "site": "Narguilé / Billard",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Mathis": "jager",
+    "Nico": "bandit"
+   }
+  },
+  {
+   "id": "c188c625-0",
+   "date": "2026-12-11T18:40",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "mute",
+    "Rayhan": "mira"
+   }
+  },
+  {
+   "id": "c188c625-1",
+   "date": "2026-12-11T18:45",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "smoke",
+    "Rayhan": "rook"
+   }
+  },
+  {
+   "id": "c188c625-2",
+   "date": "2026-12-11T18:48",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "aruni",
+    "Nico": "smoke",
+    "Rayhan": "doc"
+   }
+  },
+  {
+   "id": "c188c625-3",
+   "date": "2026-12-11T18:52",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "twitch",
+    "Nico": "thatcher",
+    "Rayhan": "montagne"
+   }
+  },
+  {
+   "id": "c188c625-4",
+   "date": "2026-12-11T18:56",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "dokkaebi",
+    "Nico": "kali",
+    "Rayhan": "montagne"
+   }
+  },
+  {
+   "id": "c188c625-5",
+   "date": "2026-12-11T19:00",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "fuze",
+    "Nico": "kali",
+    "Rayhan": "blitz"
+   }
+  },
+  {
+   "id": "f65e399e-0",
+   "date": "2026-12-11T19:09",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "ash",
+    "Rayhan": "thermite",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "f65e399e-1",
+   "date": "2026-12-11T19:13",
+   "map": "bank",
+   "site": "Casiers / Vidéosurveillance",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "buck",
+    "Rayhan": "thermite",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "f65e399e-2",
+   "date": "2026-12-11T19:18",
+   "map": "bank",
+   "site": "Casiers / Vidéosurveillance",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "lion",
+    "Rayhan": "thermite",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "f65e399e-3",
+   "date": "2026-12-11T19:23",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "castle",
+    "Rayhan": "kaid",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "f65e399e-4",
+   "date": "2026-12-11T19:27",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Rayhan": "castle",
+    "Nico": "bandit"
+   }
+  },
+  {
+   "id": "10ace22c-0",
+   "date": "2026-12-11T19:35",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "bandit",
+    "Rayhan": "kaid",
+    "Nico": "thorn"
+   }
+  },
+  {
+   "id": "10ace22c-1",
+   "date": "2026-12-11T19:40",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Rayhan": "castle",
+    "Nico": "thorn"
+   }
+  },
+  {
+   "id": "10ace22c-2",
+   "date": "2026-12-11T19:45",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "aruni",
+    "Rayhan": "castle",
+    "Nico": "thorn"
+   }
+  },
+  {
+   "id": "10ace22c-3",
+   "date": "2026-12-11T19:49",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "twitch",
+    "Rayhan": "thermite",
+    "Nico": "kali"
+   }
+  },
+  {
+   "id": "10ace22c-4",
+   "date": "2026-12-11T19:53",
+   "map": "border",
+   "site": "Toilettes / Guichets",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "maverick",
+    "Rayhan": "buck",
+    "Nico": "twitch"
+   }
+  },
+  {
+   "id": "10ace22c-5",
+   "date": "2026-12-11T19:58",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "maverick",
+    "Rayhan": "thermite",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "10ace22c-6",
+   "date": "2026-12-11T20:03",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "dokkaebi",
+    "Rayhan": "thermite",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "10ace22c-7",
+   "date": "2026-12-11T20:08",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "caveira",
+    "Rayhan": "castle",
+    "Nico": "smoke"
+   }
+  },
+  {
+   "id": "10ace22c-8",
+   "date": "2026-12-11T20:11",
+   "map": "border",
+   "site": "Toilettes / Guichets",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "blackbeard",
+    "Rayhan": "fuze",
+    "Nico": "gridlock"
+   }
+  },
+  {
+   "id": "101c54e9-0",
+   "date": "2026-12-14T17:27",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Liam": "wamai",
+    "Nico": "mute"
+   }
+  },
+  {
+   "id": "101c54e9-1",
+   "date": "2026-12-14T17:31",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Liam": "jager",
+    "Nico": "mute"
+   }
+  },
+  {
+   "id": "101c54e9-2",
+   "date": "2026-12-14T17:35",
+   "map": "kafe",
+   "site": "Service / Cuisine",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "caveira",
+    "Liam": "kaid",
+    "Nico": "azami"
+   }
+  },
+  {
+   "id": "101c54e9-3",
+   "date": "2026-12-14T17:39",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Liam": "rauora",
+    "Nico": "gridlock"
+   }
+  },
+  {
+   "id": "101c54e9-4",
+   "date": "2026-12-14T17:43",
+   "map": "kafe",
+   "site": "Service / Cuisine",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Liam": "solidsnake",
+    "Nico": "ram"
+   }
+  },
+  {
+   "id": "101c54e9-5",
+   "date": "2026-12-14T17:49",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "twitch",
+    "Liam": "rauora",
+    "Nico": "gridlock"
+   }
+  },
+  {
+   "id": "101c54e9-6",
+   "date": "2026-12-14T17:53",
+   "map": "kafe",
+   "site": "Service / Cuisine",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "hibana",
+    "Liam": "rauora",
+    "Nico": "gridlock"
+   }
+  },
+  {
+   "id": "101c54e9-7",
+   "date": "2026-12-14T17:58",
+   "map": "kafe",
+   "site": "Bar / Salon cocktail",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "lesion",
+    "Liam": "mute",
+    "Nico": "castle"
+   }
+  },
+  {
+   "id": "eba718b5-0",
+   "date": "2026-12-14T18:03",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Liam": "thorn",
+    "Nico": "azami"
+   }
+  },
+  {
+   "id": "eba718b5-1",
+   "date": "2026-12-14T18:07",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Liam": "mute",
+    "Nico": "melusi"
+   }
+  },
+  {
+   "id": "eba718b5-2",
+   "date": "2026-12-14T18:10",
+   "map": "consulate",
+   "site": "Hall / Piano",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "caveira",
+    "Liam": "wamai",
+    "Nico": "ela"
+   }
+  },
+  {
+   "id": "eba718b5-3",
+   "date": "2026-12-14T18:15",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "twitch",
+    "Liam": "rauora",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "eba718b5-4",
+   "date": "2026-12-14T18:20",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "maverick",
+    "Liam": "thermite",
+    "Nico": "kali"
+   }
+  },
+  {
+   "id": "eba718b5-5",
+   "date": "2026-12-14T18:24",
+   "map": "consulate",
+   "site": "Hall / Piano",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Liam": "grim",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "eba718b5-6",
+   "date": "2026-12-14T18:27",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "lesion",
+    "Liam": "thorn",
+    "Nico": "bandit"
+   }
+  },
+  {
+   "id": "eba718b5-7",
+   "date": "2026-12-14T18:32",
+   "map": "consulate",
+   "site": "Salle de réunion / Bureau du consul",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "ash",
+    "Liam": "thermite",
+    "Nico": "thatcher"
+   }
+  },
+  {
+   "id": "eba718b5-8",
+   "date": "2026-12-14T18:35",
+   "map": "consulate",
+   "site": "Garage / Cafétéria",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "alibi",
+    "Liam": "bandit",
+    "Nico": "smoke"
+   }
+  },
+  {
+   "id": "78393717-0",
+   "date": "2026-12-14T18:42",
+   "map": "outback",
+   "site": "Salle du piano / Buanderie",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Liam": "bandit",
+    "Nico": "mute"
+   }
+  },
+  {
+   "id": "78393717-1",
+   "date": "2026-12-14T18:46",
+   "map": "outback",
+   "site": "Salle du piano / Buanderie",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Liam": "mozzie",
+    "Nico": "frost"
+   }
+  },
+  {
+   "id": "78393717-2",
+   "date": "2026-12-14T18:51",
+   "map": "outback",
+   "site": "Salle de fête / Bureau",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Liam": "tachanka",
+    "Nico": "frost"
+   }
+  },
+  {
+   "id": "78393717-3",
+   "date": "2026-12-14T18:55",
+   "map": "outback",
+   "site": "Salle du piano / Buanderie",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "dokkaebi",
+    "Liam": "rauora",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "78393717-4",
+   "date": "2026-12-14T18:59",
+   "map": "outback",
+   "site": "Salle du piano / Buanderie",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "dokkaebi",
+    "Liam": "rauora",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "78393717-5",
+   "date": "2026-12-14T19:03",
+   "map": "outback",
+   "site": "Chambre verte / Chambre rouge",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "dokkaebi",
+    "Liam": "rauora",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "0dc1fe6e-0",
+   "date": "2026-12-14T19:09",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "lion",
+    "Nico": "thatcher",
+    "Liam": "buck"
+   }
+  },
+  {
+   "id": "0dc1fe6e-1",
+   "date": "2026-12-14T19:13",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "nomad",
+    "Nico": "thermite",
+    "Liam": "buck"
+   }
+  },
+  {
+   "id": "0dc1fe6e-2",
+   "date": "2026-12-14T19:18",
+   "map": "kanal",
+   "site": "Réserve / Kayaks",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Nico": "deimos",
+    "Liam": "nomad"
+   }
+  },
+  {
+   "id": "0dc1fe6e-3",
+   "date": "2026-12-14T19:22",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "aruni",
+    "Nico": "wamai",
+    "Liam": "kaid"
+   }
+  },
+  {
+   "id": "0dc1fe6e-4",
+   "date": "2026-12-14T19:26",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "wamai",
+    "Liam": "kaid"
+   }
+  },
+  {
+   "id": "0dc1fe6e-5",
+   "date": "2026-12-14T19:31",
+   "map": "kanal",
+   "site": "Réserve / Kayaks",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "aruni",
+    "Nico": "jager",
+    "Liam": "kaid"
+   }
+  },
+  {
+   "id": "a758c809-0",
+   "date": "2026-12-14T19:41",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "dokkaebi",
+    "Nico": "zofia",
+    "Rayhan": "montagne"
+   }
+  },
+  {
+   "id": "a758c809-1",
+   "date": "2026-12-14T19:46",
+   "map": "kanal",
+   "site": "Réserve / Kayaks",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "nomad",
+    "Nico": "ram",
+    "Rayhan": "lion"
+   }
+  },
+  {
+   "id": "a758c809-2",
+   "date": "2026-12-14T19:51",
+   "map": "kanal",
+   "site": "Salle de sécurité / Salle des cartes",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "ying",
+    "Nico": "deimos",
+    "Rayhan": "fuze"
+   }
+  },
+  {
+   "id": "a758c809-3",
+   "date": "2026-12-14T19:56",
+   "map": "kanal",
+   "site": "Salle des serveurs / Salle radar",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "vigil",
+    "Nico": "wamai",
+    "Rayhan": "thorn"
+   }
+  },
+  {
+   "id": "d800050b-0",
+   "date": "2026-12-15T00:16",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "thatcher",
+    "Liam": "ace"
+   }
+  },
+  {
+   "id": "d800050b-1",
+   "date": "2026-12-15T00:22",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Nico": "thatcher",
+    "Liam": "ace"
+   }
+  },
+  {
+   "id": "d800050b-2",
+   "date": "2026-12-15T00:25",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "thatcher",
+    "Liam": "ace"
+   }
+  },
+  {
+   "id": "d800050b-3",
+   "date": "2026-12-15T00:30",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "wamai",
+    "Liam": "vigil"
+   }
+  },
+  {
+   "id": "d800050b-4",
+   "date": "2026-12-15T00:35",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "bandit",
+    "Liam": "vigil"
+   }
+  },
+  {
+   "id": "d800050b-5",
+   "date": "2026-12-15T00:39",
+   "map": "bank",
+   "site": "Casiers / Vidéosurveillance",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Nico": "wamai",
+    "Liam": "doc"
+   }
+  },
+  {
+   "id": "9df88daa-0",
+   "date": "2026-12-15T00:46",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "mira",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "9df88daa-1",
+   "date": "2026-12-15T00:50",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "caveira",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "9df88daa-2",
+   "date": "2026-12-15T00:55",
+   "map": "villa",
+   "site": null,
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Liam": "mozzie",
+    "Nico": "lesion"
+   }
+  },
+  {
+   "id": "9df88daa-3",
+   "date": "2026-12-15T01:00",
+   "map": "villa",
+   "site": "Aviateur / Salle de jeux",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "rauora",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "9df88daa-4",
+   "date": "2026-12-15T01:04",
+   "map": "villa",
+   "site": "Trophées / Statues",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "ace",
+    "Nico": "zofia"
+   }
+  },
+  {
+   "id": "c0ded444-0",
+   "date": "2026-12-15T01:12",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Liam": "kaid",
+    "Nico": "smoke"
+   }
+  },
+  {
+   "id": "c0ded444-1",
+   "date": "2026-12-15T01:17",
+   "map": "border",
+   "site": "Toilettes / Guichets",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "vigil",
+    "Nico": "azami"
+   }
+  },
+  {
+   "id": "c0ded444-2",
+   "date": "2026-12-15T01:21",
+   "map": "border",
+   "site": "Ventilation / Atelier",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "wamai",
+    "Nico": "castle"
+   }
+  },
+  {
+   "id": "c0ded444-3",
+   "date": "2026-12-15T01:24",
+   "map": "border",
+   "site": "Casiers de l'armurerie / Archives",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "amaru",
+    "Nico": "finka"
+   }
+  },
+  {
+   "id": "c0ded444-4",
+   "date": "2026-12-15T01:28",
+   "map": "border",
+   "site": "Toilettes / Guichets",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Liam": "rauora",
+    "Nico": "iq"
+   }
+  },
+  {
+   "id": "c0ded444-5",
+   "date": "2026-12-15T01:33",
+   "map": "border",
+   "site": "Toilettes / Guichets",
+   "camp": "atk",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "rauora",
+    "Nico": "sledge"
+   }
+  },
+  {
+   "id": "6ec3b13a-0",
+   "date": "2026-12-15T01:41",
+   "map": "lair",
+   "site": "Contrôle principal / Salle R6",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Liam": "thorn",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "6ec3b13a-1",
+   "date": "2026-12-15T01:46",
+   "map": "lair",
+   "site": "Décontamination / Sécurité",
+   "camp": "def",
+   "gagne": false,
+   "classe": false,
+   "agents": {
+    "Liam": "thorn",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "6ec3b13a-2",
+   "date": "2026-12-15T01:49",
+   "map": "lair",
+   "site": "Décontamination / Sécurité",
+   "camp": "def",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Liam": "thunderbird",
+    "Nico": "wamai"
+   }
+  },
+  {
+   "id": "6ec3b13a-3",
+   "date": "2026-12-15T01:54",
+   "map": "lair",
+   "site": "Contrôle principal / Salle R6",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Liam": "rauora",
+    "Nico": "deimos"
+   }
+  },
+  {
+   "id": "6ec3b13a-4",
+   "date": "2026-12-15T01:57",
+   "map": "lair",
+   "site": "Contrôle principal / Salle R6",
+   "camp": "atk",
+   "gagne": true,
+   "classe": false,
+   "agents": {
+    "Liam": "brava",
+    "Nico": "fuze"
+   }
+  }
+ ]
+}

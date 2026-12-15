@@ -291,7 +291,12 @@ kbd {
 .conseil-liste li::marker { color: var(--camp-ink, var(--red)); }
 .conseils { display: grid; gap: var(--space-2); margin-top: var(--space-5); }
 .conseils > .conseil { margin: 0; }
+/* « Chez nous » : bilan des rounds tiré des replays, sous les conseils. */
+.resultats { margin: var(--space-3) 0 0; padding: 0 var(--space-5); font-size: 0.875rem; line-height: 1.5; color: var(--ink-dim); text-wrap: pretty; }
+.resultats strong { color: var(--ink); font-weight: 700; }
+.resultats-label { font: 700 0.8125rem var(--font-title); color: var(--camp-ink, var(--red)); margin-right: var(--space-2); }
 .compo[data-stack="2"] > .conseils, .compo[data-stack="3"] > .conseils { grid-column: 1 / -1; grid-row: 4; }
+.compo[data-stack="2"] > .resultats, .compo[data-stack="3"] > .resultats { grid-column: 1 / -1; grid-row: 5; }
 .reste-label { display: block; margin-bottom: var(--space-3); font: 600 0.8125rem var(--font-title); color: var(--ink-dim); }
 .reste-liste { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .reste-op { display: inline-flex; align-items: center; font: 600 0.8125rem var(--font-title); color: var(--ink-dim); }
