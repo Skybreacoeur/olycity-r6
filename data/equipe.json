@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-15T15:49:42.683Z",
+  "maj": "2026-12-16T15:48:34.580Z",
   "source": "Arenyze (API non officielle)",
   "saisons": [
     "Y11S4",
@@ -15,9 +15,9 @@
           "matchs": 11
         },
         "flex": {
-          "rank": 17,
-          "points": 2654,
-          "matchs": 19
+          "rank": 16,
+          "points": 2504,
+          "matchs": 27
         }
       },
       "ops": {
