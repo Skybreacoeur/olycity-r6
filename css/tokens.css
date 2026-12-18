@@ -13,7 +13,7 @@
   --line-2: rgb(255 255 255 / 0.11);
   --ink: #eceef3;
   --ink-dim: #a9adba;
-  --ink-faint: #7f8496;
+  --ink-faint: #8b90a2;  /* ≥ 4,5:1 sur toutes les surfaces */
   --red: #ff4656;        /* action, ban */
   --red-low: rgb(255 70 86 / 0.12);
   --red-mid: rgb(255 70 86 / 0.34);

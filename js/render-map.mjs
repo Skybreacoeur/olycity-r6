@@ -63,7 +63,7 @@ export function heroTags(map, season) {
 function renderStats(eq) {
   if (!eq) return '';
   return `<div class="hero-stats" aria-label="Équilibre des rounds">
-    <div class="hero-stat-ligne">${['atk', 'def'].map(c => `<p class="hero-stat" data-camp="${c}"><span class="hero-stat-val num">${esc(eq[c])}</span><span class="hero-stat-lbl">${c.toUpperCase()}</span></p>`).join('')}</div>
+    <div class="hero-stat-ligne"${Number.isFinite(Number(eq.atk)) ? ` style="--atk-pct:${Math.min(100, Math.max(0, Number(eq.atk)))}"` : ''}>${['atk', 'def'].map(c => `<p class="hero-stat" data-camp="${c}"><span class="hero-stat-val num">${esc(eq[c])}</span><span class="hero-stat-lbl">${c.toUpperCase()}</span></p>`).join('')}</div>
     <p class="hero-stat-src">${provenance(eq)}</p></div>`;
 }
 

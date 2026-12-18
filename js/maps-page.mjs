@@ -137,12 +137,10 @@ function choisirStack(k) {
 }
 
 /** Redessine l'onglet Compos avec l'état courant (camp, bombsite, taille, bannis) ; renvoie le panneau. */
-function redessinerCompos({ calme = false } = {}) {
+function redessinerCompos() {
   const map = mapDe(etat.slug);
   const panel = document.getElementById('panel-compos');
   if (!map || !panel) return null;
-  // calme : pas d'entrée échelonnée des picks (ban, présence) ; sinon les cartes entrent une à une.
-  panel.classList.toggle('calme', calme);
   panel.innerHTML = renderCompos(map, operators, { camp: etat.camp, site: etat.site, season, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents, journal });
   bindCompos();
   synchroniser();
@@ -173,8 +171,9 @@ function basculerBan(id) {
 }
 
 function apresBan(id, deja, avant) {
-  const panel = redessinerCompos({ calme: true });
+  const panel = redessinerCompos();
   if (!panel) return;
+  if (!deja) panel.querySelector(`.banni[data-ban="${CSS.escape(id)}"]`)?.classList.add('nouveau');
   const nom = opName(operators, id);
   let msg = deja ? `Ban de ${nom} annulé` : `${nom} banni`;
   let cible = panel.querySelector(`.comp-card [data-ban="${CSS.escape(id)}"]:not(.banni)`);
@@ -224,6 +223,14 @@ function bindCompos() {
   }));
 }
 
+/** Entrée échelonnée des picks : seulement juste après un nouveau rendu de map (classe retirée ensuite). */
+let tEntree;
+function marquerEntree() {
+  clearTimeout(tEntree);
+  toolRoot.classList.add('entree');
+  tEntree = setTimeout(() => toolRoot.classList.remove('entree'), 400);
+}
+
 /** Affiche l'état courant (sans recharger) : barre, outil, titre, sélecteur. */
 function afficher({ annoncer = false, notice = '', push = false } = {}) {
   const map = mapDe(etat.slug);
@@ -235,6 +242,7 @@ function afficher({ annoncer = false, notice = '', push = false } = {}) {
   toolRoot.innerHTML = (notice ? `<p class="notice">${escapeHtml(notice)}</p>` : '')
     + renderMapTool(map, operators, { season, vue: etat.vue, camp: etat.camp, site: etat.site, stack: etat.stack, controles: false, bannis: etat.bannis, equipe, absents, journal });
   bindTool();
+  marquerEntree();
   if (etat.vue === 'plan') actions.etage?.();
   document.title = `${map.nom} — OLYCITY R6`;
   synchroniser({ push });
@@ -314,14 +322,14 @@ toolRoot.addEventListener('click', ev => {
     const alias = joueur.dataset.joueur;
     absents = absents.includes(alias) ? absents.filter(x => x !== alias) : [...absents, alias];
     memoireAbsents.ecrire(JSON.stringify(absents));
-    redessinerCompos({ calme: true })?.querySelector(`.joueur[data-joueur="${CSS.escape(alias)}"]`)?.focus({ preventScroll: true });
+    redessinerCompos()?.querySelector(`.joueur[data-joueur="${CSS.escape(alias)}"]`)?.focus({ preventScroll: true });
     if (statut) statut.textContent = `${alias} ${absents.includes(alias) ? 'absent' : 'présent'}`;
     return;
   }
   const effacer = ev.target.closest('.bannis-effacer');
   if (effacer) {
     etat.bannis = [];
-    redessinerCompos({ calme: true })?.querySelector('.stack-btn[aria-pressed="true"]')?.focus({ preventScroll: true });
+    redessinerCompos()?.querySelector('.stack-btn[aria-pressed="true"]')?.focus({ preventScroll: true });
     if (statut) statut.textContent = 'Bans effacés';
     return;
   }

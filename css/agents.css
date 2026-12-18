@@ -75,3 +75,9 @@ th[aria-sort] .tri { color: var(--red); }
   .agent-nom { font-size: 0.75rem; }
   .col-compos { width: 5.5rem; }
 }
+
+/* Polish (18 déc.) : en-têtes en casse de phrase, filtre actif neutre (le rouge reste au ban), chiffres alignés. */
+.tri, .outil-table thead th.col-maps { font: 600 0.75rem var(--font-body); letter-spacing: 0; text-transform: none; }
+.filtre { letter-spacing: 0.02em; text-transform: none; font-size: 0.8125rem; }
+.filtre[aria-pressed="true"] { background: var(--surface-4); color: var(--ink); }
+.outil-table td.col-compos { font-variant-numeric: tabular-nums; }
