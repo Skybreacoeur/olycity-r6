@@ -730,3 +730,19 @@ kbd {
   .bilan-table td { white-space: normal; }
   .bilan-sites > .prov { padding: 0 var(--space-4) var(--space-4); }
 }
+
+/* À 2 ou 3 : la place disponible pour les picks dépend de la colonne latérale. Si les cartes et
+   « Les randoms complètent » ne tiennent pas côte à côte, les randoms passent sous les picks
+   et les cartes se partagent la largeur (plus rien ne sort à droite). */
+.comp-picks { container: picks / inline-size; min-width: 0; }
+@media (min-width: 56rem) {
+  .picks-2 { grid-template-columns: repeat(2, minmax(0, 16rem)); }
+  .picks-3 { grid-template-columns: repeat(3, minmax(0, 15rem)); }
+}
+@container picks (max-width: 66rem) {
+  .compo[data-stack="2"]:not([hidden]), .compo[data-stack="3"]:not([hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .compo[data-stack] > .picks-2, .compo[data-stack] > .picks-3 { grid-row: auto; grid-column: 1; }
+  .compo[data-stack="2"] > .reste, .compo[data-stack="3"] > .reste { grid-column: 1; grid-row: auto; margin-top: var(--space-4); }
+  .compo[data-stack="2"] > .conseils, .compo[data-stack="3"] > .conseils,
+  .compo[data-stack="2"] > .resultats, .compo[data-stack="3"] > .resultats { grid-row: auto; }
+}
