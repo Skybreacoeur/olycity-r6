@@ -2,7 +2,7 @@
 import { escapeHtml as esc, safeUrl } from './html.mjs';
 import { badge, findOp, opName } from './badge.mjs';
 import { repartir, nomRank, palierRank, divisionRank } from './equipe.mjs';
-import { bilan } from './journal.mjs';
+import { bilan, bilanSites } from './journal.mjs';
 
 const CAMP_LABEL = { atk: 'Attaque', def: 'Défense' };
 const CAMP_ORDER = ['def', 'atk'];
@@ -487,7 +487,34 @@ export function renderCompos(map, operators, { camp, site = 0, season, stack = S
       ${sites.length ? `<div class="comp-picks"><div class="picks-tete"><h3 class="comp-label">Picks</h3>${renderBannis(bannis, operators) || '<p class="bannis-aide">Un agent banni ? Touchez-le.</p>'}</div>${panels}</div>`
         : '<p class="a-venir">Pas encore de compo pour cette map.</p>'}
     </section>
+    ${renderBilanSites(map, journal)}
     ${renderNotes(map, notesOuvertes)}`;
+}
+
+const pctTxt = x => `${Math.round(x * 100)} %`;
+
+/** Une case du bilan : « 6 / 7 · 86 % », la fourchette probable en titre, « peu de rounds » sinon. */
+function caseBilan(s) {
+  if (!s.n) return '<td class="bilan-vide">—</td>';
+  const titre = `Entre ${pctTxt(s.bas)} et ${pctTxt(s.haut)} de victoires (fourchette probable)`;
+  return `<td${s.peu ? ' class="bilan-peu"' : ''} title="${esc(titre)}"><span class="num">${s.g} / ${s.n}</span> · <strong class="num">${pctTxt(s.pct)}</strong>${s.peu ? ' <span class="bilan-note">peu de rounds</span>' : ''}</td>`;
+}
+
+/** « Bilan par bombsite » (journal des replays) : rounds gagnés par site et par camp, et deux repères
+ *  quand l'échantillon suffit (site le plus sûr en défense, attaque à revoir). Rien sans round joué. */
+export function renderBilanSites(map, journal) {
+  if (!journal) return '';
+  const b = bilanSites(journal, map);
+  if (!b.n) return '';
+  const lignes = (map.sites ?? []).map((s, i) => `<tr><th scope="row">${esc(s.nom)}</th>${caseBilan(b.def[i])}${caseBilan(b.atk[i])}</tr>`).join('');
+  const reperes = [
+    b.defSur ? `<li><span class="camp-label" data-camp="def">À choisir en défense</span> ${esc(b.defSur.site)} : ${b.defSur.g} sur ${b.defSur.n}</li>` : '',
+    b.atkFaible ? `<li><span class="camp-label" data-camp="atk">Attaque à revoir</span> ${esc(b.atkFaible.site)} : ${b.atkFaible.g} sur ${b.atkFaible.n}</li>` : '',
+  ].join('');
+  return `<details class="notes bilan-sites"><summary><span class="notes-titre">Bilan par bombsite</span> <span class="notes-n num">${b.n} rounds</span></summary>
+    ${reperes ? `<ul class="bilan-reperes">${reperes}</ul>` : ''}
+    <table class="bilan-table"><thead><tr><th scope="col">Bombsite</th><th scope="col">Défense</th><th scope="col">Attaque</th></tr></thead><tbody>${lignes}</tbody></table>
+    <p class="prov">Nos rounds classés et non classés lus dans les replays. Moins de 5 rounds : à prendre avec prudence.</p></details>`;
 }
 
 function renderNotes(map, ouvert = false) {

@@ -16,12 +16,13 @@ test('map.html redirige vers index.html en gardant ?m= (et le #)', () => {
 });
 
 test('barre du haut : Maps / Agents / Patch Y11S4, page courante marquée, lien Strats ↗ (connexion Discord)', () => {
-  for (const [f, cur] of [['index.html', 'index.html'], ['agents.html', 'agents.html'], ['patch.html', 'patch.html']]) {
+  for (const [f, cur] of [['index.html', 'index.html'], ['agents.html', 'agents.html'], ['patch.html', 'patch.html'], ['match.html', 'match.html']]) {
     const html = page(f);
     const nav = html.match(/<nav class="topnav" aria-label="Principal">[\s\S]*?<\/nav>/)[0];
     assert.match(nav, /href="index.html"[^>]*>Maps</, f);
     assert.match(nav, /href="agents.html"[^>]*>Agents</, f);
     assert.match(nav, /href="patch.html"[^>]*>Patch <span class="nav-saison">Y11S4<\/span>/, f);
+    assert.match(nav, /href="match.html"[^>]*>Match</, f);
     assert.equal((nav.match(/aria-current="page"/g) ?? []).length, 1, f);
     assert.ok(nav.includes(`href="${cur}" aria-current="page"`), f);
     assert.match(html, /<a class="topbar-strats" href="https:\/\/strats\.olycity\.fr\/" target="_blank" rel="noopener noreferrer"[^>]*><span class="topbar-strats-l">Strats <span aria-hidden="true">↗<\/span><\/span><small>Connexion Discord<\/small><\/a>/, f);

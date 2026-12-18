@@ -42,13 +42,13 @@ test('service worker : cache versionné, pré-cache de fichiers existants (coqui
     ...readdirSync(new URL('js/', root)).filter(f => f.endsWith('.mjs') && f !== 'data-node.mjs').map(f => `js/${f}`),
     ...readdirSync(new URL('css/', root)).map(f => `css/${f}`),
     ...readdirSync(new URL('data/', root)).filter(f => f.endsWith('.json')).map(f => `data/${f}`),
-    'index.html', 'agents.html', 'patch.html', 'manifest.webmanifest',
+    'index.html', 'agents.html', 'patch.html', 'match.html', 'manifest.webmanifest',
   ];
   for (const f of attendus) assert.ok(liste.includes(f), `pas pré-caché : ${f}`);
 });
 
 test('pages : manifeste, icône iOS, enregistrement du SW relatif, modulepreload vers des fichiers existants', () => {
-  for (const f of ['index.html', 'agents.html', 'patch.html']) {
+  for (const f of ['index.html', 'agents.html', 'patch.html', 'match.html']) {
     const html = lire(f);
     assert.match(html, /<link rel="manifest" href="manifest\.webmanifest">/, f);
     assert.match(html, /<link rel="apple-touch-icon" href="assets\/icons\/icon-180\.png">/, f);
