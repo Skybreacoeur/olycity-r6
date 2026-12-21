@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20T05:00:07.784Z",
+ "maj": "2026-12-21T05:00:08.461Z",
  "source": "Replays enregistrés par le jeu (MatchReplay), lus avec une méthode reprise de r6-dissect (MIT).",
  "rounds": [
   {
@@ -4414,6 +4414,278 @@
     "Maxime": "osa",
     "Nico": "zofia",
     "Rayhan": "thermite"
+   }
+  },
+  {
+   "id": "9b839003-0",
+   "date": "2026-12-20T18:11",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Liam": "fuze",
+    "Mathis": "ying",
+    "Nico": "thatcher",
+    "Romain": "dokkaebi",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "9b839003-1",
+   "date": "2026-12-20T18:15",
+   "map": "bank",
+   "site": "Casiers / Vidéosurveillance",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "thermite",
+    "Mathis": "kali",
+    "Nico": "blackbeard",
+    "Romain": "montagne",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "9b839003-2",
+   "date": "2026-12-20T18:19",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Liam": "fuze",
+    "Mathis": "glaz",
+    "Nico": "thatcher",
+    "Romain": "dokkaebi",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "9b839003-3",
+   "date": "2026-12-20T18:24",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "jager",
+    "Mathis": "vigil",
+    "Nico": "castle",
+    "Romain": "thorn",
+    "Maxime": "kaid"
+   }
+  },
+  {
+   "id": "9b839003-4",
+   "date": "2026-12-20T18:28",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Liam": "bandit",
+    "Mathis": "lesion",
+    "Nico": "castle",
+    "Romain": "thorn",
+    "Maxime": "doc"
+   }
+  },
+  {
+   "id": "9b839003-5",
+   "date": "2026-12-20T18:32",
+   "map": "bank",
+   "site": "Casiers / Vidéosurveillance",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "bandit",
+    "Mathis": "lesion",
+    "Nico": "wamai",
+    "Romain": "tachanka",
+    "Maxime": "maestro"
+   }
+  },
+  {
+   "id": "9b839003-6",
+   "date": "2026-12-20T18:37",
+   "map": "bank",
+   "site": "Bureau du PDG / Salon de direction",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "bandit",
+    "Mathis": "vigil",
+    "Nico": "castle",
+    "Romain": "echo",
+    "Maxime": "doc"
+   }
+  },
+  {
+   "id": "9b839003-7",
+   "date": "2026-12-20T18:40",
+   "map": "bank",
+   "site": "Casiers / Vidéosurveillance",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Liam": "glaz",
+    "Mathis": "thermite",
+    "Nico": "blackbeard",
+    "Romain": "montagne",
+    "Maxime": "hibana"
+   }
+  },
+  {
+   "id": "1d5695ca-0",
+   "date": "2026-12-20T19:47",
+   "map": "lair",
+   "site": "Contrôle principal / Salle R6",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "kali",
+    "Romain": "ace",
+    "Maxime": "osa",
+    "Nico": "blackbeard",
+    "Liam": "solidsnake"
+   }
+  },
+  {
+   "id": "1d5695ca-1",
+   "date": "2026-12-20T19:51",
+   "map": "lair",
+   "site": "Décontamination / Sécurité",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "lion",
+    "Romain": "jackal",
+    "Maxime": "hibana",
+    "Nico": "zofia",
+    "Liam": "kali"
+   }
+  },
+  {
+   "id": "1d5695ca-2",
+   "date": "2026-12-20T19:54",
+   "map": "lair",
+   "site": "Dortoir / Briefing",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "kali",
+    "Romain": "ash",
+    "Maxime": "hibana",
+    "Nico": "zofia",
+    "Liam": "brava"
+   }
+  },
+  {
+   "id": "1d5695ca-3",
+   "date": "2026-12-20T19:58",
+   "map": "lair",
+   "site": "Contrôle principal / Salle R6",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "lesion",
+    "Romain": "caveira",
+    "Maxime": "doc",
+    "Nico": "bandit",
+    "Liam": "fenrir"
+   }
+  },
+  {
+   "id": "1d5695ca-4",
+   "date": "2026-12-20T20:01",
+   "map": "lair",
+   "site": "Décontamination / Sécurité",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "lesion",
+    "Romain": "thorn",
+    "Maxime": "doc",
+    "Nico": "mute",
+    "Liam": "fenrir"
+   }
+  },
+  {
+   "id": "1d5695ca-5",
+   "date": "2026-12-20T20:06",
+   "map": "lair",
+   "site": "Dortoir / Briefing",
+   "camp": "def",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "lesion",
+    "Romain": "caveira",
+    "Maxime": "doc",
+    "Nico": "bandit",
+    "Liam": "fenrir"
+   }
+  },
+  {
+   "id": "1d5695ca-6",
+   "date": "2026-12-20T20:10",
+   "map": "lair",
+   "site": "Contrôle principal / Salle R6",
+   "camp": "atk",
+   "gagne": false,
+   "classe": true,
+   "agents": {
+    "Mathis": "lion",
+    "Romain": "ace",
+    "Maxime": "hibana",
+    "Nico": "zofia",
+    "Liam": "brava"
+   }
+  },
+  {
+   "id": "1d5695ca-7",
+   "date": "2026-12-20T20:14",
+   "map": "lair",
+   "site": "Contrôle principal / Salle R6",
+   "camp": "def",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "lesion",
+    "Romain": "tubarao",
+    "Maxime": "doc",
+    "Nico": "wamai",
+    "Liam": "bandit"
+   }
+  },
+  {
+   "id": "1d5695ca-8",
+   "date": "2026-12-20T20:18",
+   "map": "lair",
+   "site": "Décontamination / Sécurité",
+   "camp": "atk",
+   "gagne": true,
+   "classe": true,
+   "agents": {
+    "Mathis": "lion",
+    "Romain": "jackal",
+    "Maxime": "hibana",
+    "Nico": "zofia",
+    "Liam": "kali"
    }
   }
  ]
