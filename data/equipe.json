@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-25T11:57:04.416Z",
+  "maj": "2026-12-26T11:26:56.061Z",
   "source": "Arenyze (API non officielle)",
   "saisons": [
     "Y11S4",
@@ -1143,7 +1143,7 @@
           "kd": 1.1
         },
         "ash": {
-          "rounds": 20,
+          "rounds": 21,
           "kd": 0.7
         },
         "jackal": {
